@@ -19,7 +19,7 @@ function ext(u){return/^data:image\/png/.test(u)?"png":"jpeg";}
 function num(v){v=parseFloat(String(v).replace(",","."));return isFinite(v)?v:0;}
 function eur(n){return n.toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2}).replace(/[  ]/g," ")+" €";}
 var THEMES=[["#1f2a6b","#e8590c","#eef0fb"],["#0f6b63","#2fb8a8","#eaf7f5"],["#3b3b45","#b8860b","#f4f2ee"]],VAR=0;
-var SMIC=12.31;
+var SMIC=12.51;
 function collect(){var d={};$$("#ct-form [data-f]").forEach(function(e){d[e.dataset.f]=e.type==="checkbox"?(e.checked?"1":""):e.value;});return d;}
 function addMonths(s,n){var a=s.split("-"),dt=new Date(+a[0],+a[1]-1+n,+a[2]);return dt;}
 function essai(d){
@@ -54,7 +54,7 @@ function sheet(d){
   return h;
 }
 function plain(d){var P=parties(d),L=["CONTRAT DE TRAVAIL "+(d.type==="cdd"?"À DURÉE DÉTERMINÉE":"À DURÉE INDÉTERMINÉE")+" - EMPLOI À DOMICILE","","Employeur : "+P.e.join(", "),"Salarié : "+P.s.join(", "),""];articles(d).forEach(function(a){L.push(a[0]+". "+a[1]);L.push("");});L.push("Fait"+(d.lieu?" à "+d.lieu:"")+(d.date?", le "+dfr(d.date):"")+".");L.push("Signatures de l'employeur et du salarié, précédées de « lu et approuvé ».");return L.join("\n");}
-function warn(d){var w=$("#ct-warn");if(!w)return;var t=num(d.taux),m="";if(t>0&&t<SMIC)m="Attention : ce taux est inférieur au Smic horaire brut ("+eur(SMIC).replace(",00","")+" depuis le 1er juin 2026). Le minimum de la convention collective peut être plus élevé.";w.textContent=m;w.hidden=!m;var h=$("#ct-cdd");if(h)h.hidden=d.type!=="cdd";var r=$("#ct-renouv-w");if(r)r.hidden=d.type!=="cdi";}
+function warn(d){var w=$("#ct-warn");if(!w)return;var t=num(d.taux),m="";if(t>0&&t<SMIC)m="Attention : ce taux est inférieur au Smic horaire brut ("+eur(SMIC).replace(",00","")+" depuis le 1er décembre 2026). Le minimum de la convention collective peut être plus élevé.";w.textContent=m;w.hidden=!m;var h=$("#ct-cdd");if(h)h.hidden=d.type!=="cdd";var r=$("#ct-renouv-w");if(r)r.hidden=d.type!=="cdi";}
 function draw(){var d=collect(),s=$("#dv-sheet"),t=THEMES[VAR%3];s.className="ct dvh-"+["band","bar","center"][VAR%3];s.style.cssText="--dp:"+t[0]+";--da:"+t[1]+";--ds:"+t[2]+";--df:Inter,Arial,sans-serif;--dr:6px";s.innerHTML=sheet(d);warn(d);var lb=$("#ct-style-lab");if(lb)lb.textContent="Style "+(VAR%3+1)+" sur 3";save(d);}
 function save(d){var on=$("#ct-mem");if(on&&on.checked){var c={};for(var k in d)if(k!=="ssec")c[k]=d[k];try{localStorage.setItem(KEY,JSON.stringify(c));}catch(e){}}}
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){return null;}}

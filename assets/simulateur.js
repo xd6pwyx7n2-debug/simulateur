@@ -14,7 +14,7 @@
   var PRESETS = {
     "simulateur-indemnites-journalieres-maladie": [
       ["2 000 € · 15 jours", { s1: 2000, s2: 2000, s3: 2000, jours: 15 }],
-      ["SMIC · 30 jours", { s1: 1867.02, s2: 1867.02, s3: 1867.02, jours: 30 }],
+      ["SMIC · 30 jours", { s1: 1897.35, s2: 1897.35, s3: 1897.35, jours: 30 }],
       ["3 500 € · 60 jours", { s1: 3500, s2: 3500, s3: 3500, jours: 60 }],
       ["Auto-entrepreneur · 30 000 € BNC", { statut: "ae", activite: "bnc", ca: 30000, affil: 24, jours: 15 }],
       ["Auto-entrepreneur · 20 000 € vente", { statut: "ae", activite: "vente", ca: 20000, affil: 36, jours: 30 }]
@@ -69,18 +69,18 @@
     ],
     "simulateur-accident-du-travail": [
       ["2 500 € · 45 jours", { salaire: 2500, jours: 45 }],
-      ["1 867 € (SMIC) · 20 jours", { salaire: 1867.02, jours: 20 }],
+      ["1 897 € (SMIC) · 20 jours", { salaire: 1897.35, jours: 20 }],
       ["3 500 € · 90 jours", { salaire: 3500, jours: 90 }]
     ],
     "simulateur-brut-net": [
-      ["SMIC", { statut: "noncadre", brut: 1867.02 }],
+      ["SMIC", { statut: "noncadre", brut: 1897.35 }],
       ["1 800 € brut", { statut: "noncadre", brut: 1800 }],
       ["2 500 € brut", { statut: "noncadre", brut: 2500 }],
       ["Cadre · 4 000 €", { statut: "cadre", brut: 4000 }],
       ["Auto-entrepreneur · 3 000 € (BNC)", { statut: "ae", activite: "bnc", brut: 3000 }]
     ],
     "simulateur-net-brut": [
-      ["SMIC net", { statut: "noncadre", net: 1477.93 }],
+      ["SMIC net", { statut: "noncadre", net: 1501.94 }],
       ["1 800 € net", { statut: "noncadre", net: 1800 }],
       ["2 000 € net", { statut: "noncadre", net: 2000 }],
       ["Cadre · 3 000 € net", { statut: "cadre", net: 3000 }],
@@ -93,7 +93,7 @@
       ["Comparer 1 900 €", { heures: 35, brut: 1900 }]
     ],
     "simulateur-salaire-horaire-mensuel": [
-      ["SMIC · 12,31 €/h", { mode: "horaire", valeur: 12.31, heures: 35 }],
+      ["SMIC · 12,51 €/h", { mode: "horaire", valeur: 12.51, heures: 35 }],
       ["15 €/h", { mode: "horaire", valeur: 15, heures: 35 }],
       ["2 500 € / mois", { mode: "mensuel", valeur: 2500, heures: 35 }],
       ["30 000 € / an", { mode: "annuel", valeur: 30000, heures: 35 }]
@@ -130,7 +130,7 @@
     "simulateur-heures-supplementaires": [
       ["15 €/h · 8 h + 4 h", { tauxHoraire: 15, heures25: 8, heures50: 4 }],
       ["20 €/h · 8 h", { tauxHoraire: 20, heures25: 8, heures50: 0 }],
-      ["SMIC · 8 h", { tauxHoraire: 12.31, heures25: 8, heures50: 0 }]
+      ["SMIC · 8 h", { tauxHoraire: 12.51, heures25: 8, heures50: 0 }]
     ],
     "simulateur-temps-partiel": [
       ["80 % · 28 h", { salaireTempsComplet: 2500, heuresComplet: 35, heuresContrat: 28, heuresComplementaires: 0 }],
