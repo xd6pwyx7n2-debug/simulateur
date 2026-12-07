@@ -249,7 +249,7 @@ for _v in ("203 100 €", "83 600 €", "60 jours", "30 septembre", "2042-C PRO"
     if _v not in _ae: fail("guide devenir auto-entrepreneur : mention absente (%s)" % _v)
 # Guide prime de Noël 2026 : montants 2025 officiels (Service-Public), aucune invention pour 2026
 _pn = _g("prime-de-noel-2026-montants-date-de-versement-qui-y-a-droit")
-for _v in ("152,45 €", "228,68 €", "274,41 €", "60,98 €", "76,23 €", "16 décembre", "F1325", "pas encore publiés", "Limites"):
+for _v in ("152,45 €", "228,68 €", "274,41 €", "60,98 €", "76,23 €", "15 décembre", "F1325", "sous réserve de la publication du décret", "Limites"):
     if _v not in _pn: fail("guide prime de Noël : mention absente (%s)" % _v)
 # Guide devenir assistante maternelle : délais et chiffres Service-Public, limites assumées
 _am = _g("comment-devenir-assistante-maternelle-agrement-formation-demarches")
@@ -528,7 +528,7 @@ _aj = _page("aide-juridictionnelle")
 for _v in ("F18074", "12 957", "sdAJ", "55 %"):
     if _v not in _aj: fail("aide juridictionnelle : mention absente (%s)" % _v)
 _pn = _page("prime-de-noel")
-for _v in ("152,45", "442,11", "sdPN", "16 décembre"):
+for _v in ("152,45", "442,11", "sdPN", "15 décembre"):
     if _v not in _pn: fail("prime de Noël : mention absente (%s)" % _v)
 _ic = _page("interets-composes")
 for _v in ("F2365", "22 950", "sdIC", "1,7"):
