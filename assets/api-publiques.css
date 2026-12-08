@@ -1,0 +1,10 @@
+.sd-api{border:1.5px solid var(--line,#ddd2b9);border-radius:16px;padding:16px;margin:16px 0}
+.sd-api[hidden]{display:none}
+.sd-api label{display:block;margin:10px 0 4px}
+.sd-api input,.sd-api select{width:100%;box-sizing:border-box;font-size:1rem;padding:10px 12px;border:1.5px solid var(--line,#ddd2b9);border-radius:12px}
+.sd-api button,.sd-api-inline button{min-height:44px;width:auto!important;margin:10px 8px 0 0!important}
+.sd-api summary{cursor:pointer;font-weight:700;min-height:32px}
+.sd-api small,.sd-api-inline small{display:block;margin-top:8px;opacity:.85}
+@media print{.sd-api,.sd-api-inline{display:none}}
+.sd-api button,.sd-api-inline button{font:700 .95rem Inter,sans-serif;padding:10px 16px;border:1.5px solid var(--ink,#1b1f2a);border-radius:12px;background:#fff;color:#1b1f2a;cursor:pointer;box-shadow:none!important}
+.sd-api button:disabled{opacity:.7;cursor:default}

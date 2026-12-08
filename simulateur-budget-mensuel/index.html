@@ -349,7 +349,9 @@
 <link rel="preload" href="/assets/fonts/inter-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/theme.css">
 <script src="/assets/theme.js"></script>
-<link rel="stylesheet" href="/assets/signature.css"></head>
+<link rel="stylesheet" href="/assets/signature.css"><link rel="stylesheet" href="/assets/api-publiques.css">
+<script src="/assets/api-publiques.js" defer></script>
+</head>
 
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -386,12 +388,12 @@
   </section>
   <section class="calculator bd-calc" id="calcul">
     <h2>Mon budget du mois</h2>
-    <p class="bd-intro">Remplissez les cases avec des montants mensuels. Rien n'est enregistré : tout reste dans votre navigateur.</p>
+    <p class="bd-intro">Remplissez les cases avec des montants mensuels. Rien n'est enregistré : vos montants restent dans votre navigateur.</p>
     <fieldset class="bd-grp bd-g1"><legend><span>1</span>Mes revenus</legend>
       <div class="field-row"><div class="field"><label for="rev">Revenus nets du mois (euros)</label><input type="number" id="rev" min="0" step="10" value="2000" placeholder="0" inputmode="decimal"><small class=hint>Salaires, allocations, pensions après prélèvement à la source.</small></div></div></fieldset>
     <fieldset class="bd-grp bd-g2"><legend><span>2</span>Mes besoins</legend>
       <div class="field-row"><div class="field"><label for="log">Logement (loyer, charges)</label><input type="number" id="log" min="0" step="10" value="700" placeholder="0" inputmode="decimal"></div><div class="field"><label for="ene">Énergie et eau</label><input type="number" id="ene" min="0" step="10" value="90" placeholder="0" inputmode="decimal"></div><div class="field"><label for="ali">Alimentation</label><input type="number" id="ali" min="0" step="10" value="300" placeholder="0" inputmode="decimal"></div></div>
-      <div class="field-row"><div class="field"><label for="tra">Transports</label><input type="number" id="tra" min="0" step="10" value="120" placeholder="0" inputmode="decimal"></div><div class="field"><label for="san">Santé, mutuelle</label><input type="number" id="san" min="0" step="10" value="60" placeholder="0" inputmode="decimal"></div><div class="field"><label for="ass">Assurances</label><input type="number" id="ass" min="0" step="10" value="50" placeholder="0" inputmode="decimal"></div><div class="field"><label for="cre">Crédits en cours</label><input type="number" id="cre" min="0" step="10" value="0" placeholder="0" inputmode="decimal"><small class=hint>Auto, consommation, hors futur prêt immobilier.</small></div></div></fieldset>
+      <div class="field-row"><div class="field"><label for="tra">Transports</label><input type="number" id="tra" min="0" step="10" value="120" placeholder="0" inputmode="decimal"></div><div class="field"><label for="san">Santé, mutuelle</label><input type="number" id="san" min="0" step="10" value="60" placeholder="0" inputmode="decimal"></div><div class="field"><label for="ass">Assurances</label><input type="number" id="ass" min="0" step="10" value="50" placeholder="0" inputmode="decimal"></div><div class="field"><label for="cre">Crédits en cours</label><input type="number" id="cre" min="0" step="10" value="0" placeholder="0" inputmode="decimal"><small class=hint>Auto, consommation, hors futur prêt immobilier.</small></div></div><details class="sd-api" data-sd-api="carburant"><summary>Estimer mon budget carburant</summary><label for="ca-dep">Département</label><input id="ca-dep" data-c="dep" type="text" inputmode="numeric" maxlength="3" placeholder="87"><label for="ca-fuel">Carburant</label><select id="ca-fuel" data-c="fuel"><option value="gazole">Gazole</option><option value="e10">SP95-E10</option><option value="sp95">SP95</option><option value="sp98">SP98</option><option value="e85">E85</option></select><label for="ca-km">Kilomètres par mois</label><input id="ca-km" data-c="km" type="text" inputmode="decimal" placeholder="800"><label for="ca-conso">Consommation (litres aux 100 km)</label><input id="ca-conso" data-c="conso" type="text" inputmode="decimal" placeholder="6"><button type="button" class="cv-btn" data-go>Estimer</button><div data-out role="status"></div><small>Seuls le département et le carburant sont envoyés à data.economie.gouv.fr. Carburant seul, sans assurance ni entretien.</small></details></fieldset>
     <fieldset class="bd-grp bd-g3"><legend><span>3</span>Mes envies</legend>
       <div class="field-row"><div class="field"><label for="abo">Abonnements, téléphone, internet</label><input type="number" id="abo" min="0" step="10" value="60" placeholder="0" inputmode="decimal"></div><div class="field"><label for="loi">Loisirs, sorties</label><input type="number" id="loi" min="0" step="10" value="150" placeholder="0" inputmode="decimal"></div><div class="field"><label for="aut">Autres dépenses</label><input type="number" id="aut" min="0" step="10" value="100" placeholder="0" inputmode="decimal"></div></div></fieldset>
     <fieldset class="bd-grp bd-g4"><legend><span>4</span>Mon épargne</legend>
