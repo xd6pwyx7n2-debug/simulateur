@@ -3,7 +3,7 @@
 "use strict";
 var $=function(s,r){return (r||document).querySelector(s);}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
 var KEY="sd-cv-v1", FIELDS=["prenom","nom","titre","email","tel","ville","web","profil","comp","langues","interets","permis"];
-var memOn=false, seed=0, hist=[], expN=0, eduN=0;
+var PHOTO="", memOn=false, seed=0, hist=[], expN=0, eduN=0;
 function E(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 /* ---------- aléatoire reproductible ---------- */
 function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
@@ -38,6 +38,7 @@ function list(t){return String(t||"").split(/[\n;,]+/).map(function(x){return x.
 function collect(){
   var d={};FIELDS.forEach(function(k){var e=document.getElementById("f-"+k);d[k]=e?e.value:"";});
   var g=function(f,k){var e=f.querySelector('[data-k="'+k+'"]');return e?e.value:"";};
+  d.photo=PHOTO;
   d.exp=$$("#exp-list .cv-rep").map(function(f){return{poste:g(f,"poste"),org:g(f,"org"),lieu:g(f,"lieu"),deb:g(f,"deb"),fin:g(f,"fin"),miss:g(f,"miss")};});
   d.edu=$$("#edu-list .cv-rep").map(function(f){return{dipl:g(f,"dipl"),ecole:g(f,"ecole"),per:g(f,"per"),det:g(f,"det")};});
   return d;
@@ -51,6 +52,7 @@ function parts(d,tl){
   var nm=(fn||ln)?(fn?'<span class="fn">'+E(fn)+'</span>':"")+(fn&&ln?" ":"")+(ln?'<span class="ln">'+E(ln)+'</span>':""):'<span class="fn">Prénom</span> <span class="ln">Nom</span>';
   var ct=[];if(d.email)ct.push(["m",E(d.email)]);if(d.tel)ct.push(["t",E(d.tel)]);if(d.ville)ct.push(["v",E(d.ville)]);if(d.web)ct.push(["w",E(d.web)]);
   P.ctl=ct.map(function(x){return'<li class="ci-'+x[0]+'">'+x[1]+"</li>";}).join("");
+  P.ph=d.photo?'<img class="ph" src="'+E(d.photo)+'" alt="">':"";
   P.head='<div class="hd"><h1 class="nm">'+nm+'</h1>'+(tt?'<p class="tt">'+tt+'</p>':"")+'</div>';
   P.nm=nm;P.tt=tt;var ini=((d.prenom||"").trim().charAt(0)+(d.nom||"").trim().charAt(0)).toUpperCase()||"CV";P.mono='<div class="mn" aria-hidden="true">'+E(ini)+'</div>';
   P.profil=d.profil.trim()?sec("s-pro",SEC.profil,"<p>"+E(d.profil).replace(/\n/g,"<br>")+"</p>",tl):"";
@@ -74,13 +76,13 @@ function render(d,st){
   var vars="--p:"+st.P+";--p2:"+st.P2+";--a:"+st.A+";--h:"+st.HL+";--soft:"+st.soft+";--hf:"+st.hf+";--bf:"+st.bf+";--fs:"+st.fs+";--r:"+st.rad+";--sw:"+st.sw;
   var ctU='<ul class="ct">'+P.ctl+'</ul>', ctI='<ul class="ct ct-in">'+P.ctl+'</ul>';
   switch(st.lay){
-    case"sl":body='<aside class="c-side">'+(st.mono?P.mono:"")+ctU+P.comp+P.lang+P.int+'</aside><div class="c-main">'+P.head+P.profil+P.exp+P.edu+'</div>';break;
-    case"sr":body='<div class="c-main">'+P.head+P.profil+P.exp+P.edu+'</div><aside class="c-side">'+(st.mono?P.mono:"")+ctU+P.comp+P.lang+P.int+'</aside>';break;
-    case"hr":body='<header class="c-hero"><h1 class="nm">'+P.nm+'</h1>'+(P.tt?'<p class="tt">'+P.tt+'</p>':"")+'</header><ul class="ct ct-in c-strip">'+P.ctl+'</ul><div class="c-body2"><div class="c-main">'+P.profil+P.exp+P.edu+'</div><aside class="c-side">'+P.comp+P.lang+P.int+'</aside></div>';break;
-    case"bd":body='<header class="c-band"><div><h1 class="nm">'+P.nm+'</h1>'+(P.tt?'<p class="tt">'+P.tt+'</p>':"")+'</div>'+ctU+'</header><div class="c-body"><div class="c-main">'+P.profil+P.exp+P.edu+'</div><aside class="c-side">'+P.comp+P.lang+P.int+'</aside></div>';break;
-    case"ce":body=P.head+ctI.replace('<ul class="ct ct-in">','<ul class="ct ct-in" style="justify-content:center;margin:-4pt 0 12pt">')+P.profil+P.exp+P.edu+P.comp+P.lang+P.int;break;
-    case"tl":body=P.head+ctI.replace('<ul class="ct ct-in">','<ul class="ct ct-in" style="margin:-6pt 0 12pt">')+P.profil+P.exp+P.edu+P.comp+P.lang+P.int;break;
-    default:body='<div class="hd">'+'<h1 class="nm">'+P.nm+'</h1>'+(P.tt?'<p class="tt">'+P.tt+'</p>':"")+ctI+'</div><div class="cv-body">'+P.profil+P.exp+P.edu+P.comp+P.lang+P.int+'</div>';
+    case"sl":body='<aside class="c-side">'+(P.ph||(st.mono?P.mono:""))+ctU+P.comp+P.lang+P.int+'</aside><div class="c-main">'+P.head+P.profil+P.exp+P.edu+'</div>';break;
+    case"sr":body='<div class="c-main">'+P.head+P.profil+P.exp+P.edu+'</div><aside class="c-side">'+(P.ph||(st.mono?P.mono:""))+ctU+P.comp+P.lang+P.int+'</aside>';break;
+    case"hr":body='<header class="c-hero">'+P.ph+'<h1 class="nm">'+P.nm+'</h1>'+(P.tt?'<p class="tt">'+P.tt+'</p>':"")+'</header><ul class="ct ct-in c-strip">'+P.ctl+'</ul><div class="c-body2"><div class="c-main">'+P.profil+P.exp+P.edu+'</div><aside class="c-side">'+P.comp+P.lang+P.int+'</aside></div>';break;
+    case"bd":body='<header class="c-band">'+P.ph+'<div><h1 class="nm">'+P.nm+'</h1>'+(P.tt?'<p class="tt">'+P.tt+'</p>':"")+'</div>'+ctU+'</header><div class="c-body"><div class="c-main">'+P.profil+P.exp+P.edu+'</div><aside class="c-side">'+P.comp+P.lang+P.int+'</aside></div>';break;
+    case"ce":body=P.head.replace('<div class="hd">','<div class="hd">'+P.ph)+ctI.replace('<ul class="ct ct-in">','<ul class="ct ct-in" style="justify-content:center;margin:-4pt 0 12pt">')+P.profil+P.exp+P.edu+P.comp+P.lang+P.int;break;
+    case"tl":body=P.head.replace('<div class="hd">','<div class="hd">'+P.ph)+ctI.replace('<ul class="ct ct-in">','<ul class="ct ct-in" style="margin:-6pt 0 12pt">')+P.profil+P.exp+P.edu+P.comp+P.lang+P.int;break;
+    default:body='<div class="hd">'+P.ph+'<h1 class="nm">'+P.nm+'</h1>'+(P.tt?'<p class="tt">'+P.tt+'</p>':"")+ctI+'</div><div class="cv-body">'+P.profil+P.exp+P.edu+P.comp+P.lang+P.int+'</div>';
   }
   if(st.lay==="ce"||st.lay==="tl"){/* l'en-tête contient déjà nom et titre ; les coordonnées suivent */
     body=body.replace(/<div class="hd">(.*?)<\/div>(<ul class="ct ct-in"[^>]*>.*?<\/ul>)/,function(m,a,b){return'<div class="hd">'+a+b+'</div>';});
@@ -178,7 +180,7 @@ document.addEventListener("click",function(e){
 });
 /* ---------- mémoire locale (facultative) ---------- */
 function save(){
-  if(!memOn)return; try{localStorage.setItem(KEY,JSON.stringify({d:collect(),seed:seed}));}catch(e){}
+  if(!memOn)return; try{var cd=collect();delete cd.photo;localStorage.setItem(KEY,JSON.stringify({d:cd,seed:seed}));}catch(e){}
 }
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){return null;}}
 function fill(d){
@@ -246,6 +248,20 @@ function mkDocx(d){
 }
 function status(t){if(live){live.textContent="";setTimeout(function(){live.textContent=t;},40);}}
 function fname(d){return"cv-"+((d.prenom+"-"+d.nom).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"modele");}
+function setPhoto(u){PHOTO=u||"";var b=$("#cv-photo-del"),i=$("#f-photo");if(b)b.hidden=!PHOTO;if(i&&!PHOTO)i.value="";}
+function readPhoto(file){
+  if(!file)return;
+  if(!/^image\/(jpeg|png|webp)$/.test(file.type)){status("Format non pris en charge : utilisez une image JPEG, PNG ou WebP.");return;}
+  if(file.size>12*1024*1024){status("Image trop lourde (12 Mo maximum).");return;}
+  var url=URL.createObjectURL(file),img=new Image();
+  img.onload=function(){
+    var n=Math.min(img.naturalWidth,img.naturalHeight),c=document.createElement("canvas");c.width=c.height=320;
+    c.getContext("2d").drawImage(img,(img.naturalWidth-n)/2,(img.naturalHeight-n)/2,n,n,0,0,320,320);
+    URL.revokeObjectURL(url);setPhoto(c.toDataURL("image/jpeg",.85));draw();status("Photo ajoutée");
+  };
+  img.onerror=function(){URL.revokeObjectURL(url);status("Impossible de lire cette image.");};
+  img.src=url;
+}
 function init(){
   var m=load(), mem=$("#cv-mem");
   seed=Math.floor(Math.random()*900000)+100000;
@@ -256,7 +272,9 @@ function init(){
   $("#add-exp").addEventListener("click",function(){var f=addRep("exp");f.querySelector("input").focus();draw();});
   $("#add-edu").addEventListener("click",function(){var f=addRep("edu");f.querySelector("input").focus();draw();});
   $("#cv-example").addEventListener("click",function(){fill(EX);draw();status("Exemple chargé : remplacez-le par vos informations");});
-  $("#cv-clear").addEventListener("click",function(){fill({});draw();status("Formulaire vidé");});
+  $("#f-photo").addEventListener("change",function(e){readPhoto(e.target.files&&e.target.files[0]);});
+  $("#cv-photo-del").addEventListener("click",function(){setPhoto("");draw();status("Photo retirée");});
+  $("#cv-clear").addEventListener("click",function(){fill({});setPhoto("");draw();status("Formulaire vidé");});
   $("#cv-new").addEventListener("click",function(){newSeed(false);});
   $("#cv-back").addEventListener("click",function(){newSeed(true);});
   $("#cv-pdf").addEventListener("click",function(){

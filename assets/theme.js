@@ -406,3 +406,18 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",run); else run();
 })();
+
+/* Modèles de lettres : rappel sur l'envoi en recommandé en ligne (La Poste) */
+(function(){
+  function go(){try{
+    if(!/^\/modele-lettre-[^\/]+\/?$/.test(location.pathname))return;
+    var box=document.querySelector(".lt-faq");
+    if(!box||document.getElementById("sd-lre"))return;
+    var d=document.createElement("section");d.id="sd-lre";d.className="lt-box";
+    d.innerHTML='<h2>Envoyer en recommandé sans aller à La Poste</h2>'+
+      '<p>La Poste propose la <a href="https://www.laposte.fr/lettre-recommandee" target="_blank" rel="noopener noreferrer">lettre recommandée en ligne</a> : vous l\'envoyez en ligne, sans vous déplacer. Vous pouvez y ajouter un avis de réception numérique, que La Poste présente comme ayant la même valeur juridique qu\'un avis de réception classique ; il reste consultable un an dans votre espace client (<a href="https://aide.laposte.fr/kb/fr/la-lettre-recommandee-en-ligne-535074" target="_blank" rel="noopener noreferrer">page d\'aide de La Poste</a>).</p>'+
+      '<p class="note">Les tarifs sont affichés sur le site de La Poste. Pour une démarche officielle, vérifiez que l\'envoi en ligne est accepté : en cas de doute, un recommandé déposé au guichet reste valable.</p>';
+    box.parentNode.insertBefore(d,box.nextSibling);
+  }catch(e){}}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
+})();

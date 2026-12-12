@@ -182,3 +182,13 @@ html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .cv.l-sl .c-main .nm .fn,.cv.l-sr .c-main .nm .fn{display:block;color:var(--a)}
 .cv.l-sl .c-main .nm .ln,.cv.l-sr .c-main .nm .ln{display:block}
 @media print{.cv.l-hr{height:auto}}
+
+/* photo facultative (recadrée en carré dans le navigateur) */
+.cv .ph{display:block;width:62pt;height:62pt;border-radius:50%;object-fit:cover}
+.cv.l-sl .ph,.cv.l-sr .ph{width:78pt;height:78pt;margin:0 0 14pt}
+.cv.l-hr .c-hero .ph{position:relative;z-index:1;float:right;margin:0 0 8pt 14pt;width:70pt;height:70pt;box-shadow:0 0 0 3pt rgba(255,255,255,.55)}
+.cv.l-bd .c-band .ph{width:72pt;height:72pt;box-shadow:0 0 0 3pt rgba(255,255,255,.5)}
+.cv.l-ce .hd .ph{margin:0 auto 8pt;width:70pt;height:70pt}
+.cv.l-tl .hd .ph,.cv.l-cd .hd .ph{float:right;margin:0 0 6pt 14pt;width:68pt;height:68pt}
+.cv.l-cd .hd .ph{box-shadow:0 0 0 3pt rgba(255,255,255,.5)}
+.cv .hd .ph{margin-bottom:8pt}
