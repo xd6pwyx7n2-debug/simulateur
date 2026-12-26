@@ -44,9 +44,9 @@ Exemple de commentaire attendu dans `params.js` :
 ```js
 smic: {                       // décret du SMIC, en vigueur depuis le 1er juin 2026
   depuis: "2026-06-01",
-  horaire: 12.31,
-  brutMensuel35h: 1867.02,
-  netMensuel35h: 1477.93
+  horaire: 12.51,
+  brutMensuel35h: 1897.35,
+  netMensuel35h: 1501.94
 },
 ```
 

@@ -19,7 +19,7 @@ function ext(u){return/^data:image\/png/.test(u)?"png":"jpeg";}
 function num(v){v=parseFloat(String(v).replace(",","."));return isFinite(v)?v:0;}
 function eur(n){return n.toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2}).replace(/[  ]/g," ")+" €";}
 var THEMES=[["#1f2a6b","#e8590c","#eef0fb"],["#0f6b63","#2fb8a8","#eaf7f5"],["#3b3b45","#b8860b","#f4f2ee"]],VAR=0;
-var SMIC=12.31;
+var SMIC=12.51;
 function collect(){var d={};$$("#ct-form [data-f]").forEach(function(e){d[e.dataset.f]=e.type==="checkbox"?(e.checked?"1":""):e.value;});return d;}
 function addMonths(s,n){var a=s.split("-"),dt=new Date(+a[0],+a[1]-1+n,+a[2]);return dt;}
 function essai(d){

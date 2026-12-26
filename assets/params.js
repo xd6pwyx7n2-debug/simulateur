@@ -9,11 +9,11 @@
  */
 window.SD_PARAMS = {
   verifie: "2026-10-17",
-  smic: {                       // décret du SMIC, en vigueur depuis le 1er juin 2026
-    depuis: "2026-06-01",
-    horaire: 12.31,
-    brutMensuel35h: 1867.02,
-    netMensuel35h: 1477.93      // info.gouv.fr
+  smic: {                       // décret n° 2026-1082 du 25 novembre 2026, en vigueur depuis le 1er décembre 2026 (+1,6 %)
+    depuis: "2026-12-01",
+    horaire: 12.51,             // vie-publique.fr (communiqué du 17/12/2026)
+    brutMensuel35h: 1897.35,    // 12,51 x 151,67 h
+    netMensuel35h: 1501.94      // info.gouv.fr « Ce qui change en décembre 2026 »
   },
   fonctionPublique: {          // point d'indice inchangé depuis le 1er juillet 2023 (CDG 33, juin 2026)
     depuis: "2023-07-01",

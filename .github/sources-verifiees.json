@@ -15,15 +15,15 @@
   ]
  },
  "smic": {
-  "date_relecture": "2026-11-01",
+  "date_relecture": "2026-12-21",
   "urls": [
    "https://www.service-public.gouv.fr/particuliers/vosdroits/F2300"
   ],
   "regles_confirmees": [
-   "12,31 € brut/h et 1 867,02 € brut/mois à 35 h (fiche vérifiée le 1er juin 2026)"
+   "12,51 € brut/h et 1 897,35 € brut/mois à 35 h depuis le 1er décembre 2026 (décret n° 2026-1082 du 25 novembre 2026, vie-publique.fr et info.gouv.fr consultés le 21 décembre 2026)"
   ],
   "non_verifie": [
-   "Smic net : ratio info.gouv.fr non relu à cette date"
+   "Texte du décret sur Légifrance non relu directement (site non accessible depuis notre environnement)"
   ]
  },
  "salaire-horaire-mensuel": {

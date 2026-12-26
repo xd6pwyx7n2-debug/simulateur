@@ -121,7 +121,7 @@ for _s in ("indemnite-depart-retraite", "smic", "salaire-horaire-mensuel", "pror
     _urls = re.findall(r'"(https://[^"]+)"', _e)
     if not _urls or not OFFICIEL.match(_urls[0]): fail("sources : %s, source principale non officielle ou absente" % _s)
     if not re.search(r'(?:"|\))\s*,\s*(?:"20\d\d-\d\d-\d\d"|false)\s*,', _e) and not re.search(r',\s*(?:"20\d\d-\d\d-\d\d"|false)\s*,', _e): fail("sources : %s, date de relecture manquante (ISO ou false)" % _s)
-    if re.search(r'"20(\d\d)-(\d\d)-(\d\d)"', _e) and not re.search(r'"2026-1[01]-\d\d"', _e): fail("sources : %s, date de relecture invraisemblable" % _s)
+    if re.search(r'"20(\d\d)-(\d\d)-(\d\d)"', _e) and not re.search(r'"2026-1[012]-\d\d"', _e): fail("sources : %s, date de relecture invraisemblable" % _s)
 # Registre des sources relues : la date affichée doit correspondre à une relecture enregistrée, et chaque lien doit y figurer
 _reg = json.load(open(os.path.join(ROOT, ".github", "sources-verifiees.json"), encoding="utf-8"))
 for _s, _r in _reg.items():
@@ -201,8 +201,8 @@ for _v in ("48 900 €", "4 075 €", "12 225 €", "annoncés", "arrêté offic
     if _v not in _p27: fail("PASS 2027 : mention absente (%s)" % _v)
 if round(48900/12, 2) != 4075.0 or round(48900/48060 - 1, 4) != 0.0175 and round((48900/48060-1)*100, 2) != 1.75: fail("PASS 2027 : arithmétique 48 900 / 12 ou hausse incohérente")
 if "4 005 €" not in _p27 or "reste soumis au plafond 2026" not in _p27: fail("PASS 2027 : règle de la période de travail absente")
-if "12,31 €" not in _s27 or "1 867,02 €" not in _s27 or "pas encore connu" not in _s27: fail("Smic 2027 : montant actuel ou statut absent")
-if round(12.31*1.01, 2) != 12.43 or round(1867.02*1.01, 2) != 1885.69: fail("Smic 2027 : exemple pédagogique faux")
+if "12,51 €" not in _s27 or "1 897,35 €" not in _s27 or "pas encore connu" not in _s27: fail("Smic 2027 : montant actuel ou statut absent")
+if round(12.51*1.01, 2) != 12.64 or round(1897.35*1.01, 2) != 1916.32: fail("Smic 2027 : exemple pédagogique faux")
 if "n'est pas encore connu" not in _s27 and "pas encore connu" not in _s27: fail("Smic 2027 présenté comme connu")
 for _l in ("/guides/plafond-securite-sociale-2027-montants-ce-qui-change/", "/guides/smic-2027-revalorisation-1er-janvier-ce-que-lon-sait/", "/guides/budget-2027-ce-qui-est-propose-et-ce-qui-est-vote/", "/guides/journee-de-solidarite-2027-date-regles-remuneration/"):
     if _l not in _h27: fail("hub 2027 : lien absent (%s)" % _l)
@@ -239,9 +239,9 @@ for _bad in ("honte", "coupable de", "faute de votre part", "vous avez mal gér�
 if "sponsored" in _su or "lien partenaire" in _su: fail("guide surendettement : pas de lien affilié sans programme déclaré")
 # Guide métiers sans diplôme : écarts au Smic recalculés, sources Onisep, aucune promesse excessive
 _md = _g("metiers-sans-diplome-au-dessus-du-smic-acces-et-salaires")
-for _v in ("2 130 €", "1 888 €", "1 867,02 €", "262,98 €", "20,98 €", "FIMO", "onisep.fr", "Limites"):
+for _v in ("2 130 €", "1 888 €", "1 897,35 €", "232,65 €", "9,35 €", "FIMO", "onisep.fr", "Limites"):
     if _v not in _md: fail("guide métiers sans diplôme : mention absente (%s)" % _v)
-if round(2130 - 1867.02, 2) != 262.98 or round(1888 - 1867.02, 2) != 20.98: fail("guide métiers sans diplôme : écart au Smic faux")
+if round(2130 - 1897.35, 2) != 232.65 or round(1897.35 - 1888, 2) != 9.35: fail("guide métiers sans diplôme : écart au Smic faux")
 if "sans diplôme ne veut pas dire sans formation" not in _md: fail("guide métiers sans diplôme : nuance « sans formation » absente")
 # Guide devenir auto-entrepreneur : chiffres Service-Public, limites assumées
 _ae = _g("comment-devenir-auto-entrepreneur-micro-entrepreneur-etapes")
@@ -426,7 +426,7 @@ for _v in ("14 jours", "2 ans", "27 novembre 2026", "F10485", "F11094", "F10868"
     if _v not in _bf: fail("guide Black Friday : mention absente (%s)" % _v)
 # Guide ce qui change au 1er janvier 2027
 _cj = _g("ce-qui-change-au-1er-janvier-2027-vote-ou-en-projet-budget-smic-impot-retraite")
-for _v in ("1er janvier 2027", "1 867,02 €", "7 000 €", "Salairia", "PLFSS", "mi-décembre", "Limites"):
+for _v in ("1er janvier 2027", "1 897,35 €", "7 000 €", "Salairia", "PLFSS", "1er déc.", "Limites"):
     if _v not in _cj: fail("guide 1er janvier 2027 : mention absente (%s)" % _v)
 # Guide trêve hivernale
 _th = _g("treve-hivernale-2026-2027-expulsion-coupures-energie-eau-ce-qui-est-interdit")
