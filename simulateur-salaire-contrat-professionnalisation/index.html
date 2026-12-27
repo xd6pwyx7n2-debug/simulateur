@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Salaire en contrat de professionnalisation : barème 2026</title>
+  <meta name="description" content="Calculez le salaire minimum en contrat de professionnalisation selon votre âge et votre diplôme, en pourcentage du SMIC, avec le net estimé.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://simudroit.fr/simulateur-salaire-contrat-professionnalisation/">
+  <link rel="icon" href="https://simudroit.fr/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="https://simudroit.fr/favicon.ico" sizes="48x48">
+  <link rel="icon" href="https://simudroit.fr/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="https://simudroit.fr/apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Salaire en contrat de professionnalisation : barème 2026">
+  <meta property="og:description" content="Calculez le salaire minimum en contrat de professionnalisation selon votre âge et votre diplôme, en pourcentage du SMIC, avec le net estimé.">
+  <meta property="og:url" content="https://simudroit.fr/simulateur-salaire-contrat-professionnalisation/">
+  <meta property="og:image" content="https://simudroit.fr/assets/og/simulateur-salaire-contrat-professionnalisation.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="SimuDroit">
+  <meta property="og:locale" content="fr_FR">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://simudroit.fr/assets/og/simulateur-salaire-contrat-professionnalisation.jpg">
+  <meta name="twitter:title" content="Salaire en contrat de professionnalisation : barème 2026">
+  <meta name="twitter:description" content="Calculez le salaire minimum en contrat de professionnalisation selon votre âge et votre diplôme, en pourcentage du SMIC, avec le net estimé.">
+
+  <style>
+    :root {
+      --primary:#0d5d7f;
+      --secondary:#00a896;
+      --dark:#17324d;
+      --text:#263746;
+      --muted:#566574;
+      --background:#f5f8fa;
+      --white:#fff;
+      --border:#dce5ea;
+      --success:#087f5b;
+      --warning:#9a6700;
+    }
+
+    * {
+      box-sizing:border-box;
+    }
+
+    body {
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:var(--background);
+      color:var(--text);
+      line-height:1.6;
+    }
+
+    header {
+      background:linear-gradient(135deg,var(--primary),#084763);
+      color:white;
+      padding:18px 20px;
+    }
+
+    .header-inner {
+      max-width:1050px;
+      margin:auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .logo {
+      font-size:1.45rem;
+      font-weight:800;
+      text-decoration:none;
+      color:white;
+    }
+
+    .logo span {
+      color:#7ee0d5;
+    }
+
+    main {
+      max-width:1050px;
+      margin:auto;
+      padding:25px 20px 60px;
+    }
+
+    .breadcrumb {
+      font-size:.9rem;
+      color:var(--muted);
+      margin-bottom:28px;
+    }
+
+    .breadcrumb a {
+      color:var(--primary);
+      text-decoration:none;
+    }
+
+    .hero {
+      text-align:center;
+      max-width:800px;
+      margin:0 auto 30px;
+    }
+
+    h1 {
+      color:var(--dark);
+      font-size:clamp(2rem,5vw,3rem);
+      line-height:1.15;
+      margin:0 0 15px;
+    }
+
+    .hero p {
+      color:var(--muted);
+      font-size:1.08rem;
+      margin:0;
+    }
+
+    .calculator {
+      background:var(--white);
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:28px;
+      max-width:720px;
+      margin:0 auto 35px;
+      box-shadow:0 8px 30px rgba(23,50,77,.06);
+    }
+
+    .calculator h2 {
+      margin-top:0;
+      color:var(--dark);
+    }
+
+    .intro-note {
+      background:#eef7f8;
+      border-left:4px solid var(--secondary);
+      padding:14px 16px;
+      border-radius:8px;
+      margin-bottom:22px;
+      font-size:.95rem;
+    }
+
+    .field {
+      margin-bottom:18px;
+    }
+
+    label {
+      display:block;
+      font-weight:700;
+      margin-bottom:7px;
+      color:var(--dark);
+    }
+
+    input,
+    select {
+      width:100%;
+      padding:13px 14px;
+      border:1px solid var(--border);
+      border-radius:9px;
+      font-size:1rem;
+      color:var(--text);
+      background:white;
+    }
+
+    input:focus,
+    select:focus {
+      outline:3px solid rgba(0,168,150,.15);
+      border-color:var(--secondary);
+    }
+
+    .field-help {
+      font-size:.84rem;
+      color:var(--muted);
+      margin-top:5px;
+    }
+
+    button {
+      width:100%;
+      border:0;
+      border-radius:10px;
+      padding:14px 18px;
+      background:var(--primary);
+      color:white;
+      font-size:1rem;
+      font-weight:700;
+      cursor:pointer;
+      margin-top:5px;
+    }
+
+    button:hover {
+      background:#084763;
+    }
+
+    .result {
+      display:none;
+      margin-top:22px;
+      background:#edf9f5;
+      border:1px solid #b9e6d7;
+      border-radius:12px;
+      padding:22px;
+    }
+
+    .result.visible {
+      display:block;
+    }
+
+    .result-title {
+      color:var(--success);
+      font-weight:800;
+      margin-bottom:8px;
+    }
+
+    .result-main {
+      font-size:2.3rem;
+      line-height:1.2;
+      font-weight:800;
+      color:var(--dark);
+      margin-bottom:18px;
+    }
+
+    .result-row {
+      display:flex;
+      justify-content:space-between;
+      gap:15px;
+      padding:9px 0;
+      border-bottom:1px solid rgba(8,127,91,.15);
+    }
+
+    .result-row:last-child {
+      border-bottom:0;
+    }
+
+    .official-link {
+      display:block;
+      margin-top:20px;
+      padding:13px 15px;
+      background:white;
+      border:1px solid var(--border);
+      border-radius:9px;
+      color:var(--primary);
+      font-weight:700;
+      text-decoration:none;
+    }
+
+    .official-link:hover {
+      border-color:var(--secondary);
+    }
+
+    .warning {
+      background:#fff8e8;
+      border-left:4px solid #d89b19;
+      padding:15px 16px;
+      border-radius:8px;
+      margin-top:18px;
+      font-size:.9rem;
+    }
+
+    .info-section {
+      background:white;
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:25px;
+      margin-bottom:25px;
+    }
+
+    .info-section h2 {
+      color:var(--dark);
+      margin-top:0;
+    }
+
+    .info-section h3 {
+      color:var(--primary);
+      margin-bottom:7px;
+    }
+
+    .info-section a {
+      color:var(--primary);
+      font-weight:600;
+    }
+
+    .links-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:12px;
+    }
+
+    .links-grid a {
+      display:block;
+      background:#f7fafb;
+      border:1px solid var(--border);
+      padding:14px;
+      border-radius:10px;
+      color:var(--primary);
+      text-decoration:none;
+      font-weight:700;
+    }
+
+    footer {
+      background:#17324d;
+      color:#dce7ed;
+      text-align:center;
+      padding:28px 20px;
+      font-size:.9rem;
+    }
+
+    footer a {
+      color:#9de5dc;
+    }
+
+    @media (max-width:600px) {
+      main {
+        padding:20px 14px 45px;
+      }
+
+      .calculator,
+      .info-section {
+        padding:20px;
+      }
+
+      .result-row {
+        flex-direction:column;
+        gap:2px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/simulateur.css">
+  <script src="../assets/params.js"></script>
+  <style>
+    table.sd-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.95rem;background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+    table.sd-table th,table.sd-table td{padding:10px 12px;border-bottom:1px solid var(--border);text-align:left}
+    table.sd-table th{background:#eef5f8;color:var(--dark)}
+    table.sd-table tr:last-child td{border-bottom:0}
+    .table-wrap{overflow-x:auto}
+  </style>
+
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "WebSite", "name": "SimuDroit", "url": "https://simudroit.fr/"}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "WebPage", "name": "Salaire en contrat de professionnalisation : minimum selon l'âge et le diplôme", "url": "https://simudroit.fr/simulateur-salaire-contrat-professionnalisation/", "description": "Calculez le salaire minimum en contrat de professionnalisation selon votre âge et votre diplôme, en pourcentage du SMIC, avec le net estimé.", "inLanguage": "fr-FR", "dateModified": "2026-12-26"}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://simudroit.fr/"}, {"@type": "ListItem", "position": 2, "name": "Salaire en contrat de professionnalisation", "item": "https://simudroit.fr/simulateur-salaire-contrat-professionnalisation/"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel est le salaire d'un salarié de 20 ans en contrat de professionnalisation ?", "acceptedAnswer": {"@type": "Answer", "text": "55 % du SMIC s'il n'a pas de bac professionnel, soit 1 043,54 € brut par mois avec le SMIC en vigueur depuis le 1er décembre 2026, et 65 % s'il est titulaire d'un bac professionnel ou d'un diplôme équivalent, soit 1 233,28 €."}}, {"@type": "Question", "name": "Un salarié de 26 ans en contrat de professionnalisation touche-t-il le SMIC ?", "acceptedAnswer": {"@type": "Answer", "text": "Au minimum, oui : à partir de 26 ans, la rémunération ne peut pas être inférieure au SMIC, ni à 85 % du minimum de la convention collective applicable si ce montant est plus élevé."}}, {"@type": "Question", "name": "Quelle différence avec le salaire d'un apprenti ?", "acceptedAnswer": {"@type": "Answer", "text": "La grille du contrat de professionnalisation dépend de l'âge et du diplôme déjà obtenu, alors que celle de l'apprenti dépend de l'âge et de l'année de contrat. Voir le simulateur de salaire d'apprenti."}}, {"@type": "Question", "name": "Quelle est la durée d'un contrat de professionnalisation ?", "acceptedAnswer": {"@type": "Answer", "text": "De 6 à 12 mois pour un contrat à durée déterminée, avec des durées plus longues possibles (24 mois par accord de branche, 36 mois dans certains cas)."}}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "WebApplication", "name": "Salaire en contrat de professionnalisation", "url": "https://simudroit.fr/simulateur-salaire-contrat-professionnalisation/", "description": "Calculez le salaire minimum en contrat de professionnalisation selon votre âge et votre diplôme, en pourcentage du SMIC, avec le net estimé.", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "fr-FR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}
+  </script>
+  <meta name="theme-color" content="#1b1f2a">
+  <meta name="author" content="SimuDroit">
+  <meta property="og:image:alt" content="Salaire en contrat de professionnalisation : barème 2026 | SimuDroit">
+  <link rel="alternate" hreflang="fr" href="https://simudroit.fr/simulateur-salaire-contrat-professionnalisation/">
+  <link rel="alternate" hreflang="x-default" href="https://simudroit.fr/simulateur-salaire-contrat-professionnalisation/">
+  <!-- Mesure d'audience Cloudflare Web Analytics : sans cookie, sans suivi individuel -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ccac1087dd264a6eb05e8b90cc82b7f8"}'></script>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/theme.css">
+<script src="/assets/paie.js"></script>
+<script src="/assets/theme.js"></script>
+<link rel="stylesheet" href="/assets/signature.css"></head>
+
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="https://simudroit.fr/">Simu<span>Droit</span></a>
+    <nav class="header-nav" aria-label="Navigation principale">
+      <a href="https://simudroit.fr/simulateurs/">Simulateurs</a>
+      <a href="https://simudroit.fr/assistant/">Assistant</a>
+      <a href="https://simudroit.fr/independants/">Indépendants</a>
+      <a href="https://simudroit.fr/guides/">Guides</a>
+      <a href="https://simudroit.fr/aides/">Aides</a>
+      <a href="https://simudroit.fr/epargne/">Épargne</a>
+      <a href="https://simudroit.fr/fiches-revision/">Fiches</a>
+      <a href="https://simudroit.fr/actualites/">Chiffres clés</a>
+      <a href="https://simudroit.fr/metiers/">Métiers</a>
+      <a href="https://simudroit.fr/faq/">FAQ</a>
+      <a href="https://simudroit.fr/#recherche">Rechercher</a>
+      <a class="cta-link" href="https://simudroit.fr/">Tous les outils</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu" tabindex="-1">
+
+  <div class="breadcrumb">
+    <a href="https://simudroit.fr/">Accueil</a> &nbsp;›&nbsp; Salaire en contrat de professionnalisation
+  </div>
+
+  <section class="hero">
+    <h1>Salaire en contrat de professionnalisation</h1>
+    <p>Indiquez votre âge et votre diplôme : le simulateur donne le salaire minimum brut en pourcentage du SMIC, et une estimation du net.</p>
+      <div class="badges"><span class="badge">✓ Règles 2026 vérifiées le 30 octobre 2026</span><span class="badge">Gratuit, sans inscription</span><span class="badge">Vos données restent dans votre navigateur</span></div>
+  </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="info-section sd-know" id="a-savoir">
+    <h2>À savoir avant de vous fier au résultat</h2>
+    <div class="sd-know-grid"><div class="sd-know-card"><h3>Ce que calcule l'outil</h3><p>Le salaire minimum brut en contrat de professionnalisation, en pourcentage du SMIC, selon l'âge et le diplôme, et une estimation du net.</p></div><div class="sd-know-card"><h3>Le net estimé</h3><p>Le net est calculé comme pour un salarié ordinaire, avec les cotisations salariales et la CSG-CRDS. Il ne tient pas compte de la mutuelle, des avantages ni d'éventuelles exonérations : c'est une estimation.</p></div><div class="sd-know-card"><h3>À vérifier</h3><p>Une convention collective ou un accord de branche peut prévoir une rémunération plus élevée. Pour les 26 ans et plus, le minimum est le plus élevé entre le SMIC et 85 % du minimum conventionnel. Pour un apprenti, la grille est différente.</p></div></div>
+  </section>
+  <section class="calculator" id="calcul">
+    <h2>Quel est le salaire minimum en contrat de professionnalisation ?</h2>
+    <noscript><p class="intro-note"><strong>JavaScript requis :</strong> ce simulateur calcule directement dans votre navigateur.</p></noscript>
+    <div class="field"><label for="age">Âge du salarié</label><input type="number" id="age" min="16" max="70" step="1" inputmode="numeric" placeholder="Ex. 19"></div>
+    <div class="field"><label><input type="checkbox" id="bac"> Titulaire d'un baccalauréat professionnel, ou d'un titre ou diplôme professionnel équivalent</label></div>
+    <div class="field"><label for="conv">Minimum conventionnel brut mensuel (facultatif, pour les 26 ans et plus)</label><input type="number" id="conv" min="0" step="1" inputmode="decimal" placeholder="Ex. 2000"></div>
+    <button type="button" id="calculate">Calculer le salaire</button>
+    <div class="result" id="result" aria-live="polite">
+      <div class="result-title">Salaire minimum brut mensuel</div>
+      <div class="result-main" data-noanim id="brut">–</div>
+      <div class="result-row"><span>Base de calcul</span><strong id="pct">–</strong></div>
+      <div class="result-row"><span>Net estimé avant impôt</span><strong id="net">–</strong></div>
+      <div class="warning" id="notes"></div>
+    </div>
+  </section>
+
+  <section class="info-section" id="regles">
+    <h2>Le barème du salaire en contrat de professionnalisation</h2>
+    <div class="table-wrap"><table class="sd-table"><thead><tr><th scope="col">Âge</th><th scope="col">Sans bac professionnel</th><th scope="col">Avec bac professionnel ou équivalent</th></tr></thead><tbody>
+    <tr><td>Moins de 21 ans</td><td>55 % du SMIC</td><td>65 % du SMIC</td></tr><tr><td>21 à 25 ans</td><td>70 % du SMIC</td><td>80 % du SMIC</td></tr><tr><td>26 ans et plus</td><td colspan="2">SMIC, ou 85 % du minimum conventionnel s'il est plus élevé</td></tr></tbody></table></div>
+    <p>Ces pourcentages s'appliquent au SMIC (1 897,35 € brut par mois depuis le 1er décembre 2026). Le nouveau taux s'applique à partir du premier jour du mois qui suit le 21e anniversaire. Passer 26 ans en cours de contrat n'augmente pas la rémunération.</p>
+    <h3>Durée et formation</h3>
+    <ul>
+      <li><strong>Contrat à durée déterminée :</strong> de 6 à 12 mois, jusqu'à 24 mois si un accord de branche le prévoit, et dans certains cas jusqu'à 36 mois (par exemple demandeurs d'emploi inscrits depuis plus d'un an ou bénéficiaires du RSA).</li>
+      <li><strong>Formation :</strong> au moins 150 heures par an. Pour un contrat à durée déterminée, elle représente de 15 % à 25 % de la durée du contrat.</li>
+      <li><strong>Qui peut en bénéficier :</strong> les 16 à 25 ans qui terminent leur formation initiale, les personnes sorties du système scolaire sans qualification et les demandeurs d'emploi inscrits depuis plus d'un an. À 26 ans et plus : demandeurs d'emploi et bénéficiaires du RSA, de l'ASS ou de l'AAH, entre autres.</li>
+    </ul>
+    <p>Source : <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F15478" target="_blank" rel="noopener noreferrer">Service-Public, contrat de professionnalisation</a> (page vérifiée le 1er décembre 2026). Les montants en euros sont un calcul de SimuDroit à partir du SMIC ; les arrondis peuvent différer d'un centime de ceux de Service-Public.</p>
+  </section>
+
+  <section class="info-section" id="faq-ind"><h2>Questions fréquentes</h2><h3>Quel est le salaire d&#x27;un salarié de 20 ans en contrat de professionnalisation ?</h3><p>55 % du SMIC s&#x27;il n&#x27;a pas de bac professionnel, soit 1 043,54 € brut par mois avec le SMIC en vigueur depuis le 1er décembre 2026, et 65 % s&#x27;il est titulaire d&#x27;un bac professionnel ou d&#x27;un diplôme équivalent, soit 1 233,28 €.</p><h3>Un salarié de 26 ans en contrat de professionnalisation touche-t-il le SMIC ?</h3><p>Au minimum, oui : à partir de 26 ans, la rémunération ne peut pas être inférieure au SMIC, ni à 85 % du minimum de la convention collective applicable si ce montant est plus élevé.</p><h3>Quelle différence avec le salaire d&#x27;un apprenti ?</h3><p>La grille du contrat de professionnalisation dépend de l&#x27;âge et du diplôme déjà obtenu, alors que celle de l&#x27;apprenti dépend de l&#x27;âge et de l&#x27;année de contrat. Voir le simulateur de salaire d&#x27;apprenti.</p><h3>Quelle est la durée d&#x27;un contrat de professionnalisation ?</h3><p>De 6 à 12 mois pour un contrat à durée déterminée, avec des durées plus longues possibles (24 mois par accord de branche, 36 mois dans certains cas).</p></section>
+  <section class="sd-see" aria-labelledby="sd-see-t">
+    <h2 id="sd-see-t">Voir aussi</h2>
+    <div class="sd-see-grid"><a href="/simulateur-salaire-apprenti/">Salaire d'un apprenti</a><a href="/guides/devenir-assistant-dentaire-formation-etablissements-salaire/">Guide : devenir assistant dentaire</a><a href="/guides/contrat-d-apprentissage-conditions-demarches-droits-de-l-apprenti/">Guide : contrat d'apprentissage</a><a href="/simulateur-brut-net/">Salaire brut en net</a><a href="/simulateur-smic/">SMIC 2026</a><a href="/simulateur-cpf/">Simulateur CPF</a><a href="/generateur-cv/">Générateur de CV</a><a href="/modele-lettre-candidature-spontanee/">Lettre de candidature spontanée</a><a href="/modele-lettre-candidature-ecole-formation/">Lettre de motivation pour une école ou une formation</a><a href="/simulateur-fiche-de-paie/">Vérifier ma fiche de paie</a></div>
+    <p class="sd-upd">Dernière vérification des paramètres : <time datetime="2026-12-26">26 décembre 2026</time>. Estimation indicative, sans valeur juridique. <a href="/methode-et-sources/">Méthode et sources</a> · <a href="/a-propos/">À propos</a></p>
+  </section>
+
+</main>
+
+<nav class="sd-explore" aria-label="Toutes les rubriques"><strong>Explorer toutes les rubriques</strong><div><a href="https://simudroit.fr/simulateurs/" style="--c:#4f46e5"><i class="sdi sdi-calc" aria-hidden="true"></i>Simulateurs</a><a href="https://simudroit.fr/guides/" style="--c:#0e7490"><i class="sdi sdi-book" aria-hidden="true"></i>Guides</a><a href="https://simudroit.fr/aides/" style="--c:#0f766e"><i class="sdi sdi-heart" aria-hidden="true"></i>Aides</a><a href="https://simudroit.fr/fiches-revision/" style="--c:#7c3aed"><i class="sdi sdi-notes" aria-hidden="true"></i>Fiches de révision</a><a href="https://simudroit.fr/metiers/" style="--c:#b5530f"><i class="sdi sdi-user" aria-hidden="true"></i>Mon métier</a><a href="https://simudroit.fr/metiers/creer-son-entreprise-batiment/" style="--c:#c2410c"><i class="sdi sdi-hardhat" aria-hidden="true"></i>Créer son entreprise (bâtiment)</a><a href="https://simudroit.fr/independants/" style="--c:#1d4ed8"><i class="sdi sdi-briefcase" aria-hidden="true"></i>Indépendants</a><a href="https://simudroit.fr/retraite/" style="--c:#be185d"><i class="sdi sdi-sun" aria-hidden="true"></i>Retraite</a><a href="https://simudroit.fr/reconversion/" style="--c:#15803d"><i class="sdi sdi-refresh" aria-hidden="true"></i>Reconversion</a><a href="https://simudroit.fr/salaires/" style="--c:#a16207"><i class="sdi sdi-euro" aria-hidden="true"></i>Salaires</a><a href="https://simudroit.fr/modeles-de-lettres/" style="--c:#9333ea"><i class="sdi sdi-mail" aria-hidden="true"></i>Lettres types</a><a href="https://simudroit.fr/generateur-cv/" style="--c:#0f7a6e"><i class="sdi sdi-doc" aria-hidden="true"></i>Générateur de CV</a><a href="https://simudroit.fr/ouvrir-un-commerce/" style="--c:#b5530f"><i class="sdi sdi-briefcase" aria-hidden="true"></i>Ouvrir un commerce</a><a href="https://simudroit.fr/actualites/" style="--c:#475569"><i class="sdi sdi-chart" aria-hidden="true"></i>Chiffres et données</a><a href="https://simudroit.fr/glossaire/" style="--c:#0369a1"><i class="sdi sdi-bookopen" aria-hidden="true"></i>Glossaire</a><a href="https://simudroit.fr/faq/" style="--c:#b91c1c"><i class="sdi sdi-question" aria-hidden="true"></i>FAQ</a></div></nav>
+<footer><nav class="foot-top" aria-label="Les plus consultés"><strong>Les plus consultés</strong><a href="https://simudroit.fr/simulateur-brut-net/">Salaire brut en net</a><a href="https://simudroit.fr/simulateur-indemnite-licenciement/">Indemnité de licenciement</a><a href="https://simudroit.fr/simulateur-rupture-conventionnelle/">Rupture conventionnelle</a><a href="https://simudroit.fr/simulateur-chomage/">Allocation chômage</a><a href="https://simudroit.fr/simulateur-preavis-demission/">Préavis de démission</a><a href="https://simudroit.fr/simulateur-preavis-licenciement/">Préavis de licenciement</a><a href="https://simudroit.fr/simulateur-conges-payes/">Congés payés</a><a href="https://simudroit.fr/simulateur-fiche-de-paie/">Vérifier ma fiche de paie</a><a href="https://simudroit.fr/simulateur-solde-tout-compte/">Solde de tout compte</a><a href="https://simudroit.fr/simulateur-smic/">SMIC 2026</a><a href="https://simudroit.fr/salaire-brut-net/">Brut en net par montant</a><a href="https://simudroit.fr/metiers/">Mon métier : infirmier libéral, assistante maternelle, intérimaire</a><a href="https://simudroit.fr/retraite/">Retraite : par où commencer ?</a><a href="https://simudroit.fr/reconversion/">Reconversion : par où commencer ?</a><a href="https://simudroit.fr/jours-feries-2026-2027/">Jours fériés 2026 et 2027</a><a href="https://simudroit.fr/fiches-revision/">Fiches de révision</a><a href="https://simudroit.fr/aides/">Aides selon votre situation</a><a href="https://simudroit.fr/documents-a-generer/">Documents à générer</a></nav>
+  <p>© 2026 SimuDroit · <a href="https://simudroit.fr/">Tous les simulateurs</a> · <a href="https://simudroit.fr/methode-et-sources/">Méthode et sources</a> · <a href="https://simudroit.fr/contact/">Contact</a> · <a href="https://simudroit.fr/mentions-legales/">Mentions légales</a> · <a href="https://simudroit.fr/confidentialite/">Confidentialité</a></p>
+  <p>Les résultats sont des estimations indicatives. Ils n'ont pas de valeur juridique et ne remplacent pas un calcul officiel ni l'avis d'un professionnel.</p>
+</footer>
+
+<script>
+  var $=function(id){return document.getElementById(id)};
+  function setText(id,t){$(id).textContent=t}
+  function eur(v){return new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"}).format(v)}
+  function r2(x){return Math.round((x+1e-9)*100)/100}
+  function notes(a){$("notes").innerHTML=a.map(function(n){return "<p style=\"margin:0 0 8px\">"+n+"</p>"}).join("")}
+  var G={0:[55,70],1:[65,80]};
+  $("calculate").addEventListener("click",function(){
+    var a=parseInt($("age").value,10);
+    if(!Number.isInteger(a)||a<16){alert("Indiquez l'âge du salarié (16 ans minimum).");return}
+    var smic=window.SD_PARAMS.smic.brutMensuel35h,P=window.SD_PAIE,n=[],b,base;
+    if(a>=26){
+      var c=parseFloat($("conv").value),conv=isFinite(c)&&c>0?r2(c*0.85):0;
+      b=Math.max(smic,conv);base=conv>smic?"85 % du minimum conventionnel":"100 % du SMIC";
+      n.push("À partir de 26 ans, la rémunération ne peut pas être inférieure au SMIC, ni à 85 % du minimum conventionnel si ce montant est plus élevé."+(conv?"":" Indiquez le minimum de votre convention collective pour affiner le calcul."));
+    }else{
+      var pct=G[$("bac").checked?1:0][a<21?0:1];b=r2(smic*pct/100);base=pct+" % du SMIC";
+      n.push("Le taux passe de la première à la seconde tranche à partir du premier jour du mois qui suit le 21e anniversaire.");
+    }
+    var net=r2(b-P.lignes(b).total);
+    setText("brut",eur(b));setText("pct",base);setText("net",eur(net));
+    n.push("Net estimé comme pour un salarié ordinaire : cotisations salariales et CSG-CRDS, hors mutuelle et avantages. Estimation indicative.");
+    notes(n);$("result").classList.add("visible");
+  });
+
+</script>
+<script id="sd-inline-errors">
+(function () {
+  var style = document.createElement("style");
+  style.textContent = ".sd-error{background:#fdecec;border-left:4px solid #c0392b;color:#7a1c13;padding:12px 14px;border-radius:8px;margin:14px 0;font-size:.95rem}";
+  document.head.appendChild(style);
+
+  function clearError() {
+    var old = document.getElementById("sd-error");
+    if (old) old.remove();
+  }
+
+  window.alert = function (message) {
+    clearError();
+    var box = document.createElement("div");
+    box.id = "sd-error";
+    box.className = "sd-error";
+    box.setAttribute("role", "alert");
+    box.textContent = message;
+    var button = document.querySelector("main button");
+    if (button && button.parentNode) {
+      button.parentNode.insertBefore(box, button);
+    } else {
+      document.querySelector("main").prepend(box);
+    }
+    box.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+
+  document.addEventListener("click", function (event) {
+    if (event.target.closest && event.target.closest("main button")) clearError();
+  }, true);
+})();
+</script>
+<script src="../assets/simulateur.js" defer></script>
+</body>
+</html>

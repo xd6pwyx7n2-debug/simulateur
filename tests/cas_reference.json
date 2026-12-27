@@ -2382,5 +2382,66 @@
       "#moisj": "28 jours",
       "#part": "50,0 %"
     }
+  },
+  {
+    "page": "simulateur-salaire-contrat-professionnalisation",
+    "entrees": {
+      "age": 20
+    },
+    "attendus": {
+      "#brut": "1 043,54 €",
+      "#pct": "55 % du SMIC"
+    }
+  },
+  {
+    "page": "simulateur-salaire-contrat-professionnalisation",
+    "entrees": {
+      "age": 20,
+      "bac": 1
+    },
+    "attendus": {
+      "#brut": "1 233,28 €",
+      "#pct": "65 % du SMIC"
+    }
+  },
+  {
+    "page": "simulateur-salaire-contrat-professionnalisation",
+    "entrees": {
+      "age": 23
+    },
+    "attendus": {
+      "#brut": "1 328,15 €"
+    }
+  },
+  {
+    "page": "simulateur-salaire-contrat-professionnalisation",
+    "entrees": {
+      "age": 23,
+      "bac": 1
+    },
+    "attendus": {
+      "#brut": "1 517,88 €"
+    }
+  },
+  {
+    "page": "simulateur-salaire-contrat-professionnalisation",
+    "entrees": {
+      "age": 30
+    },
+    "attendus": {
+      "#brut": "1 897,35 €",
+      "#pct": "100 % du SMIC"
+    }
+  },
+  {
+    "page": "simulateur-salaire-contrat-professionnalisation",
+    "entrees": {
+      "age": 30,
+      "conv": 2500
+    },
+    "attendus": {
+      "#brut": "2 125,00 €",
+      "#pct": "85 % du minimum conventionnel"
+    }
   }
 ]

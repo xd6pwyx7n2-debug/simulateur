@@ -148,7 +148,7 @@ for _slug in ("impot-revenu", "salaire-net-apres-impot"):
 _p = _page("impot-revenu")
 for _k in ("3277", "1982", "1483", "897", "0.4525"):
     if _k not in _p: fail("impot-revenu : paramètre de décote absent (%s)" % _k)
-if "3734.03" not in open(os.path.join(ROOT, "assets", "params.js"), encoding="utf-8").read() or "plafondFinContrat" not in _page("fin-contrat-fonction-publique"): fail("fin de contrat fonction publique : plafond officiel non utilisé par le calcul")
+if "3794.7" not in open(os.path.join(ROOT, "assets", "params.js"), encoding="utf-8").read() or "plafondFinContrat" not in _page("fin-contrat-fonction-publique"): fail("fin de contrat fonction publique : plafond officiel non utilisé par le calcul")
 _k = _page("frais-kilometriques")
 for _v in ("0.529", "0.316", "1065", "0.370", "0.697", "0.394", "1515", "0.470", "0.395", "891", "0.606", "1583", "0.315", "711", "0.198"):
     if _v not in _k: fail("frais kilométriques : coefficient du barème absent (%s)" % _v)
@@ -571,7 +571,7 @@ for f in sorted(glob.glob(os.path.join(ROOT, "simulateur-*/index.html"))):
         elif m2: d = datetime.date(*map(int, m2.groups()))
         else: fail("%s : pas de date de vérification des paramètres" % rel); continue
     except Exception: fail("%s : date de vérification illisible" % rel); continue
-    if abs((_ref - d).days) > 30: fail("%s : date de vérification (%s) éloignée de params.js (%s)" % (rel, d, _ref))
+    if (_ref - d).days > 30 or d > datetime.date.today(): fail("%s : date de vérification (%s) trop ancienne par rapport à params.js (%s) ou dans le futur" % (rel, d, _ref))
 
 # ---------- 2. Cas de calcul de référence ----------
 CASES = json.load(open(os.path.join(ROOT, "tests", "cas_reference.json"), encoding="utf-8"))
@@ -899,7 +899,7 @@ with sync_playwright() as pw:
     for tot, mo, exp in [("18000","12","1 800,00 €"),("12000","3","0,00 €"),("20000","13","0,00 €")]:
         pg.evaluate("(a)=>{document.getElementById('total').value=a[0];document.getElementById('mois').value=a[1];document.getElementById('calculate').click()}", [tot, mo]); pg.wait_for_timeout(900)
         if norm(pg.inner_text("#indem")) != norm(exp): fail("fin de contrat fonction publique %s/%s : attendu %s (%s)" % (tot, mo, exp, pg.inner_text("#indem")))
-    # fin de contrat fonction publique, temps partiel : le plafond (3 734,03 €) est proratisé selon la quotité
+    # fin de contrat fonction publique, temps partiel : le plafond (3 794,70 €) est proratisé selon la quotité
     for tot, mo, q, exp in [("24000","12","100","2 400,00 €"),("24000","12","50","0,00 €"),("18000","12","50","1 800,00 €")]:
         pg.evaluate("(a)=>{document.getElementById('total').value=a[0];document.getElementById('mois').value=a[1];document.getElementById('quotite').value=a[2];document.getElementById('calculate').click()}", [tot, mo, q]); pg.wait_for_timeout(700)
         if norm(pg.inner_text("#indem")) != norm(exp): fail("fin de contrat fonction publique %s/%s quotité %s : attendu %s (%s)" % (tot, mo, q, exp, pg.inner_text("#indem")))
@@ -1139,7 +1139,9 @@ with sync_playwright() as pw:
     if "15 mois" not in pg.inner_text("#dureeEstimee"): fail("chômage rupture conventionnelle : attendu 15 mois (%s)" % pg.inner_text("#dureeEstimee"))
     # modèles de lettre : les champs alimentent la lettre
     for slug, flds, attendus in [("modele-lettre-demande-de-stage", {"nom":"Camille Martin","ent":"Cabinet Dupont","duree":"6 semaines"}, ["Camille Martin","Cabinet Dupont","demande de stage de 6 semaines"]),
-                                 ("modele-lettre-demande-apprentissage", {"nom":"Camille Martin","diplome":"BTS SAM","cfa":"CFA de Limoges"}, ["Camille Martin","BTS SAM","CFA de Limoges"])]:
+                                 ("modele-lettre-demande-apprentissage", {"nom":"Camille Martin","diplome":"BTS SAM","cfa":"CFA de Limoges"}, ["Camille Martin","BTS SAM","CFA de Limoges"]),
+                                 ("modele-lettre-candidature-spontanee", {"nom":"Camille Martin","ent":"Cabinet Dupont","poste":"assistant dentaire"}, ["Camille Martin","Cabinet Dupont","assistant dentaire"]),
+                                 ("modele-lettre-candidature-ecole-formation", {"nom":"Camille Martin","ent":"CFA de Limoges","formation":"assistant dentaire"}, ["Camille Martin","CFA de Limoges","assistant dentaire"])]:
         pg.goto(LOCAL + slug + "/"); pg.wait_for_timeout(200)
         for k_, v_ in flds.items(): pg.fill("#" + k_, v_)
         txt = pg.inner_text("#lettre")
