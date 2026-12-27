@@ -9,6 +9,13 @@
  */
 window.SD_PARAMS = {
   verifie: "2026-10-17",
+  agirc: {                      // Service-Public F15396 (vérifiée 1er nov. 2026) ; La finance pour tous (19/10/2026) : +1,4 % au 1er nov. 2026
+    plafondT1: 48060, plafondT2: 384480,
+    cs1: 0.0315, ce1: 0.0472, cs2: 0.0864, ce2: 0.1295,
+    tauxPts1: 0.062, tauxPts2: 0.17,
+    valeurAchat: 20.1877,       // salaire de référence 2026
+    valeurService: 1.4587       // valeur du point depuis le 1er novembre 2026
+  },
   smic: {                       // décret n° 2026-1082 du 25 novembre 2026, en vigueur depuis le 1er décembre 2026 (+1,6 %)
     depuis: "2026-12-01",
     horaire: 12.51,             // vie-publique.fr (communiqué du 17/12/2026)

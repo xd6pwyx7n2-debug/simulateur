@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://simudroit.fr/guides/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/guides/allocation-chomage-calcul-duree/</loc>
@@ -86,7 +86,7 @@
   </url>
   <url>
     <loc>https://simudroit.fr/guides/contrat-d-apprentissage-conditions-demarches-droits-de-l-apprenti/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/guides/rapport-de-stage-comment-le-rediger-etape-par-etape/</loc>
@@ -94,11 +94,11 @@
   </url>
   <url>
     <loc>https://simudroit.fr/guides/devenir-chauffeur-routier-permis-c-ce-fimo-fco-formations/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/guides/metiers-sans-diplome-au-dessus-du-smic-acces-et-salaires/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/guides/parcoursup-2027-calendrier-dates-cles-et-ce-qui-peut-changer/</loc>
@@ -113,16 +113,20 @@
     <lastmod>2026-12-26</lastmod>
   </url>
   <url>
+    <loc>https://simudroit.fr/guides/agirc-arrco-valeur-du-point-revalorisation-calcul-retraite-complementaire/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
     <loc>https://simudroit.fr/guides/metiers-bien-remuneres-etudes-courtes-bac-2-bac-3-salaires/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/guides/metiers-bien-remuneres-sans-le-bac-cap-salaires-formation/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/guides/devenir-assistant-dentaire-formation-etablissements-salaire/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/guides/temps-partiel-therapeutique-fonctionnaire-agent-public-quotite-duree-traitement/</loc>
@@ -150,7 +154,7 @@
   </url>
   <url>
     <loc>https://simudroit.fr/modeles-de-lettres/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/modele-lettre-demande-temps-partiel-therapeutique/</loc>
@@ -218,7 +222,7 @@
   </url>
   <url>
     <loc>https://simudroit.fr/generateur-cv/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/mon-plan-de-sortie-surendettement/</loc>
@@ -318,7 +322,7 @@
   </url>
   <url>
     <loc>https://simudroit.fr/simulateur-brut-net/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/simulateur-chomage/</loc>
@@ -378,7 +382,7 @@
   </url>
   <url>
     <loc>https://simudroit.fr/simulateur-smic/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/simulateur-solde-tout-compte/</loc>
@@ -528,7 +532,7 @@
   </url>
   <url>
     <loc>https://simudroit.fr/simulateur-fin-contrat-fonction-publique/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1310,19 +1314,23 @@
   </url>
   <url>
     <loc>https://simudroit.fr/simulateur-salaire-apprenti/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/simulateur-salaire-contrat-professionnalisation/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://simudroit.fr/simulateur-points-retraite-agirc-arrco/</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/simulateur-gratification-stage/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/metiers/apprenti/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/metiers/stagiaire/</loc>
@@ -1330,19 +1338,19 @@
   </url>
   <url>
     <loc>https://simudroit.fr/modele-lettre-demande-de-stage/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/modele-lettre-demande-apprentissage/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/modele-lettre-candidature-spontanee/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/modele-lettre-candidature-ecole-formation/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/modele-lettre-stage-observation/</loc>
@@ -1350,11 +1358,11 @@
   </url>
   <url>
     <loc>https://simudroit.fr/modele-lettre-stage-3eme/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/modele-lettre-motivation-domaine/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/modele-lettre-demission/</loc>
@@ -1366,7 +1374,7 @@
   </url>
   <url>
     <loc>https://simudroit.fr/simulateur-cpf/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/simulateur-remuneration-transition-professionnelle/</loc>
@@ -1374,11 +1382,11 @@
   </url>
   <url>
     <loc>https://simudroit.fr/simulateur-demission-reconversion/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/reconversion/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/modele-lettre-conge-transition-professionnelle/</loc>
@@ -1430,7 +1438,7 @@
   </url>
   <url>
     <loc>https://simudroit.fr/simulateur-comparer-mon-salaire/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/salaire-moyen-median-france-2025/</loc>

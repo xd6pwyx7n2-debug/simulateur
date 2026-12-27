@@ -2443,5 +2443,24 @@
       "#brut": "2 125,00 €",
       "#pct": "85 % du minimum conventionnel"
     }
+  },
+  {
+    "page": "simulateur-points-retraite-agirc-arrco",
+    "entrees": {
+      "sal": 75500
+    },
+    "attendus": {
+      "#pts": "378,67 points",
+      "#pens": "552,37 € par an, soit 46,03 € par mois"
+    }
+  },
+  {
+    "page": "simulateur-points-retraite-agirc-arrco",
+    "entrees": {
+      "sal": 30000
+    },
+    "attendus": {
+      "#pts": "92,14 points"
+    }
   }
 ]

@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Points de retraite Agirc-Arrco : calcul et pension estimée</title>
+  <meta name="description" content="Calculez les points de retraite complémentaire Agirc-Arrco acquis chaque année selon votre salaire, et estimez la pension annuelle avec la valeur du point.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://simudroit.fr/simulateur-points-retraite-agirc-arrco/">
+  <link rel="icon" href="https://simudroit.fr/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="https://simudroit.fr/favicon.ico" sizes="48x48">
+  <link rel="icon" href="https://simudroit.fr/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="https://simudroit.fr/apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Points de retraite Agirc-Arrco : calcul et pension estimée">
+  <meta property="og:description" content="Calculez les points de retraite complémentaire Agirc-Arrco acquis chaque année selon votre salaire, et estimez la pension annuelle avec la valeur du point.">
+  <meta property="og:url" content="https://simudroit.fr/simulateur-points-retraite-agirc-arrco/">
+  <meta property="og:image" content="https://simudroit.fr/assets/og/simulateur-points-retraite-agirc-arrco.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="SimuDroit">
+  <meta property="og:locale" content="fr_FR">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://simudroit.fr/assets/og/simulateur-points-retraite-agirc-arrco.jpg">
+  <meta name="twitter:title" content="Points de retraite Agirc-Arrco : calcul et pension estimée">
+  <meta name="twitter:description" content="Calculez les points de retraite complémentaire Agirc-Arrco acquis chaque année selon votre salaire, et estimez la pension annuelle avec la valeur du point.">
+
+  <style>
+    :root {
+      --primary:#0d5d7f;
+      --secondary:#00a896;
+      --dark:#17324d;
+      --text:#263746;
+      --muted:#566574;
+      --background:#f5f8fa;
+      --white:#fff;
+      --border:#dce5ea;
+      --success:#087f5b;
+      --warning:#9a6700;
+    }
+
+    * {
+      box-sizing:border-box;
+    }
+
+    body {
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:var(--background);
+      color:var(--text);
+      line-height:1.6;
+    }
+
+    header {
+      background:linear-gradient(135deg,var(--primary),#084763);
+      color:white;
+      padding:18px 20px;
+    }
+
+    .header-inner {
+      max-width:1050px;
+      margin:auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .logo {
+      font-size:1.45rem;
+      font-weight:800;
+      text-decoration:none;
+      color:white;
+    }
+
+    .logo span {
+      color:#7ee0d5;
+    }
+
+    main {
+      max-width:1050px;
+      margin:auto;
+      padding:25px 20px 60px;
+    }
+
+    .breadcrumb {
+      font-size:.9rem;
+      color:var(--muted);
+      margin-bottom:28px;
+    }
+
+    .breadcrumb a {
+      color:var(--primary);
+      text-decoration:none;
+    }
+
+    .hero {
+      text-align:center;
+      max-width:800px;
+      margin:0 auto 30px;
+    }
+
+    h1 {
+      color:var(--dark);
+      font-size:clamp(2rem,5vw,3rem);
+      line-height:1.15;
+      margin:0 0 15px;
+    }
+
+    .hero p {
+      color:var(--muted);
+      font-size:1.08rem;
+      margin:0;
+    }
+
+    .calculator {
+      background:var(--white);
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:28px;
+      max-width:720px;
+      margin:0 auto 35px;
+      box-shadow:0 8px 30px rgba(23,50,77,.06);
+    }
+
+    .calculator h2 {
+      margin-top:0;
+      color:var(--dark);
+    }
+
+    .intro-note {
+      background:#eef7f8;
+      border-left:4px solid var(--secondary);
+      padding:14px 16px;
+      border-radius:8px;
+      margin-bottom:22px;
+      font-size:.95rem;
+    }
+
+    .field {
+      margin-bottom:18px;
+    }
+
+    label {
+      display:block;
+      font-weight:700;
+      margin-bottom:7px;
+      color:var(--dark);
+    }
+
+    input,
+    select {
+      width:100%;
+      padding:13px 14px;
+      border:1px solid var(--border);
+      border-radius:9px;
+      font-size:1rem;
+      color:var(--text);
+      background:white;
+    }
+
+    input:focus,
+    select:focus {
+      outline:3px solid rgba(0,168,150,.15);
+      border-color:var(--secondary);
+    }
+
+    .field-help {
+      font-size:.84rem;
+      color:var(--muted);
+      margin-top:5px;
+    }
+
+    button {
+      width:100%;
+      border:0;
+      border-radius:10px;
+      padding:14px 18px;
+      background:var(--primary);
+      color:white;
+      font-size:1rem;
+      font-weight:700;
+      cursor:pointer;
+      margin-top:5px;
+    }
+
+    button:hover {
+      background:#084763;
+    }
+
+    .result {
+      display:none;
+      margin-top:22px;
+      background:#edf9f5;
+      border:1px solid #b9e6d7;
+      border-radius:12px;
+      padding:22px;
+    }
+
+    .result.visible {
+      display:block;
+    }
+
+    .result-title {
+      color:var(--success);
+      font-weight:800;
+      margin-bottom:8px;
+    }
+
+    .result-main {
+      font-size:2.3rem;
+      line-height:1.2;
+      font-weight:800;
+      color:var(--dark);
+      margin-bottom:18px;
+    }
+
+    .result-row {
+      display:flex;
+      justify-content:space-between;
+      gap:15px;
+      padding:9px 0;
+      border-bottom:1px solid rgba(8,127,91,.15);
+    }
+
+    .result-row:last-child {
+      border-bottom:0;
+    }
+
+    .official-link {
+      display:block;
+      margin-top:20px;
+      padding:13px 15px;
+      background:white;
+      border:1px solid var(--border);
+      border-radius:9px;
+      color:var(--primary);
+      font-weight:700;
+      text-decoration:none;
+    }
+
+    .official-link:hover {
+      border-color:var(--secondary);
+    }
+
+    .warning {
+      background:#fff8e8;
+      border-left:4px solid #d89b19;
+      padding:15px 16px;
+      border-radius:8px;
+      margin-top:18px;
+      font-size:.9rem;
+    }
+
+    .info-section {
+      background:white;
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:25px;
+      margin-bottom:25px;
+    }
+
+    .info-section h2 {
+      color:var(--dark);
+      margin-top:0;
+    }
+
+    .info-section h3 {
+      color:var(--primary);
+      margin-bottom:7px;
+    }
+
+    .info-section a {
+      color:var(--primary);
+      font-weight:600;
+    }
+
+    .links-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:12px;
+    }
+
+    .links-grid a {
+      display:block;
+      background:#f7fafb;
+      border:1px solid var(--border);
+      padding:14px;
+      border-radius:10px;
+      color:var(--primary);
+      text-decoration:none;
+      font-weight:700;
+    }
+
+    footer {
+      background:#17324d;
+      color:#dce7ed;
+      text-align:center;
+      padding:28px 20px;
+      font-size:.9rem;
+    }
+
+    footer a {
+      color:#9de5dc;
+    }
+
+    @media (max-width:600px) {
+      main {
+        padding:20px 14px 45px;
+      }
+
+      .calculator,
+      .info-section {
+        padding:20px;
+      }
+
+      .result-row {
+        flex-direction:column;
+        gap:2px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/simulateur.css">
+  <script src="../assets/params.js"></script>
+  <style>
+    table.sd-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.95rem;background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+    table.sd-table th,table.sd-table td{padding:10px 12px;border-bottom:1px solid var(--border);text-align:left}
+    table.sd-table th{background:#eef5f8;color:var(--dark)}
+    table.sd-table tr:last-child td{border-bottom:0}
+    .table-wrap{overflow-x:auto}
+  </style>
+
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "WebSite", "name": "SimuDroit", "url": "https://simudroit.fr/"}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "WebPage", "name": "Points de retraite Agirc-Arrco : calcul et pension estimée", "url": "https://simudroit.fr/simulateur-points-retraite-agirc-arrco/", "description": "Calculez les points de retraite complémentaire Agirc-Arrco acquis chaque année selon votre salaire, et estimez la pension annuelle avec la valeur du point.", "inLanguage": "fr-FR", "dateModified": "2026-12-27"}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://simudroit.fr/"}, {"@type": "ListItem", "position": 2, "name": "Points de retraite Agirc-Arrco", "item": "https://simudroit.fr/simulateur-points-retraite-agirc-arrco/"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calcule-t-on les points Agirc-Arrco ?", "acceptedAnswer": {"@type": "Answer", "text": "Points de l'année = rémunération × taux d'acquisition (6,20 % jusqu'à 48 060 € et 17 % au-delà en 2026) ÷ salaire de référence (20,1877 € en 2026), selon Service-Public."}}, {"@type": "Question", "name": "Quelle est la valeur du point Agirc-Arrco en 2026 ?", "acceptedAnswer": {"@type": "Answer", "text": "La valeur de service du point est de 1,4587 € depuis le 1er novembre 2026, contre 1,4386 € auparavant (+ 1,4 %). Le salaire de référence, qui sert à acquérir les points, est de 20,1877 € en 2026."}}, {"@type": "Question", "name": "Comment passe-t-on des points à la pension ?", "acceptedAnswer": {"@type": "Answer", "text": "On multiplie le total des points par la valeur de service du point : par exemple 5 000 points × 1,4587 € = 7 293,50 € bruts par an, soit environ 607,79 € par mois."}}, {"@type": "Question", "name": "À quel âge peut-on toucher sa retraite complémentaire ?", "acceptedAnswer": {"@type": "Answer", "text": "Selon l&#x27;âge de départ et le nombre de trimestres, un taux plein ou un coefficient de minoration s&#x27;applique. Pour connaître votre âge de départ, utilisez le simulateur d&#x27;âge de départ à la retraite."}}, {"@type": "Question", "name": "Où trouver mes points réels ?", "acceptedAnswer": {"@type": "Answer", "text": "Sur votre espace personnel du site de l'Agirc-Arrco et sur info-retraite.fr : le relevé de carrière indique les points acquis année par année."}}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "WebApplication", "name": "Points de retraite Agirc-Arrco", "url": "https://simudroit.fr/simulateur-points-retraite-agirc-arrco/", "description": "Calculez les points de retraite complémentaire Agirc-Arrco acquis chaque année selon votre salaire, et estimez la pension annuelle avec la valeur du point.", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "fr-FR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}
+  </script>
+  <meta name="theme-color" content="#1b1f2a">
+  <meta name="author" content="SimuDroit">
+  <meta property="og:image:alt" content="Points de retraite Agirc-Arrco : calcul et pension estimée | SimuDroit">
+  <link rel="alternate" hreflang="fr" href="https://simudroit.fr/simulateur-points-retraite-agirc-arrco/">
+  <link rel="alternate" hreflang="x-default" href="https://simudroit.fr/simulateur-points-retraite-agirc-arrco/">
+  <!-- Mesure d'audience Cloudflare Web Analytics : sans cookie, sans suivi individuel -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ccac1087dd264a6eb05e8b90cc82b7f8"}'></script>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/theme.css">
+<script src="/assets/paie.js"></script>
+<script src="/assets/theme.js"></script>
+<link rel="stylesheet" href="/assets/signature.css"></head>
+
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="https://simudroit.fr/">Simu<span>Droit</span></a>
+    <nav class="header-nav" aria-label="Navigation principale">
+      <a href="https://simudroit.fr/simulateurs/">Simulateurs</a>
+      <a href="https://simudroit.fr/assistant/">Assistant</a>
+      <a href="https://simudroit.fr/independants/">Indépendants</a>
+      <a href="https://simudroit.fr/guides/">Guides</a>
+      <a href="https://simudroit.fr/aides/">Aides</a>
+      <a href="https://simudroit.fr/epargne/">Épargne</a>
+      <a href="https://simudroit.fr/fiches-revision/">Fiches</a>
+      <a href="https://simudroit.fr/actualites/">Chiffres clés</a>
+      <a href="https://simudroit.fr/metiers/">Métiers</a>
+      <a href="https://simudroit.fr/faq/">FAQ</a>
+      <a href="https://simudroit.fr/#recherche">Rechercher</a>
+      <a class="cta-link" href="https://simudroit.fr/">Tous les outils</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu" tabindex="-1">
+
+  <div class="breadcrumb">
+    <a href="https://simudroit.fr/">Accueil</a> &nbsp;›&nbsp; Points de retraite Agirc-Arrco
+  </div>
+
+  <section class="hero">
+    <h1>Points de retraite Agirc-Arrco</h1>
+    <p>Indiquez votre salaire brut annuel : le simulateur calcule les points acquis dans l'année et la pension annuelle correspondante.</p>
+      <div class="badges"><span class="badge">✓ Règles 2026 vérifiées le 30 octobre 2026</span><span class="badge">Gratuit, sans inscription</span><span class="badge">Vos données restent dans votre navigateur</span></div>
+  </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="info-section sd-know" id="a-savoir">
+    <h2>À savoir avant de vous fier au résultat</h2>
+    <div class="sd-know-grid"><div class="sd-know-card"><h3>Ce que calcule l'outil</h3><p>Les points Agirc-Arrco acquis sur une année de cotisation selon le salaire brut, et la pension annuelle que donnent ces points avec la valeur de service du point.</p></div><div class="sd-know-card"><h3>Ce qui n'est pas calculé</h3><p>Les majorations pour enfants, les coefficients de minoration ou de majoration selon l'âge de départ, les points gratuits (chômage, maladie) et la retraite de base de la Sécurité sociale. Ce sont des estimations indicatives.</p></div><div class="sd-know-card"><h3>À vérifier</h3><p>Votre relevé de carrière sur le site de l'Agirc-Arrco ou sur info-retraite.fr donne vos points réels. Les valeurs du point sont fixées chaque année.</p></div></div>
+  </section>
+  <section class="calculator" id="calcul">
+    <h2>Combien de points acquérez-vous avec votre salaire ?</h2>
+    <noscript><p class="intro-note"><strong>JavaScript requis :</strong> ce simulateur calcule directement dans votre navigateur.</p></noscript>
+    <div class="field"><label for="sal">Salaire brut annuel (en euros)</label><input type="number" id="sal" min="0" step="100" inputmode="decimal" placeholder="Ex. 30000"></div>
+    <div class="field"><label for="ans">Nombre d'années cotisées à ce niveau de salaire (facultatif)</label><input type="number" id="ans" min="1" max="50" step="1" inputmode="numeric" placeholder="Ex. 20"></div>
+    <div class="field"><label for="deja">Points déjà acquis (facultatif)</label><input type="number" id="deja" min="0" step="1" inputmode="decimal" placeholder="Ex. 1500"></div>
+    <button type="button" id="calculate">Calculer les points</button>
+    <div class="result" id="result" aria-live="polite">
+      <div class="result-title">Points acquis sur l'année</div>
+      <div class="result-main" data-noanim id="pts">–</div>
+      <div class="result-row"><span>Cotisation du salarié sur l'année</span><strong id="cots">–</strong></div>
+      <div class="result-row"><span>Cotisation de l'employeur sur l'année</span><strong id="cote">–</strong></div>
+      <div class="result-row"><span>Pension annuelle apportée par ces points</span><strong id="pens">–</strong></div>
+      <div class="result-row"><span>Total estimé (points déjà acquis + années saisies)</span><strong id="total">–</strong></div>
+      <div class="warning" id="notes"></div>
+    </div>
+  </section>
+
+  <section class="info-section" id="regles">
+    <h2>Comment sont calculés les points Agirc-Arrco ?</h2>
+    <p>Selon <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F15396" target="_blank" rel="noopener noreferrer">Service-Public</a> (fiche vérifiée le 1er novembre 2026), le nombre de points acquis dans l'année est égal à : rémunération × taux d'acquisition ÷ salaire de référence (aussi appelé prix d'achat du point).</p>
+    <div class="table-wrap"><table class="sd-table"><thead><tr><th scope="col">Tranche de salaire annuel (2026)</th><th scope="col">Cotisation totale</th><th scope="col">dont salarié</th><th scope="col">dont employeur</th><th scope="col">Taux d'acquisition des points</th></tr></thead><tbody>
+    <tr><td>Jusqu'à 48 060 €</td><td>7,87 %</td><td>3,15 %</td><td>4,72 %</td><td>6,20 %</td></tr>
+    <tr><td>De 48 060 € à 384 480 €</td><td>21,59 %</td><td>8,64 %</td><td>12,95 %</td><td>17 %</td></tr></tbody></table></div>
+    <p>Le salaire de référence est de 20,1877 € en 2026. L'écart entre le taux de cotisation et le taux d'acquisition ne donne pas de points : il finance le régime. Exemple de Service-Public pour 75 500 € de salaire annuel : environ 378,67 points en 2026.</p>
+    <h3>De la valeur du point à la pension</h3>
+    <p>La pension complémentaire annuelle est égale au total des points multiplié par la valeur de service du point : 1,4587 € depuis le 1er novembre 2026, en hausse de 1,4 % par rapport à 1,4386 € (La finance pour tous, 19 octobre 2026). Le résultat est un montant annuel brut : divisez-le par 12 pour une estimation mensuelle.</p>
+    <p>Source des valeurs : Service-Public pour les taux et le salaire de référence, La finance pour tous pour la revalorisation. Notre guide détaille le calcul : <a href="/guides/agirc-arrco-valeur-du-point-revalorisation-calcul-retraite-complementaire/">Agirc-Arrco, valeur du point et calcul de la retraite complémentaire</a>.</p>
+  </section>
+
+  <section class="info-section" id="faq-ind"><h2>Questions fréquentes</h2><h3>Comment calcule-t-on les points Agirc-Arrco ?</h3><p>Points de l&#x27;année = rémunération × taux d&#x27;acquisition (6,20 % jusqu&#x27;à 48 060 € et 17 % au-delà en 2026) ÷ salaire de référence (20,1877 € en 2026), selon Service-Public.</p><h3>Quelle est la valeur du point Agirc-Arrco en 2026 ?</h3><p>La valeur de service du point est de 1,4587 € depuis le 1er novembre 2026, contre 1,4386 € auparavant (+ 1,4 %). Le salaire de référence, qui sert à acquérir les points, est de 20,1877 € en 2026.</p><h3>Comment passe-t-on des points à la pension ?</h3><p>On multiplie le total des points par la valeur de service du point : par exemple 5 000 points × 1,4587 € = 7 293,50 € bruts par an, soit environ 607,79 € par mois.</p><h3>À quel âge peut-on toucher sa retraite complémentaire ?</h3><p>Selon l&#x27;âge de départ et le nombre de trimestres, un taux plein ou un coefficient de minoration s&#x27;applique. Pour connaître votre âge de départ, utilisez le simulateur d&#x27;âge de départ à la retraite.</p><h3>Où trouver mes points réels ?</h3><p>Sur votre espace personnel du site de l&#x27;Agirc-Arrco et sur info-retraite.fr : le relevé de carrière indique les points acquis année par année.</p></section>
+  <section class="sd-see" aria-labelledby="sd-see-t">
+    <h2 id="sd-see-t">Voir aussi</h2>
+    <div class="sd-see-grid"><a href="/guides/agirc-arrco-valeur-du-point-revalorisation-calcul-retraite-complementaire/">Guide : Agirc-Arrco, valeur du point et calcul</a><a href="/simulateur-age-depart-retraite/">Âge de départ à la retraite</a><a href="/simulateur-retraite-progressive/">Retraite progressive</a><a href="/simulateur-cumul-emploi-retraite/">Cumul emploi-retraite</a><a href="/guides/cumul-emploi-retraite-2027-nouvelles-regles-seuil-7000-euros-pension-reduite/">Guide : cumul emploi-retraite 2027</a><a href="/simulateur-indemnite-depart-retraite/">Indemnité de départ à la retraite</a><a href="/aides/pension-de-reversion/">Pension de réversion</a><a href="/simulateur-brut-net/">Salaire brut en net</a><a href="/retraite/">Retraite : par où commencer ?</a></div>
+    <p class="sd-upd">Dernière vérification des paramètres : <time datetime="2026-12-27">27 décembre 2026</time>. Estimation indicative, sans valeur juridique. <a href="/methode-et-sources/">Méthode et sources</a> · <a href="/a-propos/">À propos</a></p>
+  </section>
+
+</main>
+
+<nav class="sd-explore" aria-label="Toutes les rubriques"><strong>Explorer toutes les rubriques</strong><div><a href="https://simudroit.fr/simulateurs/" style="--c:#4f46e5"><i class="sdi sdi-calc" aria-hidden="true"></i>Simulateurs</a><a href="https://simudroit.fr/guides/" style="--c:#0e7490"><i class="sdi sdi-book" aria-hidden="true"></i>Guides</a><a href="https://simudroit.fr/aides/" style="--c:#0f766e"><i class="sdi sdi-heart" aria-hidden="true"></i>Aides</a><a href="https://simudroit.fr/fiches-revision/" style="--c:#7c3aed"><i class="sdi sdi-notes" aria-hidden="true"></i>Fiches de révision</a><a href="https://simudroit.fr/metiers/" style="--c:#b5530f"><i class="sdi sdi-user" aria-hidden="true"></i>Mon métier</a><a href="https://simudroit.fr/metiers/creer-son-entreprise-batiment/" style="--c:#c2410c"><i class="sdi sdi-hardhat" aria-hidden="true"></i>Créer son entreprise (bâtiment)</a><a href="https://simudroit.fr/independants/" style="--c:#1d4ed8"><i class="sdi sdi-briefcase" aria-hidden="true"></i>Indépendants</a><a href="https://simudroit.fr/retraite/" style="--c:#be185d"><i class="sdi sdi-sun" aria-hidden="true"></i>Retraite</a><a href="https://simudroit.fr/reconversion/" style="--c:#15803d"><i class="sdi sdi-refresh" aria-hidden="true"></i>Reconversion</a><a href="https://simudroit.fr/salaires/" style="--c:#a16207"><i class="sdi sdi-euro" aria-hidden="true"></i>Salaires</a><a href="https://simudroit.fr/modeles-de-lettres/" style="--c:#9333ea"><i class="sdi sdi-mail" aria-hidden="true"></i>Lettres types</a><a href="https://simudroit.fr/generateur-cv/" style="--c:#0f7a6e"><i class="sdi sdi-doc" aria-hidden="true"></i>Générateur de CV</a><a href="https://simudroit.fr/ouvrir-un-commerce/" style="--c:#b5530f"><i class="sdi sdi-briefcase" aria-hidden="true"></i>Ouvrir un commerce</a><a href="https://simudroit.fr/actualites/" style="--c:#475569"><i class="sdi sdi-chart" aria-hidden="true"></i>Chiffres et données</a><a href="https://simudroit.fr/glossaire/" style="--c:#0369a1"><i class="sdi sdi-bookopen" aria-hidden="true"></i>Glossaire</a><a href="https://simudroit.fr/faq/" style="--c:#b91c1c"><i class="sdi sdi-question" aria-hidden="true"></i>FAQ</a></div></nav>
+<footer><nav class="foot-top" aria-label="Les plus consultés"><strong>Les plus consultés</strong><a href="https://simudroit.fr/simulateur-brut-net/">Salaire brut en net</a><a href="https://simudroit.fr/simulateur-indemnite-licenciement/">Indemnité de licenciement</a><a href="https://simudroit.fr/simulateur-rupture-conventionnelle/">Rupture conventionnelle</a><a href="https://simudroit.fr/simulateur-chomage/">Allocation chômage</a><a href="https://simudroit.fr/simulateur-preavis-demission/">Préavis de démission</a><a href="https://simudroit.fr/simulateur-preavis-licenciement/">Préavis de licenciement</a><a href="https://simudroit.fr/simulateur-conges-payes/">Congés payés</a><a href="https://simudroit.fr/simulateur-fiche-de-paie/">Vérifier ma fiche de paie</a><a href="https://simudroit.fr/simulateur-solde-tout-compte/">Solde de tout compte</a><a href="https://simudroit.fr/simulateur-smic/">SMIC 2026</a><a href="https://simudroit.fr/salaire-brut-net/">Brut en net par montant</a><a href="https://simudroit.fr/metiers/">Mon métier : infirmier libéral, assistante maternelle, intérimaire</a><a href="https://simudroit.fr/retraite/">Retraite : par où commencer ?</a><a href="https://simudroit.fr/reconversion/">Reconversion : par où commencer ?</a><a href="https://simudroit.fr/jours-feries-2026-2027/">Jours fériés 2026 et 2027</a><a href="https://simudroit.fr/fiches-revision/">Fiches de révision</a><a href="https://simudroit.fr/aides/">Aides selon votre situation</a><a href="https://simudroit.fr/documents-a-generer/">Documents à générer</a></nav>
+  <p>© 2026 SimuDroit · <a href="https://simudroit.fr/">Tous les simulateurs</a> · <a href="https://simudroit.fr/methode-et-sources/">Méthode et sources</a> · <a href="https://simudroit.fr/contact/">Contact</a> · <a href="https://simudroit.fr/mentions-legales/">Mentions légales</a> · <a href="https://simudroit.fr/confidentialite/">Confidentialité</a></p>
+  <p>Les résultats sont des estimations indicatives. Ils n'ont pas de valeur juridique et ne remplacent pas un calcul officiel ni l'avis d'un professionnel.</p>
+</footer>
+
+<script>
+  var $=function(id){return document.getElementById(id)};
+  function setText(id,t){$(id).textContent=t}
+  function eur(v){return new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"}).format(v)}
+  function r2(x){return Math.round((x+1e-9)*100)/100}
+  function notes(a){$("notes").innerHTML=a.map(function(n){return "<p style=\"margin:0 0 8px\">"+n+"</p>"}).join("")}
+  var AG=window.SD_PARAMS.agirc;
+  function pts(sal){var t1=Math.min(sal,AG.plafondT1),t2=Math.max(0,Math.min(sal,AG.plafondT2)-AG.plafondT1);return (t1*AG.tauxPts1+t2*AG.tauxPts2)/AG.valeurAchat}
+  function cot(sal,k){var t1=Math.min(sal,AG.plafondT1),t2=Math.max(0,Math.min(sal,AG.plafondT2)-AG.plafondT1);return t1*AG[k+"1"]+t2*AG[k+"2"]}
+  function nb(x){return new Intl.NumberFormat("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2}).format(x)}
+  $("calculate").addEventListener("click",function(){
+    var sal=parseFloat($("sal").value);
+    if(!isFinite(sal)||sal<=0){alert("Indiquez votre salaire brut annuel.");return}
+    var ans=parseInt($("ans").value,10),deja=parseFloat($("deja").value),n=[];
+    ans=isFinite(ans)&&ans>0?ans:1;deja=isFinite(deja)&&deja>0?deja:0;
+    var p=pts(sal),total=deja+p*ans,pens=r2(p*AG.valeurService);
+    setText("pts",nb(p)+" points");setText("cots",eur(r2(cot(sal,"cs"))));setText("cote",eur(r2(cot(sal,"ce"))));
+    setText("pens",eur(pens)+" par an, soit "+eur(r2(pens/12))+" par mois");
+    setText("total",nb(total)+" points, soit "+eur(r2(total*AG.valeurService))+" par an ("+eur(r2(total*AG.valeurService/12))+" par mois)");
+    n.push("Estimation à salaire et paramètres constants (2026). Les points réels dépendent de votre carrière, des majorations et des coefficients applicables à votre départ.");
+    if(sal>AG.plafondT2)n.push("La part du salaire au-delà de "+eur(AG.plafondT2)+" ne donne pas de points.");
+    notes(n);$("result").classList.add("visible");
+  });
+
+</script>
+<script id="sd-inline-errors">
+(function () {
+  var style = document.createElement("style");
+  style.textContent = ".sd-error{background:#fdecec;border-left:4px solid #c0392b;color:#7a1c13;padding:12px 14px;border-radius:8px;margin:14px 0;font-size:.95rem}";
+  document.head.appendChild(style);
+
+  function clearError() {
+    var old = document.getElementById("sd-error");
+    if (old) old.remove();
+  }
+
+  window.alert = function (message) {
+    clearError();
+    var box = document.createElement("div");
+    box.id = "sd-error";
+    box.className = "sd-error";
+    box.setAttribute("role", "alert");
+    box.textContent = message;
+    var button = document.querySelector("main button");
+    if (button && button.parentNode) {
+      button.parentNode.insertBefore(box, button);
+    } else {
+      document.querySelector("main").prepend(box);
+    }
+    box.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+
+  document.addEventListener("click", function (event) {
+    if (event.target.closest && event.target.closest("main button")) clearError();
+  }, true);
+})();
+</script>
+<script src="../assets/simulateur.js" defer></script>
+</body>
+</html>
