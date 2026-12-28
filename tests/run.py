@@ -1141,7 +1141,8 @@ with sync_playwright() as pw:
     for slug, flds, attendus in [("modele-lettre-demande-de-stage", {"nom":"Camille Martin","ent":"Cabinet Dupont","duree":"6 semaines"}, ["Camille Martin","Cabinet Dupont","demande de stage de 6 semaines"]),
                                  ("modele-lettre-demande-apprentissage", {"nom":"Camille Martin","diplome":"BTS SAM","cfa":"CFA de Limoges"}, ["Camille Martin","BTS SAM","CFA de Limoges"]),
                                  ("modele-lettre-candidature-spontanee", {"nom":"Camille Martin","ent":"Cabinet Dupont","poste":"assistant dentaire"}, ["Camille Martin","Cabinet Dupont","assistant dentaire"]),
-                                 ("modele-lettre-candidature-ecole-formation", {"nom":"Camille Martin","ent":"CFA de Limoges","formation":"assistant dentaire"}, ["Camille Martin","CFA de Limoges","assistant dentaire"])]:
+                                 ("modele-lettre-candidature-ecole-formation", {"nom":"Camille Martin","ent":"CFA de Limoges","formation":"assistant dentaire"}, ["Camille Martin","CFA de Limoges","assistant dentaire"]),
+                                 ("modele-lettre-conge-proche-aidant", {"nom":"Camille Martin","ent":"Société Dupont","proche":"Marie Martin"}, ["Camille Martin","Société Dupont","Marie Martin"])]:
         pg.goto(LOCAL + slug + "/"); pg.wait_for_timeout(200)
         for k_, v_ in flds.items(): pg.fill("#" + k_, v_)
         txt = pg.inner_text("#lettre")
