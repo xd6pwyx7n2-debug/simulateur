@@ -9,6 +9,9 @@
  */
 window.SD_PARAMS = {
   verifie: "2026-10-17",
+  activitePartielle: {          // Service-Public (entreprendre.service-public.gouv.fr R15061, vérifiée le 1er déc. 2026)
+    taux: 0.60, plancherHoraire: 9.90, plafondHoraire: 33.78
+  },
   donation: {                   // Service-Public F14203 (vérifiée 13 mai 2026) et impots.gouv.fr « Calcul et paiement des droits »
     handicap: 159325,
     donFamilial: { montant: 31865, liens: ["enfant", "petit", "arriere", "neveu"] },

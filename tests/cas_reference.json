@@ -2482,5 +2482,28 @@
     "attendus": {
       "#taxable": "69 276,00 €"
     }
+  },
+  {
+    "page": "simulateur-indemnite-activite-partielle",
+    "entrees": {
+      "sal": 2000,
+      "hcont": 151.67,
+      "hchom": 40
+    },
+    "attendus": {
+      "#indem": "396,00 €",
+      "#ih": "9,90 €"
+    }
+  },
+  {
+    "page": "simulateur-indemnite-activite-partielle",
+    "entrees": {
+      "sal": 8000,
+      "hcont": 151.67,
+      "hchom": 50
+    },
+    "attendus": {
+      "#ih": "31,65 €"
+    }
   }
 ]
