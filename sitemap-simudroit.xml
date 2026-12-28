@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://simudroit.fr/guides/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/guides/allocation-chomage-calcul-duree/</loc>
@@ -113,8 +113,16 @@
     <lastmod>2026-12-26</lastmod>
   </url>
   <url>
-    <loc>https://simudroit.fr/guides/prix-timbre-2027-lettre-verte-recommande-tarifs-la-poste/</loc>
+    <loc>https://simudroit.fr/guides/prelevement-a-la-source-taux-individualise-personnalise-neutre-choisir/</loc>
     <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://simudroit.fr/guides/donation-droits-abattements-bareme-don-familial-31865-euros-calcul/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://simudroit.fr/guides/prix-timbre-2027-lettre-verte-recommande-tarifs-la-poste/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/guides/carte-invalidite-fin-2026-cmi-invalidite-demande-droits/</loc>
@@ -820,7 +828,7 @@
   </url>
   <url>
     <loc>https://simudroit.fr/guides/cheque-energie-2026-montants-conditions-demander-avant-le-31-decembre/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1018,7 +1026,7 @@
   </url>
   <url>
     <loc>https://simudroit.fr/guides/ce-qui-change-au-1er-janvier-2027-vote-ou-en-projet-budget-smic-impot-retraite/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1331,6 +1339,10 @@
   <url>
     <loc>https://simudroit.fr/simulateur-salaire-contrat-professionnalisation/</loc>
     <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://simudroit.fr/simulateur-droits-donation/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/simulateur-points-retraite-agirc-arrco/</loc>

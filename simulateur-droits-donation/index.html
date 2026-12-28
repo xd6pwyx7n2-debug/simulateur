@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Droits de donation : calcul avec abattements et barème</title>
+  <meta name="description" content="Calculez les droits de donation selon votre lien avec le bénéficiaire : abattements, don familial de sommes d&#x27;argent, barème progressif et montant estimé à payer.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://simudroit.fr/simulateur-droits-donation/">
+  <link rel="icon" href="https://simudroit.fr/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="https://simudroit.fr/favicon.ico" sizes="48x48">
+  <link rel="icon" href="https://simudroit.fr/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="https://simudroit.fr/apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Droits de donation : calcul avec abattements et barème">
+  <meta property="og:description" content="Calculez les droits de donation selon votre lien avec le bénéficiaire : abattements, don familial de sommes d&#x27;argent, barème progressif et montant estimé à payer.">
+  <meta property="og:url" content="https://simudroit.fr/simulateur-droits-donation/">
+  <meta property="og:image" content="https://simudroit.fr/assets/og/simulateur-droits-donation.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="SimuDroit">
+  <meta property="og:locale" content="fr_FR">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://simudroit.fr/assets/og/simulateur-droits-donation.jpg">
+  <meta name="twitter:title" content="Droits de donation : calcul avec abattements et barème">
+  <meta name="twitter:description" content="Calculez les droits de donation selon votre lien avec le bénéficiaire : abattements, don familial de sommes d&#x27;argent, barème progressif et montant estimé à payer.">
+
+  <style>
+    :root {
+      --primary:#0d5d7f;
+      --secondary:#00a896;
+      --dark:#17324d;
+      --text:#263746;
+      --muted:#566574;
+      --background:#f5f8fa;
+      --white:#fff;
+      --border:#dce5ea;
+      --success:#087f5b;
+      --warning:#9a6700;
+    }
+
+    * {
+      box-sizing:border-box;
+    }
+
+    body {
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:var(--background);
+      color:var(--text);
+      line-height:1.6;
+    }
+
+    header {
+      background:linear-gradient(135deg,var(--primary),#084763);
+      color:white;
+      padding:18px 20px;
+    }
+
+    .header-inner {
+      max-width:1050px;
+      margin:auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .logo {
+      font-size:1.45rem;
+      font-weight:800;
+      text-decoration:none;
+      color:white;
+    }
+
+    .logo span {
+      color:#7ee0d5;
+    }
+
+    main {
+      max-width:1050px;
+      margin:auto;
+      padding:25px 20px 60px;
+    }
+
+    .breadcrumb {
+      font-size:.9rem;
+      color:var(--muted);
+      margin-bottom:28px;
+    }
+
+    .breadcrumb a {
+      color:var(--primary);
+      text-decoration:none;
+    }
+
+    .hero {
+      text-align:center;
+      max-width:800px;
+      margin:0 auto 30px;
+    }
+
+    h1 {
+      color:var(--dark);
+      font-size:clamp(2rem,5vw,3rem);
+      line-height:1.15;
+      margin:0 0 15px;
+    }
+
+    .hero p {
+      color:var(--muted);
+      font-size:1.08rem;
+      margin:0;
+    }
+
+    .calculator {
+      background:var(--white);
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:28px;
+      max-width:720px;
+      margin:0 auto 35px;
+      box-shadow:0 8px 30px rgba(23,50,77,.06);
+    }
+
+    .calculator h2 {
+      margin-top:0;
+      color:var(--dark);
+    }
+
+    .intro-note {
+      background:#eef7f8;
+      border-left:4px solid var(--secondary);
+      padding:14px 16px;
+      border-radius:8px;
+      margin-bottom:22px;
+      font-size:.95rem;
+    }
+
+    .field {
+      margin-bottom:18px;
+    }
+
+    label {
+      display:block;
+      font-weight:700;
+      margin-bottom:7px;
+      color:var(--dark);
+    }
+
+    input,
+    select {
+      width:100%;
+      padding:13px 14px;
+      border:1px solid var(--border);
+      border-radius:9px;
+      font-size:1rem;
+      color:var(--text);
+      background:white;
+    }
+
+    input:focus,
+    select:focus {
+      outline:3px solid rgba(0,168,150,.15);
+      border-color:var(--secondary);
+    }
+
+    .field-help {
+      font-size:.84rem;
+      color:var(--muted);
+      margin-top:5px;
+    }
+
+    button {
+      width:100%;
+      border:0;
+      border-radius:10px;
+      padding:14px 18px;
+      background:var(--primary);
+      color:white;
+      font-size:1rem;
+      font-weight:700;
+      cursor:pointer;
+      margin-top:5px;
+    }
+
+    button:hover {
+      background:#084763;
+    }
+
+    .result {
+      display:none;
+      margin-top:22px;
+      background:#edf9f5;
+      border:1px solid #b9e6d7;
+      border-radius:12px;
+      padding:22px;
+    }
+
+    .result.visible {
+      display:block;
+    }
+
+    .result-title {
+      color:var(--success);
+      font-weight:800;
+      margin-bottom:8px;
+    }
+
+    .result-main {
+      font-size:2.3rem;
+      line-height:1.2;
+      font-weight:800;
+      color:var(--dark);
+      margin-bottom:18px;
+    }
+
+    .result-row {
+      display:flex;
+      justify-content:space-between;
+      gap:15px;
+      padding:9px 0;
+      border-bottom:1px solid rgba(8,127,91,.15);
+    }
+
+    .result-row:last-child {
+      border-bottom:0;
+    }
+
+    .official-link {
+      display:block;
+      margin-top:20px;
+      padding:13px 15px;
+      background:white;
+      border:1px solid var(--border);
+      border-radius:9px;
+      color:var(--primary);
+      font-weight:700;
+      text-decoration:none;
+    }
+
+    .official-link:hover {
+      border-color:var(--secondary);
+    }
+
+    .warning {
+      background:#fff8e8;
+      border-left:4px solid #d89b19;
+      padding:15px 16px;
+      border-radius:8px;
+      margin-top:18px;
+      font-size:.9rem;
+    }
+
+    .info-section {
+      background:white;
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:25px;
+      margin-bottom:25px;
+    }
+
+    .info-section h2 {
+      color:var(--dark);
+      margin-top:0;
+    }
+
+    .info-section h3 {
+      color:var(--primary);
+      margin-bottom:7px;
+    }
+
+    .info-section a {
+      color:var(--primary);
+      font-weight:600;
+    }
+
+    .links-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:12px;
+    }
+
+    .links-grid a {
+      display:block;
+      background:#f7fafb;
+      border:1px solid var(--border);
+      padding:14px;
+      border-radius:10px;
+      color:var(--primary);
+      text-decoration:none;
+      font-weight:700;
+    }
+
+    footer {
+      background:#17324d;
+      color:#dce7ed;
+      text-align:center;
+      padding:28px 20px;
+      font-size:.9rem;
+    }
+
+    footer a {
+      color:#9de5dc;
+    }
+
+    @media (max-width:600px) {
+      main {
+        padding:20px 14px 45px;
+      }
+
+      .calculator,
+      .info-section {
+        padding:20px;
+      }
+
+      .result-row {
+        flex-direction:column;
+        gap:2px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/simulateur.css">
+  <script src="../assets/params.js"></script>
+  <style>
+    table.sd-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.95rem;background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+    table.sd-table th,table.sd-table td{padding:10px 12px;border-bottom:1px solid var(--border);text-align:left}
+    table.sd-table th{background:#eef5f8;color:var(--dark)}
+    table.sd-table tr:last-child td{border-bottom:0}
+    .table-wrap{overflow-x:auto}
+  </style>
+
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "WebSite", "name": "SimuDroit", "url": "https://simudroit.fr/"}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "WebPage", "name": "Droits de donation : calcul avec abattements et barème", "url": "https://simudroit.fr/simulateur-droits-donation/", "description": "Calculez les droits de donation selon votre lien avec le bénéficiaire : abattements, don familial de sommes d&#x27;argent, barème progressif et montant estimé à payer.", "inLanguage": "fr-FR", "dateModified": "2026-12-28"}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://simudroit.fr/"}, {"@type": "ListItem", "position": 2, "name": "Droits de donation", "item": "https://simudroit.fr/simulateur-droits-donation/"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel est l'abattement sur une donation à un enfant ?", "acceptedAnswer": {"@type": "Answer", "text": "100 000 € par parent et par enfant, renouvelable en général tous les 15 ans, selon Service-Public."}}, {"@type": "Question", "name": "Quel est le montant du don familial de sommes d'argent ?", "acceptedAnswer": {"@type": "Answer", "text": "31 865 € exonérés si le donateur a moins de 80 ans et le bénéficiaire est majeur. Ce don se cumule avec l'abattement du lien de parenté."}}, {"@type": "Question", "name": "Quels droits payer sur une donation de 200 000 € à un enfant ?", "acceptedAnswer": {"@type": "Answer", "text": "Après un abattement de 100 000 €, les droits sont de 18 194,35 € selon le barème en ligne directe appliqué par ce simulateur."}}, {"@type": "Question", "name": "Les abattements se renouvellent-ils ?", "acceptedAnswer": {"@type": "Answer", "text": "En général oui, tous les 15 ans."}}, {"@type": "Question", "name": "Quel abattement entre frères et sœurs ?", "acceptedAnswer": {"@type": "Answer", "text": "15 932 €, puis 35 % jusqu'à 24 430 € et 45 % au-delà."}}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "WebApplication", "name": "Droits de donation", "url": "https://simudroit.fr/simulateur-droits-donation/", "description": "Calculez les droits de donation selon votre lien avec le bénéficiaire : abattements, don familial de sommes d&#x27;argent, barème progressif et montant estimé à payer.", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "fr-FR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}
+  </script>
+  <meta name="theme-color" content="#1b1f2a">
+  <meta name="author" content="SimuDroit">
+  <meta property="og:image:alt" content="Droits de donation : calcul avec abattements et barème | SimuDroit">
+  <link rel="alternate" hreflang="fr" href="https://simudroit.fr/simulateur-droits-donation/">
+  <link rel="alternate" hreflang="x-default" href="https://simudroit.fr/simulateur-droits-donation/">
+  <!-- Mesure d'audience Cloudflare Web Analytics : sans cookie, sans suivi individuel -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ccac1087dd264a6eb05e8b90cc82b7f8"}'></script>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/theme.css">
+<script src="/assets/paie.js"></script>
+<script src="/assets/theme.js"></script>
+<link rel="stylesheet" href="/assets/signature.css"></head>
+
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="https://simudroit.fr/">Simu<span>Droit</span></a>
+    <nav class="header-nav" aria-label="Navigation principale">
+      <a href="https://simudroit.fr/simulateurs/">Simulateurs</a>
+      <a href="https://simudroit.fr/assistant/">Assistant</a>
+      <a href="https://simudroit.fr/independants/">Indépendants</a>
+      <a href="https://simudroit.fr/guides/">Guides</a>
+      <a href="https://simudroit.fr/aides/">Aides</a>
+      <a href="https://simudroit.fr/epargne/">Épargne</a>
+      <a href="https://simudroit.fr/fiches-revision/">Fiches</a>
+      <a href="https://simudroit.fr/actualites/">Chiffres clés</a>
+      <a href="https://simudroit.fr/metiers/">Métiers</a>
+      <a href="https://simudroit.fr/faq/">FAQ</a>
+      <a href="https://simudroit.fr/#recherche">Rechercher</a>
+      <a class="cta-link" href="https://simudroit.fr/">Tous les outils</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu" tabindex="-1">
+
+  <div class="breadcrumb">
+    <a href="https://simudroit.fr/">Accueil</a> &nbsp;›&nbsp; Droits de donation
+  </div>
+
+  <section class="hero">
+    <h1>Droits de donation</h1>
+    <p>Indiquez le montant donné et votre lien avec le bénéficiaire : le simulateur applique l'abattement et le barème et estime les droits à payer.</p>
+      <div class="badges"><span class="badge">✓ Règles 2026 vérifiées le 30 octobre 2026</span><span class="badge">Gratuit, sans inscription</span><span class="badge">Vos données restent dans votre navigateur</span></div>
+  </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="info-section sd-know" id="a-savoir">
+    <h2>À savoir avant de vous fier au résultat</h2>
+    <div class="sd-know-grid"><div class="sd-know-card"><h3>Ce que calcule l'outil</h3><p>Les droits de donation après abattement selon le lien de parenté, avec le barème progressif en vigueur, et le don familial de sommes d'argent si vous y avez droit.</p></div><div class="sd-know-card"><h3>Ce qui n'est pas calculé</h3><p>Les frais de notaire, les donations avec réserve d'usufruit, le démembrement, les biens immobiliers à évaluer et les cas particuliers. C'est une estimation indicative, pas un acte.</p></div><div class="sd-know-card"><h3>À vérifier</h3><p>Les abattements se renouvellent en général tous les 15 ans. Faites valider votre projet par un notaire ou par le service des impôts.</p></div></div>
+  </section>
+  <section class="calculator" id="calcul">
+    <h2>Combien de droits à payer sur votre donation ?</h2>
+    <noscript><p class="intro-note"><strong>JavaScript requis :</strong> ce simulateur calcule directement dans votre navigateur.</p></noscript>
+    <div class="field"><label for="lien">Lien avec le bénéficiaire</label><select id="lien">
+      <option value="enfant">Enfant</option><option value="petit">Petit-enfant</option><option value="arriere">Arrière-petit-enfant</option>
+      <option value="conjoint">Conjoint ou partenaire de PACS</option><option value="parent">Parent ou autre ascendant</option>
+      <option value="frere">Frère ou sœur</option><option value="neveu">Neveu ou nièce</option>
+      <option value="parent4">Autre parent jusqu'au 4e degré</option><option value="autre">Autre personne</option></select></div>
+    <div class="field"><label for="montant">Montant donné (en euros)</label><input type="number" id="montant" min="0" step="100" inputmode="decimal" placeholder="Ex. 200000"></div>
+    <div class="field"><label for="deja">Abattement déjà utilisé depuis moins de 15 ans (en euros, facultatif)</label><input type="number" id="deja" min="0" step="100" inputmode="decimal" placeholder="Ex. 0"></div>
+    <div class="field"><label><input type="checkbox" id="don"> Don familial de somme d'argent (donateur de moins de 80 ans, bénéficiaire majeur)</label></div>
+    <div class="field"><label><input type="checkbox" id="han"> Bénéficiaire handicapé (abattement supplémentaire)</label></div>
+    <button type="button" id="calculate">Calculer les droits</button>
+    <div class="result" id="result" aria-live="polite">
+      <div class="result-title">Droits de donation estimés</div>
+      <div class="result-main" data-noanim id="droits">–</div>
+      <div class="result-row"><span>Abattement disponible appliqué</span><strong id="abat">–</strong></div>
+      <div class="result-row"><span>Part exonérée (don familial)</span><strong id="exo">–</strong></div>
+      <div class="result-row"><span>Montant taxable</span><strong id="taxable">–</strong></div>
+      <div class="result-row"><span>Montant net reçu après droits</span><strong id="netrecu">–</strong></div>
+      <div class="warning" id="notes"></div>
+    </div>
+  </section>
+
+  <section class="info-section" id="regles">
+    <h2>Les abattements et le barème des droits de donation</h2>
+    <p>Selon <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F14203" target="_blank" rel="noopener noreferrer">Service-Public</a> (fiche vérifiée le 13 mai 2026) et <a href="https://www.impots.gouv.fr/particulier/calcul-et-paiement-des-droits" target="_blank" rel="noopener noreferrer">impots.gouv.fr</a> :</p>
+    <div class="table-wrap"><table class="sd-table"><thead><tr><th scope="col">Lien avec le bénéficiaire</th><th scope="col">Abattement</th><th scope="col">Taux</th></tr></thead><tbody>
+    <tr><td>Enfant, parent ou ascendant</td><td>100 000 €</td><td>Barème en ligne directe (5 % à 45 %)</td></tr>
+    <tr><td>Petit-enfant</td><td>31 865 €</td><td>Barème en ligne directe</td></tr>
+    <tr><td>Arrière-petit-enfant</td><td>5 310 €</td><td>Barème en ligne directe</td></tr>
+    <tr><td>Conjoint ou partenaire de PACS</td><td>80 724 €</td><td>Barème entre époux (5 % à 45 %)</td></tr>
+    <tr><td>Frère ou sœur</td><td>15 932 €</td><td>35 % jusqu'à 24 430 €, puis 45 %</td></tr>
+    <tr><td>Neveu ou nièce</td><td>7 967 €</td><td>55 %</td></tr>
+    <tr><td>Autre parent jusqu'au 4e degré</td><td>aucun</td><td>55 %</td></tr>
+    <tr><td>Autre personne</td><td>aucun</td><td>60 %</td></tr></tbody></table></div>
+    <h3>Barème en ligne directe (part taxable)</h3>
+    <p>Jusqu'à 8 072 € : 5 %. De 8 072 € à 12 109 € : 10 %. De 12 109 € à 15 932 € : 15 %. De 15 932 € à 552 324 € : 20 %. De 552 324 € à 902 838 € : 30 %. De 902 838 € à 1 805 677 € : 40 %. Au-delà : 45 %.</p>
+    <h3>Barème entre époux ou partenaires de PACS (part taxable)</h3>
+    <p>Jusqu'à 8 072 € : 5 %. De 8 072 € à 15 932 € : 10 %. De 15 932 € à 31 865 € : 15 %. De 31 865 € à 552 324 € : 20 %. Au-delà de 552 324 €, mêmes taux que la ligne directe (30 %, 40 %, 45 %).</p>
+    <h3>Autres règles</h3>
+    <p>Les abattements sont en général renouvelés tous les 15 ans. Un abattement supplémentaire de 159 325 € s'ajoute pour un bénéficiaire handicapé. Un don familial de sommes d'argent est exonéré jusqu'à 31 865 € si le donateur a moins de 80 ans et si le bénéficiaire est majeur (enfant, petit-enfant, arrière-petit-enfant ou certains neveux et nièces) ; il se cumule avec l'abattement du lien de parenté. Notre simulateur applique ces règles de façon simplifiée.</p>
+    <p>Pour aller plus loin : <a href="/guides/donation-droits-abattements-bareme-don-familial-31865-euros-calcul/">guide donation, abattements et barème</a>.</p>
+  </section>
+
+  <section class="info-section" id="faq-ind"><h2>Questions fréquentes</h2><h3>Quel est l&#x27;abattement sur une donation à un enfant ?</h3><p>100 000 € par parent et par enfant, renouvelable en général tous les 15 ans, selon Service-Public.</p><h3>Quel est le montant du don familial de sommes d&#x27;argent ?</h3><p>31 865 € exonérés si le donateur a moins de 80 ans et le bénéficiaire est majeur. Ce don se cumule avec l&#x27;abattement du lien de parenté.</p><h3>Quels droits payer sur une donation de 200 000 € à un enfant ?</h3><p>Après un abattement de 100 000 €, les droits sont de 18 194,35 € selon le barème en ligne directe appliqué par ce simulateur.</p><h3>Les abattements se renouvellent-ils ?</h3><p>En général oui, tous les 15 ans.</p><h3>Quel abattement entre frères et sœurs ?</h3><p>15 932 €, puis 35 % jusqu&#x27;à 24 430 € et 45 % au-delà.</p></section>
+  <section class="sd-see" aria-labelledby="sd-see-t">
+    <h2 id="sd-see-t">Voir aussi</h2>
+    <div class="sd-see-grid"><a href="/guides/donation-droits-abattements-bareme-don-familial-31865-euros-calcul/">Guide : donation, abattements et barème</a><a href="/simulateur-impot-revenu/">Impôt sur le revenu</a><a href="/simulateur-capacite-emprunt/">Capacité d'emprunt</a><a href="/aides/pension-de-reversion/">Pension de réversion</a><a href="/guides/pyramide-de-l-epargne-livret-a-assurance-vie-per-bourse-crypto-par-ou-commencer/">Pyramide de l'épargne</a></div>
+    <p class="sd-upd">Dernière vérification des paramètres : <time datetime="2026-12-28">28 décembre 2026</time>. Estimation indicative, sans valeur juridique. <a href="/methode-et-sources/">Méthode et sources</a> · <a href="/a-propos/">À propos</a></p>
+  </section>
+
+</main>
+
+<nav class="sd-explore" aria-label="Toutes les rubriques"><strong>Explorer toutes les rubriques</strong><div><a href="https://simudroit.fr/simulateurs/" style="--c:#4f46e5"><i class="sdi sdi-calc" aria-hidden="true"></i>Simulateurs</a><a href="https://simudroit.fr/guides/" style="--c:#0e7490"><i class="sdi sdi-book" aria-hidden="true"></i>Guides</a><a href="https://simudroit.fr/aides/" style="--c:#0f766e"><i class="sdi sdi-heart" aria-hidden="true"></i>Aides</a><a href="https://simudroit.fr/fiches-revision/" style="--c:#7c3aed"><i class="sdi sdi-notes" aria-hidden="true"></i>Fiches de révision</a><a href="https://simudroit.fr/metiers/" style="--c:#b5530f"><i class="sdi sdi-user" aria-hidden="true"></i>Mon métier</a><a href="https://simudroit.fr/metiers/creer-son-entreprise-batiment/" style="--c:#c2410c"><i class="sdi sdi-hardhat" aria-hidden="true"></i>Créer son entreprise (bâtiment)</a><a href="https://simudroit.fr/independants/" style="--c:#1d4ed8"><i class="sdi sdi-briefcase" aria-hidden="true"></i>Indépendants</a><a href="https://simudroit.fr/retraite/" style="--c:#be185d"><i class="sdi sdi-sun" aria-hidden="true"></i>Retraite</a><a href="https://simudroit.fr/reconversion/" style="--c:#15803d"><i class="sdi sdi-refresh" aria-hidden="true"></i>Reconversion</a><a href="https://simudroit.fr/salaires/" style="--c:#a16207"><i class="sdi sdi-euro" aria-hidden="true"></i>Salaires</a><a href="https://simudroit.fr/modeles-de-lettres/" style="--c:#9333ea"><i class="sdi sdi-mail" aria-hidden="true"></i>Lettres types</a><a href="https://simudroit.fr/generateur-cv/" style="--c:#0f7a6e"><i class="sdi sdi-doc" aria-hidden="true"></i>Générateur de CV</a><a href="https://simudroit.fr/ouvrir-un-commerce/" style="--c:#b5530f"><i class="sdi sdi-briefcase" aria-hidden="true"></i>Ouvrir un commerce</a><a href="https://simudroit.fr/actualites/" style="--c:#475569"><i class="sdi sdi-chart" aria-hidden="true"></i>Chiffres et données</a><a href="https://simudroit.fr/glossaire/" style="--c:#0369a1"><i class="sdi sdi-bookopen" aria-hidden="true"></i>Glossaire</a><a href="https://simudroit.fr/faq/" style="--c:#b91c1c"><i class="sdi sdi-question" aria-hidden="true"></i>FAQ</a></div></nav>
+<footer><nav class="foot-top" aria-label="Les plus consultés"><strong>Les plus consultés</strong><a href="https://simudroit.fr/simulateur-brut-net/">Salaire brut en net</a><a href="https://simudroit.fr/simulateur-indemnite-licenciement/">Indemnité de licenciement</a><a href="https://simudroit.fr/simulateur-rupture-conventionnelle/">Rupture conventionnelle</a><a href="https://simudroit.fr/simulateur-chomage/">Allocation chômage</a><a href="https://simudroit.fr/simulateur-preavis-demission/">Préavis de démission</a><a href="https://simudroit.fr/simulateur-preavis-licenciement/">Préavis de licenciement</a><a href="https://simudroit.fr/simulateur-conges-payes/">Congés payés</a><a href="https://simudroit.fr/simulateur-fiche-de-paie/">Vérifier ma fiche de paie</a><a href="https://simudroit.fr/simulateur-solde-tout-compte/">Solde de tout compte</a><a href="https://simudroit.fr/simulateur-smic/">SMIC 2026</a><a href="https://simudroit.fr/salaire-brut-net/">Brut en net par montant</a><a href="https://simudroit.fr/metiers/">Mon métier : infirmier libéral, assistante maternelle, intérimaire</a><a href="https://simudroit.fr/retraite/">Retraite : par où commencer ?</a><a href="https://simudroit.fr/reconversion/">Reconversion : par où commencer ?</a><a href="https://simudroit.fr/jours-feries-2026-2027/">Jours fériés 2026 et 2027</a><a href="https://simudroit.fr/fiches-revision/">Fiches de révision</a><a href="https://simudroit.fr/aides/">Aides selon votre situation</a><a href="https://simudroit.fr/documents-a-generer/">Documents à générer</a></nav>
+  <p>© 2026 SimuDroit · <a href="https://simudroit.fr/">Tous les simulateurs</a> · <a href="https://simudroit.fr/methode-et-sources/">Méthode et sources</a> · <a href="https://simudroit.fr/contact/">Contact</a> · <a href="https://simudroit.fr/mentions-legales/">Mentions légales</a> · <a href="https://simudroit.fr/confidentialite/">Confidentialité</a></p>
+  <p>Les résultats sont des estimations indicatives. Ils n'ont pas de valeur juridique et ne remplacent pas un calcul officiel ni l'avis d'un professionnel.</p>
+</footer>
+
+<script>
+  var $=function(id){return document.getElementById(id)};
+  function setText(id,t){$(id).textContent=t}
+  function eur(v){return new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"}).format(v)}
+  function r2(x){return Math.round((x+1e-9)*100)/100}
+  function notes(a){$("notes").innerHTML=a.map(function(n){return "<p style=\"margin:0 0 8px\">"+n+"</p>"}).join("")}
+  var D=window.SD_PARAMS.donation;
+  function bareme(x,t){var r=0,prev=0;for(var i=0;i<t.length;i++){var hi=t[i][0],tx=t[i][1];if(x>prev){r+=(Math.min(x,hi)-prev)*tx}prev=hi}return r}
+  function nb(x){return new Intl.NumberFormat("fr-FR",{maximumFractionDigits:0}).format(x)}
+  $("calculate").addEventListener("click",function(){
+    var m=parseFloat($("montant").value);
+    if(!isFinite(m)||m<=0){alert("Indiquez le montant de la donation.");return}
+    var lien=$("lien").value,L=D.liens[lien],deja=parseFloat($("deja").value);deja=isFinite(deja)&&deja>0?deja:0;
+    var n=[],rest=m,exo=0;
+    if($("don").checked){
+      if(D.donFamilial.liens.indexOf(lien)<0){n.push("Le don familial de sommes d'argent ne concerne que les enfants, petits-enfants, arrière-petits-enfants et certains neveux et nièces : il n'a pas été appliqué.")}
+      else{exo=Math.min(rest,D.donFamilial.montant);rest-=exo}
+    }
+    var ab=Math.max(0,L.abattement-deja);if($("han").checked)ab+=D.handicap;
+    var abU=Math.min(rest,ab);var taxable=Math.max(0,rest-ab);
+    var droits=r2(bareme(taxable,D.baremes[L.bareme]));
+    setText("droits",eur(droits));setText("abat",eur(abU));setText("exo",eur(exo));setText("taxable",eur(taxable));setText("netrecu",eur(r2(m-droits)));
+    n.push("Estimation indicative selon les abattements et barèmes de Service-Public (vérifiés le 13 mai 2026). Les droits réels dépendent de l'évaluation des biens, des donations antérieures et de la situation du donataire ; faites valider avec un notaire.");
+    if(lien==="parent4"||lien==="autre"||lien==="neveu")n.push("Aucun abattement ordinaire ou abattement limité pour ce lien : le taux est proportionnel.");
+    notes(n);$("result").classList.add("visible");
+  });
+
+</script>
+<script id="sd-inline-errors">
+(function () {
+  var style = document.createElement("style");
+  style.textContent = ".sd-error{background:#fdecec;border-left:4px solid #c0392b;color:#7a1c13;padding:12px 14px;border-radius:8px;margin:14px 0;font-size:.95rem}";
+  document.head.appendChild(style);
+
+  function clearError() {
+    var old = document.getElementById("sd-error");
+    if (old) old.remove();
+  }
+
+  window.alert = function (message) {
+    clearError();
+    var box = document.createElement("div");
+    box.id = "sd-error";
+    box.className = "sd-error";
+    box.setAttribute("role", "alert");
+    box.textContent = message;
+    var button = document.querySelector("main button");
+    if (button && button.parentNode) {
+      button.parentNode.insertBefore(box, button);
+    } else {
+      document.querySelector("main").prepend(box);
+    }
+    box.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+
+  document.addEventListener("click", function (event) {
+    if (event.target.closest && event.target.closest("main button")) clearError();
+  }, true);
+})();
+</script>
+<script src="../assets/simulateur.js" defer></script>
+</body>
+</html>

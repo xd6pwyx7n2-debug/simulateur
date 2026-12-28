@@ -2462,5 +2462,25 @@
     "attendus": {
       "#pts": "92,14 points"
     }
+  },
+  {
+    "page": "simulateur-droits-donation",
+    "entrees": {
+      "lien": "enfant",
+      "montant": 200000
+    },
+    "attendus": {
+      "#taxable": "100 000,00 €"
+    }
+  },
+  {
+    "page": "simulateur-droits-donation",
+    "entrees": {
+      "lien": "conjoint",
+      "montant": 150000
+    },
+    "attendus": {
+      "#taxable": "69 276,00 €"
+    }
   }
 ]

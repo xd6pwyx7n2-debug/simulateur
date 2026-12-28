@@ -9,6 +9,21 @@
  */
 window.SD_PARAMS = {
   verifie: "2026-10-17",
+  donation: {                   // Service-Public F14203 (vérifiée 13 mai 2026) et impots.gouv.fr « Calcul et paiement des droits »
+    handicap: 159325,
+    donFamilial: { montant: 31865, liens: ["enfant", "petit", "arriere", "neveu"] },
+    liens: {
+      enfant: { abattement: 100000, bareme: "directe" }, petit: { abattement: 31865, bareme: "directe" },
+      arriere: { abattement: 5310, bareme: "directe" }, conjoint: { abattement: 80724, bareme: "conjoint" },
+      parent: { abattement: 100000, bareme: "directe" }, frere: { abattement: 15932, bareme: "frere" },
+      neveu: { abattement: 7967, bareme: "neveu" }, parent4: { abattement: 0, bareme: "p55" }, autre: { abattement: 0, bareme: "p60" }
+    },
+    baremes: {
+      directe: [[8072, 0.05], [12109, 0.10], [15932, 0.15], [552324, 0.20], [902838, 0.30], [1805677, 0.40], [1e15, 0.45]],
+      conjoint: [[8072, 0.05], [15932, 0.10], [31865, 0.15], [552324, 0.20], [902838, 0.30], [1805677, 0.40], [1e15, 0.45]],
+      frere: [[24430, 0.35], [1e15, 0.45]], neveu: [[1e15, 0.55]], p55: [[1e15, 0.55]], p60: [[1e15, 0.60]]
+    }
+  },
   agirc: {                      // Service-Public F15396 (vérifiée 1er nov. 2026) ; La finance pour tous (19/10/2026) : +1,4 % au 1er nov. 2026
     plafondT1: 48060, plafondT2: 384480,
     cs1: 0.0315, ce1: 0.0472, cs2: 0.0864, ce2: 0.1295,
