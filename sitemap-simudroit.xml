@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://simudroit.fr/guides/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/guides/allocation-chomage-calcul-duree/</loc>
@@ -66,7 +66,7 @@
   </url>
   <url>
     <loc>https://simudroit.fr/guides/calcul-indemnite-licenciement/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/guides/contester-licenciement-delai-prudhommes-bareme/</loc>
@@ -113,12 +113,16 @@
     <lastmod>2026-12-26</lastmod>
   </url>
   <url>
-    <loc>https://simudroit.fr/guides/conge-mariage-pacs-4-jours-salarie-justificatif-remuneration/</loc>
+    <loc>https://simudroit.fr/guides/frais-de-transport-domicile-travail-employeur-forfait-mobilites-durables-plafonds/</loc>
     <lastmod>2026-12-26</lastmod>
   </url>
   <url>
+    <loc>https://simudroit.fr/guides/conge-mariage-pacs-4-jours-salarie-justificatif-remuneration/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
     <loc>https://simudroit.fr/guides/contrat-securisation-professionnelle-csp-licenciement-economique-asp-75-pourcent/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/guides/conge-de-solidarite-familiale-ajap-allocation-accompagnement-fin-de-vie/</loc>
@@ -126,7 +130,7 @@
   </url>
   <url>
     <loc>https://simudroit.fr/guides/conge-enfant-malade-nombre-de-jours-justificatif-remuneration-salarie/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/guides/conge-de-presence-parentale-ajpp-310-jours-conditions-demande-montants/</loc>
@@ -370,11 +374,11 @@
   </url>
   <url>
     <loc>https://simudroit.fr/simulateur-chomage/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/simulateur-conge-supplementaire-naissance/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/simulateur-conge-maternite/</loc>
@@ -382,7 +386,7 @@
   </url>
   <url>
     <loc>https://simudroit.fr/simulateur-conge-paternite/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/simulateur-conges-payes/</loc>
@@ -398,7 +402,7 @@
   </url>
   <url>
     <loc>https://simudroit.fr/simulateur-indemnite-licenciement/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/simulateur-indemnites-journalieres-maladie/</loc>
@@ -636,7 +640,7 @@
   </url>
   <url>
     <loc>https://simudroit.fr/guides/demission-rupture-conventionnelle-licenciement-comparatif/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1170,11 +1174,11 @@
   </url>
   <url>
     <loc>https://simudroit.fr/simulateur-preavis-licenciement/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/simulateur-jours-ouvrables/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/simulateur-fiche-de-paie/</loc>
@@ -1442,7 +1446,7 @@
   </url>
   <url>
     <loc>https://simudroit.fr/simulateur-remuneration-transition-professionnelle/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/simulateur-demission-reconversion/</loc>
