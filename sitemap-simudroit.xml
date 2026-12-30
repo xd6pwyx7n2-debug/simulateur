@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://simudroit.fr/guides/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/guides/allocation-chomage-calcul-duree/</loc>
@@ -113,12 +113,20 @@
     <lastmod>2026-12-26</lastmod>
   </url>
   <url>
-    <loc>https://simudroit.fr/guides/conge-de-presence-parentale-ajpp-310-jours-conditions-demande-montants/</loc>
+    <loc>https://simudroit.fr/guides/conge-de-solidarite-familiale-ajap-allocation-accompagnement-fin-de-vie/</loc>
     <lastmod>2026-12-26</lastmod>
   </url>
   <url>
+    <loc>https://simudroit.fr/guides/conge-enfant-malade-nombre-de-jours-justificatif-remuneration-salarie/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://simudroit.fr/guides/conge-de-presence-parentale-ajpp-310-jours-conditions-demande-montants/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
     <loc>https://simudroit.fr/guides/conge-de-proche-aidant-conditions-duree-demande-ajpa-allocation/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/guides/prelevement-a-la-source-taux-individualise-personnalise-neutre-choisir/</loc>
@@ -182,7 +190,7 @@
   </url>
   <url>
     <loc>https://simudroit.fr/modeles-de-lettres/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/modele-lettre-demande-temps-partiel-therapeutique/</loc>
@@ -1385,6 +1393,10 @@
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
+    <loc>https://simudroit.fr/modele-lettre-conge-solidarite-familiale/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
     <loc>https://simudroit.fr/modele-lettre-conge-presence-parentale/</loc>
     <lastmod>2026-12-29</lastmod>
   </url>
@@ -1574,11 +1586,11 @@
   </url>
   <url>
     <loc>https://simudroit.fr/aides/complementaire-sante-solidaire-c2s/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/aides/aah-allocation-aux-adultes-handicapes/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/aides/rqth-reconnaissance-qualite-travailleur-handicape/</loc>
@@ -1606,11 +1618,11 @@
   </url>
   <url>
     <loc>https://simudroit.fr/aides/naissance-enfant-droits-et-aides/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/aides/aeeh-allocation-education-enfant-handicape/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/aides/bourse-sur-criteres-sociaux-etudiant/</loc>
@@ -1626,7 +1638,7 @@
   </url>
   <url>
     <loc>https://simudroit.fr/aides/ajpa-allocation-journaliere-proche-aidant/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://simudroit.fr/aides/apa-allocation-personnalisee-autonomie/</loc>

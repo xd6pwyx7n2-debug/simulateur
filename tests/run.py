@@ -1143,7 +1143,8 @@ with sync_playwright() as pw:
                                  ("modele-lettre-candidature-spontanee", {"nom":"Camille Martin","ent":"Cabinet Dupont","poste":"assistant dentaire"}, ["Camille Martin","Cabinet Dupont","assistant dentaire"]),
                                  ("modele-lettre-candidature-ecole-formation", {"nom":"Camille Martin","ent":"CFA de Limoges","formation":"assistant dentaire"}, ["Camille Martin","CFA de Limoges","assistant dentaire"]),
                                  ("modele-lettre-conge-proche-aidant", {"nom":"Camille Martin","ent":"Société Dupont","proche":"Marie Martin"}, ["Camille Martin","Société Dupont","Marie Martin"]),
-                                 ("modele-lettre-conge-presence-parentale", {"nom":"Camille Martin","ent":"Société Dupont","enfant":"Léa"}, ["Camille Martin","Société Dupont","Léa"])]:
+                                 ("modele-lettre-conge-presence-parentale", {"nom":"Camille Martin","ent":"Société Dupont","enfant":"Léa"}, ["Camille Martin","Société Dupont","Léa"]),
+                                 ("modele-lettre-conge-solidarite-familiale", {"nom": "Camille Martin", "ent": "Société Dupont", "proche": "Marie Martin"}, ["Camille Martin", "Société Dupont", "Marie Martin"])]:
         pg.goto(LOCAL + slug + "/"); pg.wait_for_timeout(200)
         for k_, v_ in flds.items(): pg.fill("#" + k_, v_)
         txt = pg.inner_text("#lettre")
