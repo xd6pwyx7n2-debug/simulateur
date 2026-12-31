@@ -225,7 +225,7 @@ for _l in ("/guides/plafond-securite-sociale-2027-montants-ce-qui-change/", "/gu
 for _l, _src in (("/guides/ce-qui-change-au-1er-janvier-2027-les-chiffres/", "smic-2026-montant-brut-net-horaire"), ("/guides/plafond-securite-sociale-2027-montants-ce-qui-change/", "simulateur-gratification-stage"), ("/guides/smic-2027-revalorisation-1er-janvier-ce-que-lon-sait/", "simulateur-smic")):
     _pp = os.path.join(ROOT, "guides", _src) if not _src.startswith("simulateur") else os.path.join(ROOT, _src)
     if _l not in open(os.path.join(_pp, "index.html"), encoding="utf-8").read(): fail("lien interne 2027 absent depuis %s" % _src)
-if "pmss: 4005" not in open(os.path.join(ROOT, "assets", "params.js"), encoding="utf-8").read(): fail("params.js : le plafond 2026 ne doit pas être changé avant le 1er janvier 2027")
+if "pmss: 4075" not in open(os.path.join(ROOT, "assets", "params.js"), encoding="utf-8").read(): fail("params.js : plafond 2027 (4 075 €) absent après la bascule")
 # Guide congé paternité : durées cohérentes avec le simulateur et le guide maternité
 _pat = _g("conge-paternite-2026-duree-jours-demarches-tous-secteurs")
 for _v in ("25 jours", "32 jours", "1 mois", "10 semaines", "5 jours", "gd-metro", "source non officielle", "D1225-8"):

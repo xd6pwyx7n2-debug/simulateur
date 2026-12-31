@@ -397,7 +397,7 @@
       <div class="result-title">Les trois options</div>
       <div class="result-main" data-noanim id="main">-</div>
       <div class="cmp" id="cmp"></div>
-      <div class="warning" id="wnote">Net poche estimé : la part légale de l'indemnité est exonérée de cotisations et d'impôt ; la part au-delà du minimum supporte la CSG-CRDS (9,7 %). L'impôt sur la part supra-légale dépend de votre foyer et n'est pas estimé ici. Congés payés nets estimés avec un taux moyen de cotisations de 22 %. ARE estimée à partir du salaire saisi (salaire journalier de référence simplifié), avant dégressivité éventuelle. Votre convention collective peut prévoir mieux.</div>
+      <div class="warning" id="wnote">Net poche estimé : la part légale de l'indemnité est exonérée de cotisations et d'impôt ; depuis le 1er janvier 2027, l'exonération sociale et fiscale est plafonnée à 1 PASS (48 900 €) et la part supra-légale sous ce plafond ne supporte plus la CSG-CRDS ; au-delà de 48 900 €, CSG-CRDS de 9,7 % estimée ici, cotisations en sus non estimées. L'impôt sur la part supra-légale dépend de votre foyer et n'est pas estimé ici. Congés payés nets estimés avec un taux moyen de cotisations de 22 %. ARE estimée à partir du salaire saisi (salaire journalier de référence simplifié), avant dégressivité éventuelle. Votre convention collective peut prévoir mieux.</div>
     </div>
   </section>
 
@@ -435,7 +435,7 @@
     var areJ=Math.min(0.75*sjr,Math.max(32.13,0.404*sjr+13.18,0.57*sjr));
     var areM=areJ*365/12;
     function differe(supra){return 7+Math.min(30,cp>0?cp/sjr:0)+Math.min(150,supra>0?supra/111.8:0)}
-    function netIndemnite(montant,exonere){return montant-Math.max(0,montant-exonere)*0.097}
+    function netIndemnite(montant,exonere){return montant-Math.max(0,montant-48900)*0.097}
     var fin=o.fin?new Date(o.fin+"T12:00:00"):new Date();
     function dateVersement(jours){var d=new Date(fin);d.setDate(d.getDate()+Math.ceil(jours));return d.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}
     return {legale:legale,minimum:mini,eligible:m>=8,nego:nego,cp:cp,cpNet:cpNet,sjr:sjr,areJ:areJ,areM:areM,
