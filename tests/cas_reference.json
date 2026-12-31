@@ -2505,5 +2505,19 @@
     "attendus": {
       "#ih": "31,65 €"
     }
+  },
+  {
+    "page": "simulateur-comparer-demission-rupture-licenciement",
+    "entrees": {
+      "sal": 2400,
+      "an": 6,
+      "mo": 0,
+      "nego": 8000,
+      "cp": 1200,
+      "fin": "2027-01-31"
+    },
+    "attendus": {
+      "#main": "Net poche estimé au départ — rupture conventionnelle : 8 509 € · licenciement : 4 536 € · démission : 936 €"
+    }
   }
 ]
