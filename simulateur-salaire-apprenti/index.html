@@ -333,9 +333,6 @@
   </style>
 
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "WebSite", "name": "SimuDroit", "url": "https://simudroit.fr/"}
-  </script>
-  <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "WebPage", "name": "Salaire d'un apprenti : minimum selon l'âge et l'année", "url": "https://simudroit.fr/simulateur-salaire-apprenti/", "description": "Calculez le salaire minimum d'un apprenti en 2026 selon son âge et son année de contrat, en pourcentage du SMIC, avec le net estimé.", "inLanguage": "fr-FR", "dateModified": "2026-10-30"}
   </script>
   <script type="application/ld+json">
@@ -359,7 +356,7 @@
 <link rel="preload" href="/assets/fonts/inter-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/theme.css">
 <script src="/assets/paie.js"></script>
-<script src="/assets/theme.js"></script>
+<script>try{var t=localStorage.getItem("sd-theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><script defer src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/signature.css"></head>
 
 <body>

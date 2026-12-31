@@ -93,6 +93,22 @@ for f in pages:
     for l in p.links:
         r = resolve(l, os.path.dirname(f))
         if r and not os.path.exists(r): fail("%s : lien cassé %s" % (rel, l))
+# SEO technique : aucun lien interne en double slash, schéma WebSite réservé à l'accueil,
+# et tous les simulateurs présents dans la page liste
+for f in pages:
+    _rel = os.path.relpath(f, ROOT)
+    _s = open(f, encoding="utf-8").read()
+    for _l in re.findall(r'href="(/[^"]*//|https://simudroit\.fr/[^"]*//)"', _s):
+        fail("%s : lien interne en double slash %s" % (_rel, _l))
+    if _rel != "index.html":
+        for _j in re.findall(r'<script type="application/ld\+json">(.*?)</script>', _s, re.S):
+            try:
+                if json.loads(_j).get("@type") == "WebSite": fail("%s : schéma WebSite hors page d'accueil" % _rel)
+            except Exception: pass
+_lst = open(os.path.join(ROOT, "simulateurs", "index.html"), encoding="utf-8").read()
+for _d in sorted(os.listdir(ROOT)):
+    if _d.startswith("simulateur-") and os.path.isdir(os.path.join(ROOT, _d)) and ('href="/%s/"' % _d) not in _lst:
+        fail("simulateurs : %s absent de la page liste" % _d)
 sm = open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read()
 locs = re.findall(r"<loc>([^<]+)</loc>", sm)
 for l in locs:
