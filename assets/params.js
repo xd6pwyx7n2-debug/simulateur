@@ -1,4 +1,4 @@
-/* SimuDroit — paramètres de calcul 2026 (source unique).
+/* SimuDroit — paramètres de calcul 2027 (source unique).
  *
  * À modifier ICI uniquement lors de chaque revalorisation officielle,
  * puis lancer les tests : python tests/run.py
@@ -28,7 +28,7 @@ window.SD_PARAMS = {
     }
   },
   agirc: {                      // Service-Public F15396 (vérifiée 1er nov. 2026) ; La finance pour tous (19/10/2026) : +1,4 % au 1er nov. 2026
-    plafondT1: 48060, plafondT2: 384480,
+    plafondT1: 48900, plafondT2: 391200,
     cs1: 0.0315, ce1: 0.0472, cs2: 0.0864, ce2: 0.1295,
     tauxPts1: 0.062, tauxPts2: 0.17,
     valeurAchat: 20.1877,       // salaire de référence 2026
@@ -46,7 +46,7 @@ window.SD_PARAMS = {
     imPlancher: 366,            // minimum de traitement (depuis le 1er janvier 2024)
     plafondFinContrat: 3794.70  // plafond mensuel brut de l'indemnité de fin de contrat des contractuels (Service-Public F1606, vérifiée le 1er décembre 2026) ; proratisé selon la quotité de travail
   },
-  pmss: 4005,                   // plafond mensuel de la Sécurité sociale 2026
+  pmss: 4075,                   // plafond mensuel de la Sécurité sociale 2027 (arrêté du 18 novembre 2026, JO du 28 novembre) ; PASS 48 900 €
   ijMaladie: {                  // ameli.fr, depuis le 1er juillet 2026
     depuis: "2026-07-01",
     plafondSalaire: 2613.83,    // 1,4 SMIC
@@ -55,8 +55,8 @@ window.SD_PARAMS = {
   },
   ijIndependant: {              // ameli.fr (artisan/commerçant, micro-entrepreneur), au 1er janvier 2026
     depuis: "2026-01-01",
-    pass: 48060,                // plafond du revenu pris en compte (1 PASS)
-    maxJour: 65.84,             // 48 060 / 730
+    pass: 48900,                // plafond du revenu pris en compte (1 PASS)
+    maxJour: 66.99,             // 48 900 / 730
     seuilRaam: 4582,            // 10 % du PASS moyen : en dessous, indemnité nulle (arrêts débutant en 2026)
     carenceJours: 3,
     affiliationMois: 12,
@@ -69,12 +69,12 @@ window.SD_PARAMS = {
   },
   congeIndependant: {          // ameli.fr, maternité et paternité des indépendants, au 1er janvier 2026
     depuis: "2026-01-01",
-    ijForfaitJour: 65.84,       // 1/730 du PASS
+    ijForfaitJour: 66.99,       // 1/730 du PASS
     facteurBasRevenu: 0.10,     // IJ réduite à 10 % si revenu annuel moyen < seuil
     seuilRaam: 4582,
     affiliationMois: 6,
-    allocationRepos: 4005,      // allocation forfaitaire de repos maternel
-    allocationReposBas: 400.50,
+    allocationRepos: 4075,      // allocation forfaitaire de repos maternel
+    allocationReposBas: 407.50,
     abattement: { vente: 0.71, prestations: 0.50, bnc: 0.34 }
   },
   congeSupplementaireNaissance: {  // ameli.fr, en vigueur au 1er juillet 2026 (salariés)
@@ -97,8 +97,8 @@ window.SD_PARAMS = {
   },
   are: {                        // règlement d'assurance chômage, France Travail, depuis le 1er janvier 2026
     depuis: "2026-01-01",
-    plafondSalaireMensuel: 16020, // 4 PASS 2026 (4 x 4 005) ; = plafondSjr x 365 / 12 ; l'ancienne valeur 15 700 € date de 2025
-    plafondSjr: 526.68,
+    plafondSalaireMensuel: 16300, // 4 PASS 2027 (4 x 4 075) ; = plafondSjr x 365 / 12 ; l'ancienne valeur 15 700 € date de 2025
+    plafondSjr: 535.89,            // 16 300 x 12 / 365
     partFixe: 13.18,
     taux1: 0.404,
     taux2: 0.57,

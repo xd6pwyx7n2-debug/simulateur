@@ -95,7 +95,7 @@
       "supralegal": 0
     },
     "attendus": {
-      "#allocationJour": "300,21 €",
+      "#allocationJour": "305,46 €",
       "#dureeEstimee": "18 mois"
     }
   },
@@ -259,8 +259,8 @@
       "jours": 15
     },
     "attendus": {
-      "#total": "790,08 €",
-      "#ij": "65,84 € par jour"
+      "#total": "803,88 €",
+      "#ij": "66,99 € par jour"
     }
   },
   {
@@ -346,7 +346,7 @@
       "naiss": "1"
     },
     "attendus": {
-      "#total": "11 379,08 €",
+      "#total": "11 577,88 €",
       "#jours": "112"
     }
   },
@@ -388,7 +388,7 @@
       "naiss": "1"
     },
     "attendus": {
-      "#total": "1 646,00 €"
+      "#total": "1 674,75 €"
     }
   },
   {
@@ -401,7 +401,7 @@
       "naiss": "2"
     },
     "attendus": {
-      "#total": "210,69 €"
+      "#total": "214,37 €"
     }
   },
   {
@@ -1268,9 +1268,9 @@
       "brut": "5000"
     },
     "attendus": {
-      "#netCalc": "3 962,82 €",
-      "#totCalc": "1 037,18 €",
-      "#netImp": "4 105,28 €"
+      "#netCalc": "3 961,99 €",
+      "#totCalc": "1 038,01 €",
+      "#netImp": "4 104,45 €"
     }
   },
   {
@@ -1279,9 +1279,9 @@
       "brut": "9000"
     },
     "attendus": {
-      "#netCalc": "7 171,21 €",
-      "#totCalc": "1 828,79 €",
-      "#netImp": "7 427,64 €"
+      "#netCalc": "7 170,38 €",
+      "#totCalc": "1 829,62 €",
+      "#netImp": "7 426,81 €"
     }
   },
   {
@@ -2269,10 +2269,10 @@
       "enfants": 0
     },
     "attendus": {
-      "#apres": "3 139,76 €",
-      "#avant": "3 561,76 €",
-      "#impotm": "422 €",
-      "#impota": "5 059 €",
+      "#apres": "3 139,93 €",
+      "#avant": "3 560,93 €",
+      "#impotm": "421 €",
+      "#impota": "5 057 €",
       "#taux": "12,7 %"
     }
   },
@@ -2285,10 +2285,10 @@
       "enfants": 0
     },
     "attendus": {
-      "#apres": "4 194,91 €",
-      "#avant": "4 764,91 €",
+      "#apres": "4 194,08 €",
+      "#avant": "4 764,08 €",
       "#impotm": "570 €",
-      "#impota": "10 300 €",
+      "#impota": "10 297 €",
       "#taux": "12,8 %"
     }
   },
@@ -2450,8 +2450,8 @@
       "sal": 75500
     },
     "attendus": {
-      "#pts": "378,67 points",
-      "#pens": "552,37 € par an, soit 46,03 € par mois"
+      "#pts": "374,18 points",
+      "#pens": "545,81 € par an, soit 45,48 € par mois"
     }
   },
   {
@@ -2517,7 +2517,7 @@
       "fin": "2027-01-31"
     },
     "attendus": {
-      "#main": "Net poche estimé au départ — rupture conventionnelle : 8 509 € · licenciement : 4 536 € · démission : 936 €"
+      "#main": "Net poche estimé au départ — rupture conventionnelle : 8 936 € · licenciement : 4 536 € · démission : 936 €"
     }
   }
 ]

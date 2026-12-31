@@ -1,7 +1,7 @@
 /* Calcul détaillé des cotisations salariales 2026 (salarié non cadre, régime général, mensuel).
    Taux : Urssaf 2026 (vieillesse, CSG, CRDS) et Agirc-Arrco 2026. Plafond mensuel de la Sécurité sociale : 4 005 €. */
 (function(){
-  var PSS=4005;
+  var PSS=(window.SD_PARAMS&&window.SD_PARAMS.pmss)||4075;
   function r2(x){return Math.round((x+1e-9)*100)/100}
   function lignes(brut){
     var t1=Math.min(brut,PSS),t2=Math.max(Math.min(brut-PSS,7*PSS),0);
