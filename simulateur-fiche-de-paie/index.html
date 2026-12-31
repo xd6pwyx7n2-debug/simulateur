@@ -462,7 +462,7 @@
       <li><strong>Net à payer :</strong> ce qui est versé sur votre compte, après impôt et autres retenues.</li>
       <li><strong>Congés et cumuls :</strong> soldes de congés payés, cumuls annuels de brut et de net imposable.</li>
     </ul>
-    <p>Les taux utilisés ici sont ceux de 2026 : vieillesse plafonnée 6,9 % et déplafonnée 0,4 %, Agirc-Arrco 3,15 % et contribution d'équilibre général 0,86 % sur la tranche 1 (jusqu'au plafond mensuel de la Sécurité sociale, 4 005 €), 8,64 % et 1,08 % sur la tranche 2, CSG 9,2 % (dont 6,8 % déductible) et CRDS 0,5 % sur 98,25 % du brut. En cas de doute sur une ligne, demandez des explications à votre employeur ou au service paie : il doit pouvoir justifier chaque ligne.</p>
+    <p>Les taux utilisés ici sont ceux de 2026 : vieillesse plafonnée 6,9 % et déplafonnée 0,4 %, Agirc-Arrco 3,15 % et contribution d'équilibre général 0,86 % sur la tranche 1 (jusqu'au plafond mensuel de la Sécurité sociale, 4 075 € en 2027), 8,64 % et 1,08 % sur la tranche 2, CSG 9,2 % (dont 6,8 % déductible) et CRDS 0,5 % sur 98,25 % du brut. En cas de doute sur une ligne, demandez des explications à votre employeur ou au service paie : il doit pouvoir justifier chaque ligne.</p>
     <p>Sources : <a href="https://www.urssaf.fr/" target="_blank" rel="noopener noreferrer">Urssaf</a> · <a href="https://www.cleiss.fr/docs/cotisations/france.html" target="_blank" rel="noopener noreferrer">Cleiss, cotisations au 1er janvier 2026</a> · <a href="https://code.travail.gouv.fr/" target="_blank" rel="noopener noreferrer">Code du travail numérique</a>. Contrôle : pour le SMIC (1 897,35 € brut), l'outil retrouve 1 501,94 € net, le montant publié.</p>
   </section>
 
@@ -502,7 +502,7 @@
     if(nf!==null){var e=P.r2(nf-r.netAvantImpot);parts.push(Math.abs(e)<=1?"net cohérent":"net : écart de "+eur(Math.abs(e))+(e>0?" en plus":" en moins")+" sur votre fiche")}
     $("verdict").textContent=parts.length?parts.join(" ; "):"Saisissez des montants de votre fiche pour comparer";
     if((cf!==null&&Math.abs(cf-r.total)>1)||(nf!==null&&Math.abs(nf-r.netAvantImpot)>1))notes.push("Un écart n'est pas forcément une erreur : mutuelle, prévoyance, statut cadre, exonérations (heures supplémentaires) ou taux propres à votre entreprise ne sont pas recalculés. Repérez la ligne qui diffère et demandez-en la justification à votre employeur.");
-    if(b>4005)notes.push("Votre salaire dépasse le plafond mensuel de la Sécurité sociale (4 005 €) : les tranches 2 de la retraite complémentaire et la contribution d'équilibre technique sont incluses.");
+    if(b>4075)notes.push("Votre salaire dépasse le plafond mensuel de la Sécurité sociale (4 075 € en 2027) : les tranches 2 de la retraite complémentaire et la contribution d'équilibre technique sont incluses.");
     notes.push("Estimation indicative pour un salarié non cadre du régime général. Le prélèvement à la source est estimé en appliquant le taux au net imposable, sans tenir compte des retenues particulières.");
     $("notes").innerHTML=notes.map(function(n){return "<p style=\"margin:0 0 8px\">"+n+"</p>"}).join("");
     $("result").classList.add("visible");
