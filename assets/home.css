@@ -71,7 +71,8 @@ h1,h2,h3{text-wrap:balance}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}
  .card{padding:12px 12px 10px!important;min-height:0!important;border-radius:16px}
  .card p,.card-link{display:none}
- .card h3{font-size:14.5px;margin:0;line-height:1.28}.card-top{margin-bottom:8px}
+ .card h3{font-size:14.5px;margin:0;line-height:1.28}.card-top{margin-bottom:6px}
+ .icon{width:36px;height:36px;border-radius:11px}.icon svg{width:18px;height:18px}
  .section-desc{display:none}
  .section{padding-top:28px;padding-bottom:28px}
 }
