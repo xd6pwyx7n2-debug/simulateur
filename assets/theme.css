@@ -226,3 +226,126 @@ footer .sd-unikt a:hover{border-color:#c8321e;transform:translateY(-1px)}
 footer .sd-unikt img{display:block;width:132px;height:auto;max-width:100%}
 @media(max-width:640px){footer .sd-unikt img{width:118px}}
 @media print{.sd-unikt{display:none!important}}
+
+/* ===== UX pro (2027-01-01) : design system + shell global =====
+   Tokens uniques pour tout le site : rayons, ombres, focus, boutons,
+   champs, cartes. Objectif : fini l'effet amateur par incohérence. */
+:root{--ux-ink:#1b1f2a;--ux-paper:#f6f1e6;--ux-card:#fffdf8;--ux-brick:#c8321e;--ux-brick-d:#a32616;--ux-muted:#5b6070;--ux-line:#e3d8bf;--ux-r-s:10px;--ux-r-m:14px;--ux-r-l:20px;--ux-sh-s:0 1px 2px rgba(27,31,42,.06),0 4px 14px rgba(27,31,42,.05);--ux-sh-m:0 2px 4px rgba(27,31,42,.05),0 14px 34px rgba(27,31,42,.10);--ux-focus:0 0 0 3px rgba(200,50,30,.28)}
+html{scroll-behavior:smooth}
+::selection{background:#f3c6bd;color:#1b1f2a}
+a,button{-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--ux-brick)!important;outline-offset:2px;border-radius:6px}
+input,select,textarea{transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--ux-brick)!important;box-shadow:var(--ux-focus)!important;outline:none}
+.ux-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html.ux-lock{overflow:hidden}
+
+/* En-tête : une ligne, hiérarchie nette, recherche toujours visible */
+html body header{position:sticky!important;top:0;z-index:800}
+html body header nav a{font-size:14.5px!important}
+html body .ux-nav-search{display:none!important}
+@media(max-width:1060px){html body header.sd-menu-on nav.sd-open a.ux-nav-search{display:flex!important}}
+.ux-search-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;margin-left:10px;border:1.5px solid var(--ux-line);border-radius:99px;background:var(--ux-card);color:var(--ux-muted);font:600 14px Inter,sans-serif;cursor:pointer;box-shadow:var(--ux-sh-s);transition:border-color .15s,color .15s,transform .15s;flex:0 0 auto}
+.ux-search-btn:hover{border-color:var(--ux-brick);color:var(--ux-ink);transform:translateY(-1px)}
+.ux-search-btn svg{width:17px;height:17px;color:var(--ux-brick)}
+.ux-search-btn kbd{font:700 10.5px Inter,sans-serif;color:var(--ux-muted);background:var(--ux-paper);border:1px solid var(--ux-line);border-bottom-width:2px;border-radius:6px;padding:2px 6px}
+.ux-theme{position:static!important;display:inline-grid!important;place-items:center;width:44px;height:44px;min-height:44px;margin-left:8px;padding:0!important;border:1.5px solid var(--ux-line)!important;border-radius:99px!important;background:var(--ux-card)!important;color:var(--ux-ink)!important;box-shadow:var(--ux-sh-s);cursor:pointer;flex:0 0 auto}
+.ux-theme .tx{display:none!important}
+.ux-theme:hover{border-color:var(--ux-brick)!important}
+@media(max-width:1060px){.ux-search-btn{padding:0;width:44px;justify-content:center}.ux-search-btn-t,.ux-search-btn kbd{display:none}.ux-theme{margin-left:6px}}
+
+/* Navigation « Plus » (desktop) */
+.ux-more{position:relative;display:inline-flex}
+.ux-more-btn{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 10px;border:0;border-radius:99px;background:transparent;color:var(--ux-ink);font:700 14.5px Inter,sans-serif;cursor:pointer}
+.ux-more-btn:hover,.ux-more.open .ux-more-btn{background:var(--ux-card);color:var(--ux-brick-d)}
+.ux-more-panel{position:absolute;top:calc(100% + 8px);right:0;min-width:230px;padding:8px;background:var(--ux-card);border:1px solid var(--ux-line);border-radius:var(--ux-r-m);box-shadow:var(--ux-sh-m);z-index:850}
+.ux-more-panel[hidden]{display:none}
+.ux-more-panel a{display:flex!important;align-items:center;min-height:44px;padding:0 12px!important;border-radius:var(--ux-r-s)!important;font-size:14.5px!important}
+.ux-more-panel a:hover{background:var(--ux-paper)!important;color:var(--ux-brick-d)!important}
+.ux-more-panel .sd-mi,.ux-more-panel .sd-mt::after{display:none!important}
+
+/* Bandeau de confiance */
+.ux-trust{background:var(--ux-ink);color:#f6f1e6;font:600 13px Inter,sans-serif}
+.ux-trust-in{display:flex;align-items:center;gap:22px;max-width:1160px;margin:auto;padding:0 20px;min-height:38px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.ux-trust-in::-webkit-scrollbar{display:none}
+.ux-trust b{color:#78dfc1;font-weight:800}
+.ux-trust a{margin-left:auto;color:#fff;text-decoration:underline;text-underline-offset:3px;min-height:38px;display:inline-flex;align-items:center}
+.ux-trust a:hover{color:#f3c6bd}
+@media(max-width:760px){.ux-trust-opt{display:none}.ux-trust{font-size:12.5px}.ux-trust-in{gap:16px}}
+
+/* Recherche globale (overlay) */
+.ux-search-overlay{position:fixed;inset:0;z-index:1000;background:rgba(27,31,42,.55);backdrop-filter:blur(3px);display:flex;justify-content:center;align-items:flex-start;padding:9vh 16px 16px}
+.ux-search-overlay[hidden]{display:none}
+.ux-search-box{width:min(640px,100%);background:var(--ux-card);border:1px solid var(--ux-line);border-radius:var(--ux-r-l);box-shadow:0 30px 80px rgba(27,31,42,.35);overflow:hidden;animation:uxPop .18s cubic-bezier(.2,.8,.2,1)}
+@keyframes uxPop{from{opacity:0;transform:translateY(-8px) scale(.99)}to{opacity:1;transform:none}}
+.ux-search-form{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--ux-line)}
+.ux-sq-ico{display:grid;place-items:center;color:var(--ux-brick)}
+.ux-sq-ico svg{width:21px;height:21px}
+.ux-search-form input{flex:1;min-width:0;border:0!important;background:transparent;font:600 17px Inter,sans-serif;color:var(--ux-ink);box-shadow:none!important;padding:6px 0}
+.ux-search-form input::placeholder{color:#9a9587;font-weight:500}
+.ux-search-x{border:1px solid var(--ux-line);background:var(--ux-paper);border-radius:8px;padding:5px 9px;font:700 11.5px Inter,sans-serif;color:var(--ux-muted);cursor:pointer;min-height:32px}
+#ux-q-list{list-style:none;margin:0;padding:8px;max-height:min(52vh,440px);overflow:auto}
+#ux-q-list li{margin:0}
+.ux-sq-h{padding:8px 12px 4px;font:800 11px Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--ux-muted)}
+.ux-sq-none{padding:16px 12px;color:var(--ux-muted);font-weight:600}
+#ux-q-list a{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 12px;border-radius:var(--ux-r-s);text-decoration:none;color:var(--ux-ink);font-weight:600}
+#ux-q-list li.on a,#ux-q-list a:hover{background:var(--ux-paper)}
+.ux-sq-k{flex:0 0 auto;min-width:82px;text-align:center;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--ux-brick-d);background:#fbe9e4;border-radius:8px;padding:4px 8px}
+.ux-search-foot{margin:0;padding:10px 16px;border-top:1px solid var(--ux-line);color:var(--ux-muted);font-size:12.5px;font-weight:600}
+
+/* Étapes du parcours simulateur */
+.ux-steps{display:flex;gap:8px;list-style:none;margin:18px auto 0;padding:0;max-width:860px;flex-wrap:wrap}
+.ux-steps li{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;border:1.5px solid var(--ux-line);border-radius:99px;background:var(--ux-card);color:var(--ux-muted);font:700 13px Inter,sans-serif}
+.ux-steps li span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ux-paper);border:1.5px solid var(--ux-line);font-size:12.5px}
+.ux-steps li.on{border-color:var(--ux-brick);color:var(--ux-ink)}
+.ux-steps li.on span{background:var(--ux-brick);border-color:var(--ux-brick);color:#fff}
+.ux-steps li.done{color:#1f5f4a;border-color:#bcd8c8}
+.ux-steps li.done span{background:#1f5f4a;border-color:#1f5f4a;color:#fff}
+@keyframes uxResultPop{0%{box-shadow:0 0 0 0 rgba(200,50,30,.45)}100%{box-shadow:0 0 0 18px rgba(200,50,30,0)}}
+.ux-result-pop{animation:uxResultPop .9s ease-out 2}
+
+/* Footer structuré : colonnes lisibles, pas un déversoir de liens */
+html body footer .foot-top{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 28px;align-items:start;text-align:left}
+html body footer .foot-top strong{grid-column:1/-1;margin-bottom:8px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;opacity:.75}
+html body footer .foot-top a{display:flex;align-items:center;min-height:40px;padding:4px 0}
+.ux-foot-trust{flex-basis:100%;margin:14px 0 0;padding-top:14px;border-top:1px solid rgba(246,241,230,.22);font-size:13px;line-height:1.6;opacity:.92}
+.ux-foot-trust a{text-decoration:underline;text-underline-offset:3px}
+
+/* Bandeau promo : discret, ne doit plus écraser le héros mobile */
+@media(max-width:760px){html body .sd-news-sub,html body .sd-news-thumbs{display:none!important}html body .sd-news{font-size:13.5px!important}}
+
+/* Composants : hover cohérents, cibles tactiles */
+html body .card,html body .cat,html body .sit{transition:transform .16s,box-shadow .16s,border-color .16s}
+@media(hover:hover){html body a.card:hover,html body a.cat:hover,html body a.sit:hover{transform:translateY(-3px);box-shadow:var(--ux-sh-m)}}
+html body button,html body .button,html body .btn{min-height:44px}
+html body summary{min-height:44px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ux-search-box,.ux-result-pop{animation:none}*{transition-duration:.01ms!important}}
+@media print{.ux-trust,.ux-search-btn,.ux-theme,.ux-steps,.ux-search-overlay{display:none!important}}
+
+/* UX pro : ordre et gabarits de l'en-tête (correctif) */
+html body .ux-search-btn{flex:0 0 auto!important;width:auto!important}
+html body .ux-theme{flex:0 0 44px!important;width:44px!important;height:44px!important;min-width:44px!important}
+html body .ux-search-form input{background:transparent!important;border:0!important;border-radius:0!important}
+@media(max-width:1060px){
+ html body header .ux-search-btn{order:2;margin-left:auto}
+ html body header .ux-theme{order:3}
+ html body header .sd-burger{order:4}
+ html body header .brand,html body header .logo{order:1}
+}
+@media(max-width:1060px){
+ html body header .ux-search-btn{width:44px!important;min-width:44px}
+ html body header nav .ux-theme-menu{position:static!important;width:100%!important;height:52px!important;margin:8px 0 0!important;border-radius:12px!important;display:flex!important;gap:10px;justify-content:center;font:700 14.5px Inter,sans-serif}
+ html body header nav .ux-theme-menu .tx{display:inline!important}
+}
+
+/* UX pro : hauteur mobile maîtrisée (limites d'écrans des tests).
+   Le footer en 2 colonnes compense bandeau confiance + étapes. */
+@media(max-width:760px){
+ .ux-trust-in{min-height:32px}
+ .ux-steps{flex-wrap:nowrap;gap:6px;margin-top:12px;overflow-x:auto;scrollbar-width:none}
+ .ux-steps::-webkit-scrollbar{display:none}
+ .ux-steps li{flex:0 0 auto;padding:4px 10px 4px 5px;font-size:11.5px;gap:6px}
+ .ux-steps li span{width:20px;height:20px;font-size:11px}
+ html body footer .foot-top{grid-template-columns:1fr 1fr;gap:2px 18px}
+ html body footer .foot-top a{min-height:38px;font-size:13.5px}
+}

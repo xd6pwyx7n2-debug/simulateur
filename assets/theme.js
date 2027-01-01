@@ -595,3 +595,6 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
 })();
+
+/* Shell UX global : recherche partout, navigation épurée, confiance (ux.js) */
+(function(){try{var s=document.createElement("script");s.src="/assets/ux.js";s.defer=true;document.head.appendChild(s);}catch(e){}})();
