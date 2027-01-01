@@ -333,7 +333,7 @@
   </style>
 
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "WebPage", "name": "Mi-temps thérapeutique : calcul des indemnités journalières 2026", "url": "https://simudroit.fr/simulateur-temps-partiel-therapeutique/", "description": "Estimez vos indemnités journalières en temps partiel thérapeutique : perte de salaire compensée, plafond de l'arrêt à temps complet.", "inLanguage": "fr-FR", "dateModified": "2026-11-13"}
+  {"@context": "https://schema.org", "@type": "WebPage", "name": "Mi-temps thérapeutique : calcul des indemnités journalières 2027", "url": "https://simudroit.fr/simulateur-temps-partiel-therapeutique/", "description": "Estimez vos indemnités journalières en temps partiel thérapeutique : perte de salaire compensée, plafond de l'arrêt à temps complet.", "inLanguage": "fr-FR", "dateModified": "2026-11-13"}
   </script>
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://simudroit.fr/"}, {"@type": "ListItem", "position": 2, "name": "Temps partiel thérapeutique : estimation des indemnités", "item": "https://simudroit.fr/simulateur-temps-partiel-therapeutique/"}]}
@@ -497,9 +497,9 @@
 
   <section class="info-section" id="regle">
     <h2>La règle appliquée</h2>
-    <p>Selon une réponse certifiée par un expert ameli, l'employeur transmet à la caisse, à chaque mois échu, une attestation de salaire, et l'indemnité journalière est maintenue à hauteur de la perte de salaire, plafonnée au montant de l'indemnité qui serait versée pour un arrêt à temps complet. L'indemnité à temps complet est ici estimée comme 50 % du gain journalier de base, limitée à 42,97 € par jour (salaire pris en compte plafonné à 2 613,83 € par mois). La durée d'indemnisation est encadrée par les articles R323-1 et R323-3 du code de la sécurité sociale (voir ci-dessous) : elle n'est pas calculée par cet outil.</p>
+    <p>Selon une réponse certifiée par un expert ameli, l'employeur transmet à la caisse, à chaque mois échu, une attestation de salaire, et l'indemnité journalière est maintenue à hauteur de la perte de salaire, plafonnée au montant de l'indemnité qui serait versée pour un arrêt à temps complet. L'indemnité à temps complet est ici estimée comme 50 % du gain journalier de base, limitée à 43,67 € par jour pour un arrêt débutant à partir du 1er janvier 2027 (salaire pris en compte plafonné à 1,4 Smic, soit 2 656,29 € par mois, le Smic étant de 12,51 € depuis le 1er décembre 2026). La durée d'indemnisation est encadrée par les articles R323-1 et R323-3 du code de la sécurité sociale (voir ci-dessous) : elle n'est pas calculée par cet outil.</p>
     <p>Ces éléments proviennent de réponses d'experts du forum ameli et non d'une page de règles complète : pour votre dossier, demandez le calcul à votre caisse via votre compte ameli ou au 36 46.</p>
-    <h3>Durée d'indemnisation : ce que dit le code de la sécurité sociale</h3>
+    <h3>Exemple chiffré</h3><p>Salaire brut à temps plein de 2 400 €, reprise à mi-temps avec 1 200 € brut perçu : la perte de salaire est de 1 200 € par mois, soit 40 € par jour sur 30 jours. L'indemnité à temps complet serait de 2 400 × 3 ÷ 91,25 × 50 % = 39,45 € par jour : l'indemnité retenue est donc plafonnée à 39,45 € par jour, soit environ 1 183,50 € pour 30 jours, pour un revenu mensuel estimé de 2 383,50 € brut (avant CSG/CRDS). Avec un salaire à temps plein supérieur au plafond de 2 656,29 €, l'indemnité journalière ne peut pas dépasser 43,67 € par jour en 2027. Voir aussi le <a href="/simulateur-indemnites-journalieres-maladie/">simulateur d'indemnités journalières maladie</a> et le <a href="/simulateur-maintien-salaire-maladie/">maintien de salaire par l'employeur</a>.</p><h3>Durée d'indemnisation : ce que dit le code de la sécurité sociale</h3>
     <p>Depuis le décret n° 2026-866 du 16 septembre 2026 (en vigueur depuis le 19 septembre 2026), pour les arrêts prescrits à compter du <strong>15 octobre 2026</strong> :</p>
     <ul>
       <li>pour une affection de longue durée donnant lieu à la procédure de l'article L324-1, lorsque la participation de l'assuré est limitée ou supprimée (article L160-14, 3° et 4°), la durée maximale pendant laquelle l'indemnité journalière peut être servie est de <strong>3 ans</strong> ;</li>
@@ -534,7 +534,7 @@
   function setText(id,t){document.getElementById(id).textContent=t}
   function r2(x){return Math.round(x*100)/100}
 
-  var P={plafond:2613.83,maxJour:42.97};
+  var P={plafond:2656.29,maxJour:43.67};
   document.getElementById("calculate").addEventListener("click",function(){
     var plein=num("plein"),percu=num("percu"),jours=num("jours"),notes=[];
     if(!Number.isFinite(plein)||plein<=0){alert("Indiquez votre salaire mensuel à temps plein.");return}
