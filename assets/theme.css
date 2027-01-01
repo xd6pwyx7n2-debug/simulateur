@@ -173,7 +173,7 @@ details.sd-m-fold>.sd-m-body{padding:0 14px 14px}
 #sd-suite[hidden]{display:none}
 #sd-suite a{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:1px;padding:8px 14px;min-height:48px;color:#fff;text-decoration:none}
 #sd-suite small{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ffd8a8}
-#sd-suite span{font-weight:700;font-size:.92rem;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sd-suite span{font-weight:700;font-size:.92rem;line-height:1.25}
 #sd-suite button{flex:none;width:44px;border:0;background:transparent;color:#fff;font-size:1.4rem;cursor:pointer}
 #sd-suite a:focus-visible,#sd-suite button:focus-visible{outline:3px solid #ffd8a8;outline-offset:-3px}
 @media(min-width:641px){#sd-suite{display:none!important}}

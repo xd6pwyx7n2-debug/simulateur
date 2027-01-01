@@ -15,6 +15,7 @@
 html[data-theme="dark"] .card::after,html[data-theme="dark"] .cat::after,
 html[data-theme="dark"] .sit::after{border-color:#3a4055}
 
+@media (max-width:600px){.card::after{display:none}}
 /* le texte des cartes ne passe jamais sous la vignette */
 @media (min-width:761px){.card h3,.card p{padding-right:114px}}
 

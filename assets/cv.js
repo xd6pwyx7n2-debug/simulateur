@@ -163,7 +163,7 @@ function repItem(kind){
   if(kind==="exp"){
     wrap.innerHTML='<legend>Expérience</legend>'+f("poste","Poste occupé","Chargé de communication")+'<div class="cv-row two">'+f("org","Employeur","Agence Lumière")+f("lieu","Lieu","Lyon")+f("deb","Début","09/2019")+f("fin","Fin","Aujourd'hui")+'</div>'+f("miss","Missions et réalisations (une par ligne)","Pilotage de 3 campagnes par trimestre\nHausse de 25 % du trafic du site",1)+'<button type="button" class="cv-btn danger" data-del>Supprimer cette expérience</button>';
   }else{
-    wrap.innerHTML='<legend>Formation</legend>'+f("dipl","Diplôme ou formation","Master Communication")+'<div class="cv-row two">'+f("ecole","Établissement","Université de Lyon")+f("per","Année ou période","2016 – 2019")+'</div>'+f("det","Précisions (facultatif)","Mention, spécialité…")+'<button type="button" class="cv-btn danger" data-del>Supprimer cette formation</button>';
+    wrap.innerHTML='<legend>Formation</legend>'+f("dipl","Diplôme ou formation","Master Communication")+'<div class="cv-row two">'+f("ecole","Établissement","Université de Lyon")+f("per","Année ou période","2016 – 2019")+'</div>'+f("det","Précisions (facultatif)","Mention, spécialité")+'<button type="button" class="cv-btn danger" data-del>Supprimer cette formation</button>';
   }
   return wrap;
 }

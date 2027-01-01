@@ -46,7 +46,7 @@
       var q = input.value.trim(); out.textContent = "";
       if (q.length < 2) { out.textContent = "Saisissez un nom de commune ou un code postal."; return; }
       var key = /^\d{5}$/.test(q) ? "codePostal=" : "boost=population&limit=5&nom=";
-      out.textContent = "Recherche…";
+      out.textContent = "Recherche en cours";
       json("https://geo.api.gouv.fr/communes?fields=nom,codeDepartement,codesPostaux,population&" + key + encodeURIComponent(q)).then(function (r) {
         out.textContent = "";
         if (!r.length) { out.textContent = "Aucune commune trouvée."; return; }
@@ -67,7 +67,7 @@
     btn.addEventListener("click", function () {
       var q = input.value.trim(); out.textContent = "";
       if (q.length < 3) { out.textContent = "Saisissez d'abord au moins 3 caractères."; return; }
-      out.textContent = "Recherche…";
+      out.textContent = "Recherche en cours";
       json("https://data.geopf.fr/geocodage/search?limit=5&q=" + encodeURIComponent(q)).then(function (r) {
         out.textContent = "";
         if (!r.features || !r.features.length) { out.textContent = "Aucune adresse trouvée. Vous pouvez garder votre saisie."; return; }
@@ -93,7 +93,7 @@
       var dep = f("dep").value.trim(), fuel = f("fuel").value, km = num("km"), conso = num("conso");
       out.textContent = "";
       if (!/^(\d{2}|97\d)$/.test(dep) || !(km > 0) || !(conso > 0)) { out.textContent = "Indiquez le département (ex. 87, ou 20 pour la Corse), les kilomètres et la consommation."; return; }
-      out.textContent = "Recherche…";
+      out.textContent = "Recherche en cours";
       var champ = fuel + "_prix";
       json("https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/prix-des-carburants-en-france-flux-instantane-v2/records?select=" +
         encodeURIComponent("avg(" + champ + ") as prix, count(*) as n") + "&where=" +
