@@ -421,3 +421,20 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   }catch(e){}}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
 })();
+
+/* Badge UNIKT en pied de page (décision du 2027-01-01) : code fourni par UNIKT, inséré tel quel,
+   aligné avec les liens du footer commun à toutes les pages. */
+(function(){
+  function go(){
+    try{
+      var f=document.querySelector("footer");if(!f||f.querySelector("[data-unikt-badge]"))return;
+      var d=document.createElement("div");d.className="sd-unikt";
+      d.innerHTML='<a href="https://unikt.fr/startups/simudroit?utm_source=badge&utm_content=recognition" target="_blank" rel="noopener" data-unikt-badge="verified">\n  <img src="https://unikt.fr/api/public/badge/simudroit.svg?v=3&kind=recognition&theme=light&format=standard" alt="SimuDroit — UNIKT" width="180" height="54" loading="lazy" />\n</a>';
+      var host=f.querySelector(".footer-inner")||f.querySelector(".foot-links");
+      if(host){host.appendChild(d);return;}
+      var ps=f.querySelectorAll(":scope>p");
+      if(ps.length>1){f.insertBefore(d,ps[ps.length-1]);}else{f.appendChild(d);}
+    }catch(e){}
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
+})();
