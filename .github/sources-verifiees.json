@@ -347,16 +347,20 @@
   ]
  },
  "comparer-demission-rupture-licenciement": {
-  "date_relecture": "2026-11-04",
+  "date_relecture": "2027-01-01",
   "urls": [
-   "https://www.service-public.gouv.fr/particuliers/vosdroits/F987"
+   "https://www.service-public.gouv.fr/particuliers/vosdroits/F38881"
   ],
   "regles_confirmees": [
-   "indemnité légale : 1/4 puis 1/3 de mois par année, 8 mois d'ancienneté minimum (règle reprise du simulateur indemnité de licenciement du site)"
+   "ARE brute : 40,4 % du SJR + 13,18 € ou 57 % du SJR, plafond 70 % du SJR, mensualisation 30 jours (F38881)",
+   "retenues : 3 % du SJR (retraite complémentaire, plancher 32,13 €), CSG 9,2 % et CRDS 0,5 % depuis le 1er janvier 2027, sans descendre sous le Smic journalier de 62,55 € (F38881)",
+   "durée réduite de 25 % (coefficient 0,75) tant que le chômage reste sous 9 % sans hausse de 0,8 point (F38881)",
+   "dégressivité : -30 % dès le 183e jour si SJR > 162,40 €/jour et moins de 55 ans à la fin du contrat, plancher 92,57 € brut/jour, hors CSP et intermittents (France Travail, page dégressivité relue le 1er janvier 2027)",
+   "rupture conventionnelle individuelle, fin de contrat depuis le 1er septembre 2026 : durée maximale 456 jours avant 55 ans, 624 jours dès 55 ans en métropole (Service-Public A18945 relu le 1er janvier 2027)"
   ],
   "non_verifie": [
-   "fiche F987 non relue à cette date : règle reprise des simulateurs existants du site",
-   "convention collective, faute grave, préavis et chômage non calculés"
+   "indemnité légale : règle reprise des simulateurs existants du site, fiche F987 non relue à cette date",
+   "convention collective, faute grave et préavis non calculés ; ARE estimée sur SJR simplifié, seul France Travail calcule les droits réels"
   ]
  },
  "cout-rupture-conventionnelle-employeur": {
