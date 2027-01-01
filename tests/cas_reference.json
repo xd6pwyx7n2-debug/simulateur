@@ -2565,5 +2565,71 @@
     "attendus": {
       "#main": "Net poche estimé au départ — rupture conventionnelle : 8 936 € · licenciement : 4 536 € · démission : 936 €"
     }
+  },
+  {
+    "page": "simulateur-comparer-demission-rupture-licenciement",
+    "entrees": {
+      "sal": 5000,
+      "an": 10,
+      "mo": 0,
+      "nego": 60000,
+      "cp": 0,
+      "fin": "2027-03-01",
+      "rev": 25000,
+      "parts": 1
+    },
+    "attendus": {
+      "#cmp": "Part imposable : 11 100 €. Impôt estimé : 1 099 € avec le système du quotient (à demander), 2 003 € sans."
+    }
+  },
+  {
+    "page": "simulateur-comparer-demission-rupture-licenciement",
+    "entrees": {
+      "sal": 5000,
+      "an": 10,
+      "mo": 0,
+      "nego": 60000,
+      "cp": 0,
+      "fin": "2027-03-01",
+      "rev": 35000,
+      "parts": 1
+    },
+    "attendus": {
+      "#cmp": "Impôt estimé : 2 997 € avec le système du quotient (à demander), 2 997 € sans."
+    }
+  },
+  {
+    "page": "simulateur-comparer-demission-rupture-licenciement",
+    "entrees": {
+      "sal": 6000,
+      "an": 30,
+      "mo": 0,
+      "nego": 0,
+      "cp": 0,
+      "fin": "2027-03-01",
+      "rev": 25000,
+      "parts": 1
+    },
+    "attendus": {
+      "#cmp": "Indemnité légale nette estimée : 54 408 €",
+      "#main": "licenciement : 54 408 €"
+    }
+  },
+  {
+    "page": "simulateur-comparer-demission-rupture-licenciement",
+    "entrees": {
+      "sal": 4000,
+      "an": 5,
+      "mo": 0,
+      "nego": 30000,
+      "cp": 0,
+      "fin": "2027-03-01",
+      "rev": 25000,
+      "parts": 1,
+      "retraite": "on"
+    },
+    "attendus": {
+      "#cmp": "Part imposable : 30 000 €. Impôt estimé : 4 125 €"
+    }
   }
 ]
