@@ -245,10 +245,10 @@ if "2 avril 2026" not in _c or "au moins 100 €" in _c: fail("cpf : date du 2 a
 if "2 octobre 2026" in _c.split("<script>")[-1] or "non adopté" not in _th.split('"cpf":[')[1].split('"impot-revenu"')[0]: fail("cpf : règle du 2 octobre 2026 (projet de loi non adopté) à ne jamais appliquer, mention « non adopté » requise")
 for _slug in ("impot-revenu", "salaire-net-apres-impot"):
     _p = _page(_slug)
-    for _k in ("[11600,0],[29579,.11],[84577,.30],[181917,.41]", "509", "14555", "1807", "4262"):
+    for _k in ("[11855,0],[30230,.11],[86438,.30],[185919,.41]", "520", "14875", "1847", "4356"):
         if _k not in _p: fail("%s : paramètre fiscal attendu absent (%s)" % (_slug, _k))
 _p = _page("impot-revenu")
-for _k in ("3277", "1982", "1483", "897", "0.4525"):
+for _k in ("3344", "2022", "1513", "915", "0.4525"):
     if _k not in _p: fail("impot-revenu : paramètre de décote absent (%s)" % _k)
 if "3794.7" not in open(os.path.join(ROOT, "assets", "params.js"), encoding="utf-8").read() or "plafondFinContrat" not in _page("fin-contrat-fonction-publique"): fail("fin de contrat fonction publique : plafond officiel non utilisé par le calcul")
 _k = _page("frais-kilometriques")
@@ -585,7 +585,7 @@ for _rp in ("bilan-de-competences", "vae", "chomage-pendant-formation", "metiers
         if _v not in _rt: fail("reconversion/%s : élément de la DA absent (%s)" % (_rp, _v))
     if "sd-see-grid" in _rt: fail("reconversion/%s : liste de liens nus (sd-see-grid) au lieu des cartes" % _rp)
 _ss = _page("saisie-sur-salaire")
-for _v in ("373,33", "2 150,83", "145 €", "651,69", "10 000 €", "service-public.gouv.fr", "1er juillet 2025"):
+for _v in ("383,33", "2 205,83", "149,17 €", "651,69", "10 000 €", "service-public.gouv.fr", "1er juillet 2025", "2026-1240"):
     if _v not in _ss: fail("saisie sur salaire : mention absente (%s)" % _v)
 _ce = _page("capacite-emprunt")
 for _v in ("35 %", "25 ans", "economie.gouv.fr/hcsf", "ne précise pas si l'assurance", "D-HCSF-2021-7"):
@@ -1060,14 +1060,14 @@ with sync_playwright() as pw:
         if _ev(**_kw) != _att: fail("aide carburant : %s, attendu %s, obtenu %s" % (_lab, _att, _ev(**_kw)))
     pg.fill("#rfr", "40000"); pg.fill("#parts", "2"); pg.fill("#al", "22"); pg.click("#calculate"); pg.wait_for_timeout(300)
     if "Éligible" not in pg.inner_text("#main") or "100" not in pg.inner_text("#mnt"): fail("aide carburant : résultat affiché incorrect (%s)" % pg.inner_text("#result"))
-    # saisie sur salaire : barème 2026 Service-Public (exemple officiel 1 500 € = environ 234,76 €), personnes à charge, solde insaisissable
+    # saisie sur salaire : barème 2027, décret 2026-1240 (1 500 € = 227,92 €, 1 600 € = 261,25 €), personnes à charge, solde insaisissable
     pg.goto(LOCAL + "simulateur-saisie-sur-salaire/"); pg.wait_for_timeout(600)
     def _sai(net, chg=0, typ="bar"): return pg.evaluate("(o)=>window.sdSaisie(o)", {"net": net, "chg": chg, "typ": typ})
-    for _lab, _a, _att in (("1 500 € seul", _sai(1500), 234.76), ("2 150,83 €", _sai(2150.83), 572.26), ("1 personne à charge, 800 € : 1/20 de 518,33 puis 1/10", _sai(800, 1), 54.09), ("518,33 € sous le minimum garanti", _sai(518.33, 1), 0), ("pension 1 000 €", _sai(1000, 0, "pen"), 348.31), ("700 € plafonné par le reste à vivre", _sai(700), 48.31)):
+    for _lab, _a, _att in (("1 500 € seul", _sai(1500), 227.92), ("2 205,83 €", _sai(2205.83), 586.80), ("1 personne à charge, 800 €", _sai(800, 1), 53.38), ("1 600 € seul", _sai(1600), 261.25), ("518,33 € sous le minimum garanti", _sai(518.33, 1), 0), ("pension 1 000 €", _sai(1000, 0, "pen"), 348.31), ("700 € plafonné par le reste à vivre", _sai(700), 48.31)):
         if abs(_a["saisie"] - _att) > 0.05: fail("saisie sur salaire : %s, attendu %s, obtenu %s" % (_lab, _att, _a))
     if _sai(600)["saisie"] != 0 or _sai(651.69, 0, "pen")["saisie"] != 0: fail("saisie sur salaire : rien ne doit être saisi sous le solde insaisissable de 651,69 €")
     pg.fill("#net", "1500"); pg.click("#calculate"); pg.wait_for_timeout(300)
-    if "234" not in pg.inner_text("#sai") or "1 265" not in pg.inner_text("#res").replace("\u202f", " ").replace("\xa0", " "): fail("saisie sur salaire : résultat affiché incorrect (%s)" % pg.inner_text("#result"))
+    if "227" not in pg.inner_text("#sai") or "1 272" not in pg.inner_text("#res").replace("\u202f", " ").replace("\xa0", " "): fail("saisie sur salaire : résultat affiché incorrect (%s)" % pg.inner_text("#result"))
     # capacité d'emprunt : règle HCSF (35 %, 25 ans), formules d'annuité
     pg.goto(LOCAL + "simulateur-capacite-emprunt/"); pg.wait_for_timeout(600)
     _c = pg.evaluate("(o)=>window.sdCapacite(o)", {"rev": 3500, "cre": 0, "tau": 4, "dur": 20, "ass": 0, "mon": 0})
