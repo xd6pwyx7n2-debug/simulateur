@@ -47,10 +47,10 @@ window.SD_PARAMS = {
     plafondFinContrat: 3794.70  // plafond mensuel brut de l'indemnité de fin de contrat des contractuels (Service-Public F1606, vérifiée le 1er décembre 2026) ; proratisé selon la quotité de travail
   },
   pmss: 4075,                   // plafond mensuel de la Sécurité sociale 2027 (arrêté du 18 novembre 2026, JO du 28 novembre) ; PASS 48 900 €
-  ijMaladie: {                  // ameli.fr, depuis le 1er juillet 2026
-    depuis: "2026-07-01",
-    plafondSalaire: 2613.83,    // 1,4 SMIC
-    maxJour: 42.97,
+  ijMaladie: {                  // ameli.fr / Service-Public : salaire plafonne a 1,4 SMIC, SMIC du dernier jour du mois precedent l'arret
+    depuis: "2027-01-01",       // arrets debutant a partir du 1er janvier 2027 (SMIC 12,51 EUR depuis le 1er decembre 2026, decret n. 2026-1082)
+    plafondSalaire: 2656.29,    // 1,4 x 1 897,35 EUR
+    maxJour: 43.67,             // 2 656,29 x 3 / 91,25 x 50 %
     carenceJours: 3
   },
   ijIndependant: {              // ameli.fr (artisan/commerçant, micro-entrepreneur), au 1er janvier 2026
