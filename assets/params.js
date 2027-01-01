@@ -79,8 +79,8 @@ window.SD_PARAMS = {
   },
   congeSupplementaireNaissance: {  // ameli.fr, en vigueur au 1er juillet 2026 (salariés)
     depuis: "2026-07-01",
-    mois1: { taux: 0.70, maxJour: 72.81 },
-    mois2: { taux: 0.60, maxJour: 62.41 }
+    mois1: { taux: 0.70, maxJour: 74.09 },
+    mois2: { taux: 0.60, maxJour: 63.50 }
   },
   ati: {                        // Allocation des travailleurs indépendants — francetravail.fr et unedic.org (page Unédic du 13/10/2026)
     maxJour: 26.30, minJour: 19.73, jours: 182,
@@ -88,7 +88,7 @@ window.SD_PARAMS = {
   },
   ijMaternite: {                // ameli.fr
     taux: 0.79,
-    maxJour: 104.02
+    maxJour: 105.84
   },
   accidentTravail: {            // ameli.fr ; bascule au 1er novembre 2026
     bascule: "2026-11-01",
