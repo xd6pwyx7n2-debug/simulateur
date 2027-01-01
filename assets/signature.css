@@ -860,7 +860,13 @@ header .header-nav,header .nav-links{background:transparent!important;border:0!i
 /* Héros de rubrique et hub guides : brique plein, titre crème (fini violet/magenta/jaune) */
 article.fiche .fiche-hero.hub-hero,section.hero.hub-hero,article.fiche .fiche-hero.gd-hero{background:linear-gradient(140deg,#8f1f10 0%,#b02a17 55%,#c8321e 100%)!important;border:0!important;filter:none!important;color:#fff!important;box-shadow:0 18px 40px -18px rgba(143,31,16,.55)!important}
 article.fiche .fiche-hero.hub-hero h1,section.hero.hub-hero h1,article.fiche .gd-hero h1{color:#fff!important;-webkit-text-fill-color:#fff!important}
-article.fiche .fiche-hero.hub-hero h1 .gd-h1a,section.hero.hub-hero h1 .gd-h1a,article.fiche .gd-hero .gd-h1a,article.fiche .gd-hero h1 .gd-h1a{display:block;background:none!important;color:#ffe9c9!important;-webkit-text-fill-color:#ffe9c9!important;font-size:1em!important}
+/* main préfixé : sans lui, l'ancienne règle « main section.hero.hub-hero h1 .gd-h1a »
+   (texte transparent sur dégradé) gagnait en spécificité et rendait la première ligne
+   du titre invisible sur les hubs en section (épargne, indépendants) */
+article.fiche .fiche-hero.hub-hero h1 .gd-h1a,main section.hero.hub-hero h1 .gd-h1a,article.fiche .gd-hero .gd-h1a,article.fiche .gd-hero h1 .gd-h1a{display:block;background:none!important;color:#ffe9c9!important;-webkit-text-fill-color:#ffe9c9!important;font-size:1em!important}
+/* Étiquette au-dessus du titre (hub indépendants) : simulateur.css pose un
+   -webkit-text-fill-color brique qui écrase le color blanc sur fond brique */
+main section.hero.hub-hero h1::before{-webkit-text-fill-color:#fff!important}
 article.fiche .fiche-hero.hub-hero .intro,article.fiche .fiche-hero.hub-hero p,section.hero.hub-hero p,article.fiche .gd-hero .intro,article.fiche .gd-hero .fh-txt p{color:rgba(255,255,255,.94)!important}
 article.fiche .fiche-hero.hub-hero .fh-chip,article.fiche .gd-hero .fh-chip{background:rgba(255,255,255,.18)!important;color:#fff!important;border:0!important}
 article.fiche .fiche-hero.hub-hero .fh-ico,article.fiche .gd-hero .fh-ico{background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.35)!important}
