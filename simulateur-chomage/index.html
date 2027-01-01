@@ -909,7 +909,7 @@
       Le montant le plus favorable est retenu, avec un plancher et un plafond.
       France Travail indique actuellement un minimum de
       <strong>32,13 € par jour</strong> et un plafond de
-      <strong>75 % du SJR</strong>.
+      <strong>70 % du SJR</strong> (depuis le 1er avril 2025).
       <a
         href="https://www.francetravail.fr/faq/candidat/mes-allocations---mes-aides/lallocation-chomage-lessentiel-a/montant-allocation-france-travai.html"
         target="_blank"
@@ -1237,7 +1237,7 @@ function calculer() {
 
   /*
    * Plafond :
-   * 75 % du SJR.
+   * 70 % du SJR depuis le 1er avril 2025.
    */
 
   allocationJour =
@@ -1366,9 +1366,18 @@ function calculer() {
   const supraLegal =
     parseFloat(document.getElementById("supralegal").value) || 0;
 
-  const retraiteComp = 0.03 * sjr;
-  const csgCrds = 0.067 * allocationJour;
-  const netJour = Math.max(0, allocationJour - retraiteComp - csgCrds);
+  /* Net : retraite complémentaire 3 % du SJR (plancher 32,13 €), puis
+     CSG 9,2 % + CRDS 0,5 % depuis le 1er janvier 2027 sur 98,25 % du
+     reste, sans descendre sous le Smic journalier de 62,55 €
+     (Service-Public F38881). Taux plein, hors exonération selon le RFR. */
+  const apresRetraite = allocationJour >= SD_PARAMS.are.minJour
+    ? Math.max(SD_PARAMS.are.minJour, allocationJour - SD_PARAMS.are.retraiteTauxSjr * sjr)
+    : allocationJour - SD_PARAMS.are.retraiteTauxSjr * sjr;
+  const csgCrds = Math.min(
+    apresRetraite * (1 - SD_PARAMS.are.abattementCsg) * (SD_PARAMS.are.csg + SD_PARAMS.are.crds),
+    Math.max(0, apresRetraite - SD_PARAMS.are.smicJour)
+  );
+  const netJour = Math.max(0, apresRetraite - csgCrds);
   document.getElementById("netMensuel").textContent =
     formatEuro(netJour * 30);
 

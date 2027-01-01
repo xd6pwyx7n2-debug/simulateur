@@ -95,16 +95,26 @@ window.SD_PARAMS = {
     apres: { sj: 108.62, i1: 65.17, i2: 86.90 },
     avant: { sj: 400.82, i1: 240.49, i2: 320.66 }
   },
-  are: {                        // règlement d'assurance chômage, France Travail, depuis le 1er janvier 2026
-    depuis: "2026-01-01",
+  are: {                        // Service-Public F38881 (fin de contrat depuis le 1er avril 2025) et France Travail, vérifiés le 1er janvier 2027
+    depuis: "2027-01-01",
     plafondSalaireMensuel: 16300, // 4 PASS 2027 (4 x 4 075) ; = plafondSjr x 365 / 12 ; l'ancienne valeur 15 700 € date de 2025
     plafondSjr: 535.89,            // 16 300 x 12 / 365
-    partFixe: 13.18,
+    partFixe: 13.18,               // valeur au 1er juillet 2025, inchangée au 1er juillet 2026
     taux1: 0.404,
-    taux2: 0.57,
+    taux2: 0.57,                   // plancher : l'ARE brute vaut au moins 57 % du SJR
     minJour: 32.13,                // Unédic, inchangé au 1er juillet 2026 (pas de revalorisation)
-    plafondTauxSjr: 0.75,
-    degressif: { seuilSjr: 162.40, plancherJour: 92.57, coef: 0.70, ageMax: 55, apresJours: 182 },
+    plafondTauxSjr: 0.70,          // plafond depuis le 1er avril 2025 (70 % du SJR, contre 75 % avant)
+    joursParMois: 30,              // mensualisation : 30 jours indemnisables par mois depuis le 1er avril 2025
+    retraiteTauxSjr: 0.03,         // participation retraites complémentaires : 3 % du SJR, sans descendre sous minJour
+    csg: 0.092,                    // CSG depuis le 1er janvier 2027 (6,2 % avant), taux plein hors exonération/taux réduit selon RFR
+    crds: 0.005,
+    abattementCsg: 0.0175,         // assiette CSG/CRDS : 98,25 % de l'allocation après retenue retraite
+    smicJour: 62.55,               // Smic journalier : la CSG/CRDS ne peut pas faire descendre le net en dessous (F38881)
+    coefConjoncture: 0.75,         // durée réduite de 25 % tant que le chômage reste sous 9 % sans hausse de 0,8 point (F38881)
+    dureeMinJours: 182,
+    dureeMaxJours: { avant55: 548, age55a56: 685, age57plus: 822 },
+    dureeMaxRuptureJours: { avant55: 456, age55plus: 624 }, // rupture conventionnelle individuelle, fin de contrat depuis le 1er septembre 2026 (15 / 20,5 mois, métropole ; Service-Public A18945)
+    degressif: { seuilSjr: 162.40, plancherJour: 92.57, coef: 0.70, ageMax: 55, apresJours: 182 }, // -30 % dès le 183e jour si SJR > 162,40 €/jour (4 939,67 €/mois) et moins de 55 ans à la fin du contrat ; hors CSP et intermittents (France Travail, valeurs au 1er juillet 2025)
     differeSupraDiviseur: 111.8,
     differeSupraMaxJours: 150
   }

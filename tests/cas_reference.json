@@ -2631,5 +2631,54 @@
     "attendus": {
       "#cmp": "Part imposable : 30 000 €. Impôt estimé : 4 125 €"
     }
+  },
+  {
+    "page": "simulateur-comparer-demission-rupture-licenciement",
+    "entrees": {
+      "sal": 6000,
+      "an": 10,
+      "mo": 0,
+      "nego": 0,
+      "cp": 0,
+      "fin": "2027-03-01",
+      "age": 40,
+      "aff": 24
+    },
+    "attendus": {
+      "#cmp": "Dégressivité : 2 352 € net par mois dès le 7e mois",
+      "#traj": "54 019 € en rupture conventionnelle contre 61 231 € en licenciement"
+    }
+  },
+  {
+    "page": "simulateur-comparer-demission-rupture-licenciement",
+    "entrees": {
+      "sal": 6000,
+      "an": 10,
+      "mo": 0,
+      "nego": 0,
+      "cp": 0,
+      "fin": "2027-03-01",
+      "age": 56,
+      "aff": 36
+    },
+    "attendus": {
+      "#cmp": "Pas de dégressivité dans cette estimation (55 ans ou plus"
+    }
+  },
+  {
+    "page": "simulateur-comparer-demission-rupture-licenciement",
+    "entrees": {
+      "sal": 2400,
+      "an": 6,
+      "mo": 0,
+      "nego": 0,
+      "cp": 0,
+      "fin": "2027-03-01",
+      "age": 40,
+      "aff": 12
+    },
+    "attendus": {
+      "#cmp": "Droits estimés : 274 jours"
+    }
   }
 ]

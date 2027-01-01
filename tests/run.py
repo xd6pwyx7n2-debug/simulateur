@@ -562,7 +562,7 @@ _qz = open(os.path.join(ROOT, "quiz-droits-consommateur-vrai-ou-faux", "index.ht
 for _v in ("F10485", "F11094", "F33338", "F2474", "F31269", "qz-static"):
     if _v not in _qz: fail("quiz droits : mention absente (%s)" % _v)
 _cp = _page("comparer-demission-rupture-licenciement")
-for _v in ("sdPartir", "indemnité légale", "15 jours calendaires"):
+for _v in ("sdPartir", "indemnité légale", "15 jours calendaires", "dégressivité", "F38881", "162,40", "456 jours", "Trajectoire mensuelle"):
     if _v not in _cp: fail("comparateur départ : mention absente (%s)" % _v)
 _cr = _page("cout-rupture-conventionnelle-employeur")
 for _v in ("A16711", "30 %", "CTP 719", "sdCoutRC"):
@@ -1117,6 +1117,21 @@ with sync_playwright() as pw:
     if pg.evaluate("()=>window.sdPartir({sal:2400,an:0,mo:7})")["legale"] != 0: fail("comparateur départ : moins de 8 mois")
     pg.fill("#sal", "2400"); pg.fill("#an", "6"); pg.click("#calculate"); pg.wait_for_timeout(200)
     if "3 600" not in pg.inner_text("#main").replace("\u202f", " ").replace("\xa0", " "): fail("comparateur départ : affichage (%s)" % pg.inner_text("#main"))
+    # comparateur départ : trajectoire ARE nette, dégressivité, durée (F38881, France Travail)
+    # 6 000 € brut, 40 ans, 24 mois d'affiliation : SJR 197,26 €, ARE brute 112,44 €/jour,
+    # nette 2 891 €/mois de 30 jours, dégressive à 92,57 € brut/jour (plancher) soit 2 352 € net
+    # dès le 183e jour ; droits 456 jours en rupture conventionnelle, 548 en licenciement.
+    _p = pg.evaluate("()=>window.sdPartir({sal:6000,an:10,mo:0,fin:'2027-03-01',age:40,aff:24})")
+    if not _p["degApplicable"] or abs(_p["areM"] - 2891.07) > 1 or abs(_p["areDegM"] - 2351.82) > 1: fail("comparateur ARE : net et dégressivité à 6 000 euros (%s)" % _p)
+    if _p["rupture"]["traj"]["dureeJours"] != 456 or _p["licenciement"]["traj"]["dureeJours"] != 548: fail("comparateur ARE : durées 456/548 attendues (%s)" % _p)
+    if abs(_p["rupture"]["traj"]["totalAreNet"] - 39019) > 2 or abs(_p["licenciement"]["traj"]["cumulTotal"] - 61231) > 2: fail("comparateur ARE : cumul indemnité + ARE (%s)" % _p)
+    if len(_p["licenciement"]["traj"]["mois"]) != 19 or abs(_p["licenciement"]["traj"]["mois"][6]["net"] - (2 * 96.37 + 28 * 78.39)) > 2: fail("comparateur ARE : mois 7 mixte avant/après 183e jour (%s)" % _p["licenciement"]["traj"]["mois"][6])
+    # 56 ans : pas de dégressivité, plafonds 624 (rupture) et 685 jours (licenciement)
+    _p = pg.evaluate("()=>window.sdPartir({sal:6000,an:10,mo:0,fin:'2027-03-01',age:56,aff:36})")
+    if _p["degApplicable"] or _p["rupture"]["traj"]["dureeJours"] != 624 or _p["licenciement"]["traj"]["dureeJours"] != 685: fail("comparateur ARE : exemption et plafonds dès 55 ans (%s)" % _p)
+    # 2 400 € brut : SJR sous le seuil, ARE nette 1 281 €/mois (CSG/CRDS nulles sous le Smic journalier)
+    _p = pg.evaluate("()=>window.sdPartir({sal:2400,an:6,mo:0,fin:'2027-03-01',age:40,aff:12})")
+    if _p["degApplicable"] or abs(_p["areM"] - 1280.70) > 1 or _p["licenciement"]["traj"]["dureeJours"] != 274: fail("comparateur ARE : 2 400 euros, 12 mois d'affiliation (%s)" % _p)
     # coût rupture conventionnelle employeur
     pg.goto(LOCAL + "simulateur-cout-rupture-conventionnelle-employeur/"); pg.wait_for_timeout(500)
     _c = pg.evaluate("()=>window.sdCoutRC({sal:2400,an:6,mo:0})")
