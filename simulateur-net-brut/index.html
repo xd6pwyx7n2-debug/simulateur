@@ -512,11 +512,11 @@
         max="50"
         step="0.1"
         value=""
-        placeholder="Calcul détaillé 2026"
+        placeholder="Calcul détaillé 2027"
        inputmode="decimal">
 
       <div class="field-help">
-        Laissez vide pour un calcul détaillé des cotisations 2026 (non-cadre), ou saisissez votre propre taux.
+        Laissez vide pour un calcul détaillé des cotisations 2027 ligne par ligne (cadre ou non-cadre, hors mutuelle), ou saisissez votre propre taux.
       </div>
     </div>
 
@@ -797,13 +797,7 @@
   }
   statutInput.addEventListener("change", majMode);
   statutInput.addEventListener("change", function () {
-
-    if (this.value === "cadre") {
-      tauxInput.value = "24";
-    } else {
-      tauxInput.value = "";
-    }
-
+    tauxInput.value = "";
   });
 
   calculateButton.addEventListener("click", function () {
@@ -854,18 +848,19 @@
 
     const pasRaw = document.getElementById("pas").value;
     const pas = pasRaw === "" ? 0 : Math.min(Math.max(getNumber("pas"), 0), 45);
-    const detailMode = (statutInput.value !== "cadre" && document.getElementById("taux").value === "");
+    const detailMode = (document.getElementById("taux").value === "");
+    const cadre = statutInput.value === "cadre";
     let netAvant, brut, cotisations;
     if (detailMode) {
       /* Recherche du brut dont le net (après prélèvement à la source sur le net imposable) vaut le net saisi. */
-      const P = window.SD_PAIE, f = function (b) { const l = P.lignes(b); return l.netAvantImpot - P.r2(l.netImposable * pas / 100); };
+      const P = window.SD_PAIE, f = function (b) { const l = P.lignes(b, cadre); return l.netAvantImpot - P.r2(l.netImposable * pas / 100); };
       let lo = net, hi = net * 3;
       for (let i = 0; i < 80; i++) { const mid = (lo + hi) / 2; if (f(mid) < net) lo = mid; else hi = mid; }
       brut = P.r2((lo + hi) / 2);
       let best = null;
       for (let k = -4; k <= 4; k++) { const c = P.r2(brut + k / 100); if (Math.abs(f(c) - net) < 0.005) { const sc = Math.abs(c - Math.round(c)); if (best === null || sc < best.sc - 1e-9) best = { c: c, sc: sc }; } }
       if (best) brut = best.c;
-      const l = P.lignes(brut);
+      const l = P.lignes(brut, cadre);
       netAvant = l.netAvantImpot; cotisations = l.total;
       taux = cotisations / brut * 100;
     } else {
