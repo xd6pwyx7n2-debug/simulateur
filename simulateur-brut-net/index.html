@@ -516,11 +516,11 @@
         max="50"
         step="0.1"
         value=""
-        placeholder="Calcul détaillé 2026"
+        placeholder="Calcul détaillé 2027"
        inputmode="decimal">
 
       <div class="field-help">
-        Laissez vide pour un calcul détaillé des cotisations 2026 (non-cadre), ou saisissez votre propre taux.
+        Laissez vide pour un calcul détaillé des cotisations 2027 ligne par ligne (cadre ou non-cadre, hors mutuelle), ou saisissez votre propre taux.
       </div>
     </div>
 
@@ -563,6 +563,8 @@
       <div class="result-row" id="rowApres" style="display:none"><span>Net à payer après impôt</span><strong id="resultApres">0,00 €</strong></div>
 
       <div class="result-row" id="rowDetailAE" style="display:none"><span>Dont</span><strong id="detailAE"></strong></div>
+      <div id="detailLignes" style="display:none;margin-top:14px"></div>
+
 
       <div class="warning" id="avertissement">
         Cette estimation ne correspond pas nécessairement au montant exact
@@ -586,7 +588,7 @@
   <section class="info-section sd-know" id="a-savoir">
     <h2>À savoir avant de vous fier au résultat</h2>
     <div class="sd-know-grid">
-      <div class="sd-know-card"><h3>Un taux indicatif</h3><p>Le rapport entre brut et net dépend du statut, du niveau de salaire, de l&#x27;entreprise et de la mutuelle. Pour un non-cadre, les cotisations 2026 sont recalculées ligne par ligne ; le taux de 24 % pour un cadre reste un ordre de grandeur.</p></div>
+      <div class="sd-know-card"><h3>Un taux indicatif</h3><p>Le rapport entre brut et net dépend du statut, du niveau de salaire, de l&#x27;entreprise et de la mutuelle. Les cotisations 2027 sont recalculées ligne par ligne, cadre comme non-cadre : à salaire égal, un cadre ne paie en plus que la cotisation Apec de 0,024 %, soit environ 20,9 % de retenues sous le plafond, et non les 24 % souvent cités.</p></div>
       <div class="sd-know-card"><h3>Ce qui change le net</h3><p>Mutuelle, titres-restaurant, primes, heures supplémentaires et prélèvement à la source modifient la somme réellement versée sur votre compte.</p></div>
       <div class="sd-know-card"><h3>Erreurs fréquentes</h3><p>Confondre le net avant impôt avec le net à payer : renseignez votre taux de prélèvement à la source pour obtenir le net après impôt.</p></div>
     </div>
@@ -799,11 +801,7 @@
   }
   statutInput.addEventListener("change", majMode);
   statutInput.addEventListener("change", function () {
-    if (this.value === "cadre") {
-      tauxInput.value = "24";
-    } else {
-      tauxInput.value = "";
-    }
+    tauxInput.value = "";
   });
 
   calculateButton.addEventListener("click", function () {
@@ -819,6 +817,7 @@
       document.getElementById("resultCotisations").textContent = formatEuro(cot + imp);
       document.getElementById("resultTaux").textContent = ((tc + tv) * 100).toLocaleString("fr-FR", {minimumFractionDigits:1, maximumFractionDigits:1}) + " %";
       detailAE(cot, imp, vl);
+      document.getElementById("detailLignes").style.display = "none";
       document.getElementById("net").textContent = formatEuro(r2(ca - cot - imp));
       document.getElementById("result").classList.add("visible");
       return;
@@ -840,7 +839,7 @@
       taux = 50;
     }
 
-    const detail = (statutInput.value !== "cadre" && document.getElementById("taux").value === "") ? window.SD_PAIE.lignes(brut) : null;
+    const detail = (document.getElementById("taux").value === "") ? window.SD_PAIE.lignes(brut, statutInput.value === "cadre") : null;
     if (detail) { taux = detail.total / brut * 100; }
     const cotisations = detail ? detail.total : brut * (taux / 100);
     const net = detail ? detail.netAvantImpot : brut - cotisations;
@@ -868,6 +867,17 @@
       document.getElementById("resultPas").textContent = formatEuro(impot);
       document.getElementById("resultApres").textContent = formatEuro(r2(net - impot));
     }
+    const dl = document.getElementById("detailLignes");
+    if (detail) {
+      dl.innerHTML = "<h3 style=\"margin:0 0 8px\">Détail des cotisations salariales 2027</h3>" +
+        "<div class=\"table-wrap\"><table class=\"sd-table\"><thead><tr><th scope=\"col\">Cotisation</th><th scope=\"col\">Taux</th><th scope=\"col\">Montant</th></tr></thead><tbody>" +
+        detail.lignes.map(function (l) { return "<tr><td data-label=\"Cotisation\">" + l.nom + "</td><td data-label=\"Taux\">" + l.taux + "</td><td data-label=\"Montant\">" + formatEuro(l.montant) + "</td></tr>"; }).join("") +
+        "<tr><td data-label=\"Cotisation\"><strong>Total des cotisations</strong></td><td data-label=\"Taux\"></td><td data-label=\"Montant\"><strong>" + formatEuro(detail.total) + "</strong></td></tr>" +
+        "<tr><td data-label=\"Cotisation\">Net imposable (avant prélèvement à la source)</td><td data-label=\"Taux\"></td><td data-label=\"Montant\">" + formatEuro(detail.netImposable) + "</td></tr>" +
+        "</tbody></table></div>" +
+        "<p style=\"margin:8px 0 0\">Hors mutuelle et prévoyance salariales, et hors CSG-CRDS sur les parts patronales de mutuelle et de prévoyance : votre bulletin peut donc retenir quelques euros de plus. Pour un cadre, la seule cotisation salariale spécifique est l'Apec (0,024 %) ; la prévoyance cadre obligatoire de 1,50 % de la tranche A est payée par l'employeur.</p>";
+      dl.style.display = "";
+    } else { dl.style.display = "none"; dl.innerHTML = ""; }
     document.getElementById("rowPas").style.display = showPas ? "" : "none";
     document.getElementById("rowApres").style.display = showPas ? "" : "none";
 

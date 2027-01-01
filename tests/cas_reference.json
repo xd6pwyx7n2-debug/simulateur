@@ -26,7 +26,53 @@
       "statut": "cadre"
     },
     "attendus": {
-      "#net": "2 280,00 €"
+      "#net": "2 374,07 €",
+      "#resultCotisations": "625,93 €"
+    }
+  },
+  {
+    "page": "simulateur-brut-net",
+    "entrees": {
+      "brut": 5000,
+      "statut": "cadre"
+    },
+    "attendus": {
+      "#net": "3 960,79 €",
+      "#resultCotisations": "1 039,21 €"
+    }
+  },
+  {
+    "page": "simulateur-brut-net",
+    "entrees": {
+      "brut": 10000,
+      "statut": "cadre"
+    },
+    "attendus": {
+      "#net": "7 970,07 €",
+      "#resultCotisations": "2 029,93 €"
+    }
+  },
+  {
+    "page": "simulateur-brut-net",
+    "entrees": {
+      "brut": 3000,
+      "statut": "cadre",
+      "pas": 10
+    },
+    "attendus": {
+      "#net": "2 374,07 €",
+      "#resultPas": "245,96 €",
+      "#resultApres": "2 128,11 €"
+    }
+  },
+  {
+    "page": "simulateur-net-brut",
+    "entrees": {
+      "net": 2374.07,
+      "statut": "cadre"
+    },
+    "attendus": {
+      "#brut": "3 000,00 €"
     }
   },
   {
