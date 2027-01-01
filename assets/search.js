@@ -47,7 +47,7 @@ function show(){
   var q=inp.value.trim(); act=-1; list.innerHTML="";
   if(q.length<2){close();return;}
   res=search(q);
-  if(!res.length){list.innerHTML='<li class="sq-none" role="presentation">Aucun résultat pour « '+esc(q)+' ». Essayez un mot plus simple : licenciement, congés, CV, retraite…</li>';open();live.textContent="Aucun résultat";return;}
+  if(!res.length){list.innerHTML='<li class="sq-none" role="presentation">Aucun résultat pour « '+esc(q)+' ». Essayez un mot plus simple : licenciement, congés, CV, retraite.</li>';open();live.textContent="Aucun résultat";return;}
   res.forEach(function(p,i){var li=document.createElement("li");li.id="sq-"+i;li.setAttribute("role","option");li.innerHTML='<a href="'+p.u+'" tabindex="-1"><span class="sq-k">'+esc(p.k)+'</span><span class="sq-t">'+esc(p.t)+'</span></a>';list.appendChild(li);});
   open();live.textContent=res.length+" résultat"+(res.length>1?"s":"")+" disponibles";
 }

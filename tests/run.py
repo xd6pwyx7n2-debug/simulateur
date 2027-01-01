@@ -135,6 +135,35 @@ while _i < len(_og) - 9:
     _i += 2 + int.from_bytes(_og[_i + 2:_i + 4], "big")
 else:
     fail("og-image.jpg : dimensions introuvables")
+# Anti-troncature (retour du 01/01/2027 : hero « Méthode et sources » coupé sur mobile) :
+# aucun clamp/ellipsis CSS sur du contenu, meta complètes et courtes, intros et
+# paragraphes jamais terminés par des points de suspension.
+for _css in sorted(glob.glob(os.path.join(ROOT, "assets", "*.css"))):
+    _c = open(_css, encoding="utf-8").read()
+    if "line-clamp" in _c or re.search(r"text-overflow\s*:\s*ellipsis", _c):
+        fail("%s : clamp/ellipsis CSS interdit (texte tronqué)" % os.path.relpath(_css, ROOT))
+for f in pages:
+    _rel = os.path.relpath(f, ROOT)
+    _s = open(f, encoding="utf-8").read()
+    if "line-clamp" in _s or re.search(r"text-overflow\s*:\s*ellipsis", _s):
+        fail("%s : clamp/ellipsis CSS inline interdit (texte tronqué)" % _rel)
+    for _k, _v in re.findall(r'<meta[^>]+(?:name|property)="(description|og:description|twitter:description)"[^>]+content="([^"]*)"', _s):
+        _v = __import__("html").unescape(_v).strip()
+        if len(_v) > 160: fail("%s : meta %s trop longue (%d caractères, tronquée par Google) : %s" % (_rel, _k, len(_v), _v[:80]))
+        if _v.endswith(("…", "...")): fail("%s : meta %s terminée par des points de suspension : %s" % (_rel, _k, _v[-60:]))
+        if re.search(r"\bde \d+\.$", _v): fail("%s : meta %s au nombre coupé : %s" % (_rel, _k, _v[-60:]))
+    _tm = re.search(r"<title>([^<]*)</title>", _s)
+    if _tm and _tm.group(1).strip().endswith(("…", "...")):
+        fail("%s : titre terminé par des points de suspension" % _rel)
+    _body = re.sub(r"<script[\s\S]*?</script>|<style[\s\S]*?</style>", " ", _s)
+    for _intro in re.findall(r'class="intro"[^>]*>([\s\S]*?)</p>', _body):
+        _txt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", _intro)).strip()
+        if _txt and _txt[-1] not in ".!?:»\")0123456789€%":
+            fail("%s : intro de hero sans ponctuation finale (phrase coupée ?) : ...%s" % (_rel, _txt[-60:]))
+    for _p in re.findall(r"<p[^>]*>([\s\S]*?)</p>", _body):
+        _txt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", _p)).strip()
+        if _txt.endswith(("…", "...")):
+            fail("%s : paragraphe terminé par des points de suspension : ...%s" % (_rel, _txt[-70:]))
 _lst = open(os.path.join(ROOT, "simulateurs", "index.html"), encoding="utf-8").read()
 for _d in sorted(os.listdir(ROOT)):
     if _d.startswith("simulateur-") and os.path.isdir(os.path.join(ROOT, _d)) and ('href="/%s/"' % _d) not in _lst:

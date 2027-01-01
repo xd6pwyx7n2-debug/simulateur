@@ -96,7 +96,7 @@
     if (!items.length) {
       var n = document.createElement("li");
       n.className = "ux-sq-none"; n.setAttribute("role", "presentation");
-      n.textContent = "Aucun résultat. Essayez un mot plus simple : licenciement, congés, CV, retraite…";
+      n.textContent = "Aucun résultat. Essayez un mot plus simple : licenciement, congés, CV, retraite.";
       list.appendChild(n);
       live.textContent = "Aucun résultat";
       return;
@@ -140,7 +140,7 @@
       '<form class="ux-search-form" autocomplete="off" role="search">' +
       '<span class="ux-sq-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></span>' +
       '<label class="ux-sr" for="ux-q">Rechercher un simulateur, un guide ou une lettre</label>' +
-      '<input id="ux-q" type="search" role="combobox" aria-expanded="true" aria-controls="ux-q-list" aria-autocomplete="list" placeholder="Rechercher : licenciement, congés, CV, retraite…" enterkeyhint="search">' +
+      '<input id="ux-q" type="search" role="combobox" aria-expanded="true" aria-controls="ux-q-list" aria-autocomplete="list" placeholder="Rechercher un outil ou un guide" enterkeyhint="search">' +
       '<button type="button" class="ux-search-x" aria-label="Fermer la recherche">Échap</button>' +
       "</form>" +
       '<ul id="ux-q-list" role="listbox" aria-label="Résultats de recherche"></ul>' +

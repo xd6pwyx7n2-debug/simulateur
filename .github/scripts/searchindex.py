@@ -163,7 +163,7 @@ def build():
         title = re.sub(r"\s*\|\s*SimuDroit\s*$", "", html.unescape(t.group(1)))
         path = os.path.dirname(rel)
         desc = html.unescape(d.group(1)) if d else ""
-        out.append([title, desc[:150], "/" + path + "/", typ(path), SYN.get(path, "")])
+        out.append([title, desc, "/" + path + "/", typ(path), SYN.get(path, "")])
     return out
 def main():
     data = json.dumps(build(), ensure_ascii=False, separators=(",", ":"))
