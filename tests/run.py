@@ -568,6 +568,39 @@ for _s in ("micro-entrepreneur", "tjm-freelance", "ati-independant"):
     if "simulateur-" + _s not in _a: fail("assistant : lien vers simulateur-%s absent de la réponse sur les indépendants" % _s)
 print("Contrôles statiques :", len(pages), "pages,", len(locs), "URL de sitemap")
 
+# Affiliation encadrée : emplacements uniquement sur les pages employeur/indépendant
+# autorisées, jamais sur les pages salarié sensibles, et aucune offre active
+# (aucune URL) dans assets/affiliation.js tant que le compte et le statut
+# d'encaissement ne sont pas confirmés.
+_AFFIL_PAGES = {"employeurs-rh/index.html", "independants/index.html",
+                "simulateur-micro-entrepreneur/index.html", "simulateur-tjm-freelance/index.html",
+                "simulateur-plafonds-micro-tva/index.html", "generateur-facture/index.html",
+                "generateur-devis/index.html", "ouvrir-un-commerce/index.html",
+                "simulateur-duerp-document-unique/index.html",
+                "simulateur-seuils-effectifs-entreprise/index.html",
+                "simulateur-suivi-conges-payes-equipe/index.html",
+                "simulateur-planning-roulement-equipe/index.html",
+                "simulateur-suivi-arrets-maladie-equipe/index.html"}
+for _f in pages:
+    _rel = os.path.relpath(_f, ROOT)
+    _s = open(_f, encoding="utf-8").read()
+    if "data-sd-pub" in _s and _rel not in _AFFIL_PAGES:
+        fail("affiliation : emplacement publicitaire sur une page non autorisée %s" % _rel)
+    if _rel in _AFFIL_PAGES and ("data-sd-pub" not in _s or "/assets/affiliation.js" not in _s
+                                 or "/assets/affiliation.css" not in _s):
+        fail("affiliation : emplacement ou assets manquants sur %s" % _rel)
+_affil_js = open(os.path.join(ROOT, "assets", "affiliation.js"), encoding="utf-8").read()
+if "http://" in _affil_js or "https://" in _affil_js:
+    fail("affiliation : une URL figure dans assets/affiliation.js alors qu'aucune offre ne doit être active sans validation")
+if "window.SD_AFFILIATION = {};" not in _affil_js:
+    fail("affiliation : la configuration des offres doit rester vide tant que l'activation n'est pas validée")
+_ml = open(os.path.join(ROOT, "mentions-legales", "index.html"), encoding="utf-8").read()
+if 'id="affiliation"' not in _ml or "Publicité — lien affilié" not in _ml:
+    fail("affiliation : section transparence absente des mentions légales")
+_cf = open(os.path.join(ROOT, "confidentialite", "index.html"), encoding="utf-8").read()
+if 'id="publicite-affiliation"' not in _cf or "data-sd-consent" not in _cf:
+    fail("affiliation : section cookies/consentement absente de la confidentialité")
+
 # ---------- 1bis. Date « Barèmes vérifiés le … » sur chaque simulateur ----------
 import datetime
 MOIS = {"janvier":1,"février":2,"mars":3,"avril":4,"mai":5,"juin":6,"juillet":7,"août":8,"septembre":9,"octobre":10,"novembre":11,"décembre":12}

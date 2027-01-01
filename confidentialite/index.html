@@ -38,7 +38,8 @@
 <link rel="stylesheet" href="/assets/theme.css">
 <script>try{var t=localStorage.getItem("sd-theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><script defer src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/fiche.css">
-<link rel="stylesheet" href="/assets/signature.css"></head>
+<link rel="stylesheet" href="/assets/signature.css">
+<link rel="stylesheet" href="/assets/affiliation.css"></head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 <header>
@@ -72,7 +73,7 @@
 <h2>Mesure d'audience</h2>
 <p>Le site utilise Cloudflare Web Analytics, un outil de mesure d'audience que Cloudflare décrit comme sans cookie et sans suivi des visiteurs individuels. Il fournit des statistiques agrégées : pages vues, provenance de la visite, type d'appareil, pays. Aucune donnée n'est revendue par SimuDroit.</p>
 <h2>Stockage local</h2>
-<p>Votre navigateur peut mémoriser votre choix de mode clair ou sombre (clé « sd-theme »). Pour vous éviter de ressaisir votre salaire d'un simulateur à l'autre, il le garde aussi le temps de l'onglet (stockage de session, effacé à la fermeture). Ces informations restent sur votre appareil et servent uniquement à l'affichage.</p>
+<p>Votre navigateur peut mémoriser votre choix de mode clair ou sombre (clé « sd-theme »). Pour vous éviter de ressaisir votre salaire d'un simulateur à l'autre, il le garde aussi le temps de l'onglet (stockage de session, effacé à la fermeture). Ces informations restent sur votre appareil et servent uniquement à l'affichage. Il en va de même de votre choix sur les liens affiliés (clé « sd-affiliation-consent », six mois), décrit dans la section publicité ci-dessous.</p>
 <p>Dans les modèles de lettres, une case facultative « Mémoriser mes informations sur cet appareil » enregistre vos saisies (nom, adresse, employeur, etc.) dans le stockage local de votre navigateur (clé « sd-lettres-v1 »), uniquement si vous la cochez. Rien n'est envoyé à un serveur, et le bouton « Effacer » supprime ces données.</p>
 <h2>Services tiers</h2>
 <ul>
@@ -81,8 +82,12 @@
 <li><strong>Formulaire de contact</strong> : les messages sont transmis par le service Web3Forms (États-Unis) puis reçus par l'éditeur. Seuls les champs que vous remplissez sont envoyés (message, page concernée et, si vous le souhaitez, votre adresse e-mail), utilisés uniquement pour traiter votre demande.</li>
 <li><strong>Liens externes</strong> : les sites officiels vers lesquels nous renvoyons (service-public.fr, urssaf.fr, francetravail.fr, ameli.fr…) ont leur propre politique de confidentialité.</li>
 </ul>
-<h2>Publicité</h2>
-<p>Le site ne diffuse pas de publicité à ce jour. Si cela change, cette page sera mise à jour avant toute activation et un moyen d'accepter ou de refuser les traceurs sera proposé.</p>
+<h2 id="publicite-affiliation">Publicité et liens affiliés</h2>
+<p>Le site ne diffuse pas de publicité à ce jour et aucun lien affilié n'est actif au 1er janvier 2027. Le mécanisme décrit ci-dessous est préparé à l'avance, en toute transparence, et cette page sera mise à jour avant toute activation, avec le nom des partenaires concernés. Les règles de financement du site sont détaillées dans les <a href="https://simudroit.fr/mentions-legales/#affiliation">mentions légales</a>.</p>
+<p>Si des encadrés « Publicité — lien affilié » sont un jour activés, ils ne paraîtront que sur les pages destinées aux employeurs, aux services RH et aux indépendants, jamais sur les pages salarié sensibles (rupture, licenciement, chômage, aides). Un lien affilié suivi peut déposer un cookie chez le partenaire ou la plateforme d'affiliation afin d'attribuer à SimuDroit une éventuelle commission, sans surcoût pour vous. Conformément à l'article 82 de la loi Informatique et Libertés et aux recommandations de la CNIL, ces traceurs d'affiliation ne sont pas exemptés de consentement : aucun lien suivi ne vous sera donc affiché, aucun cookie d'affiliation ne sera déposé et aucun script publicitaire tiers ne sera chargé avant votre choix explicite dans l'encadré. Refuser est aussi simple qu'accepter : en cas de refus, seul un lien direct sans suivi vous sera proposé quand il existe, et l'ensemble du site reste utilisable de la même façon.</p>
+<p>Votre choix est mémorisé six mois dans le stockage local de votre navigateur (clé « sd-affiliation-consent »), uniquement pour respecter ce choix ; il n'est transmis à aucun serveur. Vous pouvez le modifier ou l'effacer à tout moment ci-dessous, ou depuis le lien « Modifier mon choix » présent dans chaque encadré publicitaire.</p>
+<div data-sd-consent></div>
+<noscript><p>Sans JavaScript, aucun encadré publicitaire ne s'affiche et aucun traceur d'affiliation n'est déposé.</p></noscript>
 <h2>Vos droits</h2>
 <p>Conformément au règlement général sur la protection des données (RGPD) et à la loi Informatique et Libertés, vous disposez d'un droit d'accès, de rectification, d'effacement et d'opposition. SimuDroit ne conservant pas de données personnelles identifiantes, ces droits s'exercent surtout auprès des services tiers cités ci-dessus. Vous pouvez saisir la CNIL (cnil.fr) en cas de difficulté.</p>
 </article>
@@ -93,5 +98,6 @@
   <p>© 2026 SimuDroit</p>
   <p>Les résultats sont des estimations indicatives. Ils n'ont pas de valeur juridique et ne remplacent pas un calcul officiel ni l'avis d'un professionnel.</p>
 </footer>
+<script defer src="/assets/affiliation.js"></script>
 </body>
 </html>
