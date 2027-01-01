@@ -19,29 +19,37 @@ html[data-theme="dark"] .sit::after{border-color:#3a4055}
 @media (min-width:761px){.card h3,.card p{padding-right:114px}}
 
 /* Page simulateurs : famille selon la catégorie de la carte */
-.card[data-category="rupture"]::after,.card[data-category="employeur"]::after{background-image:url(/assets/illustrations/rupture.svg)}
+.card[data-category="rupture"]::after{background-image:url(/assets/illustrations/rupture.svg)}
+.card[data-category="employeur"]::after{background-image:url(/assets/illustrations/travail.svg)}
 .card[data-category="litiges"]::after{background-image:url(/assets/illustrations/litiges.svg)}
-.card[data-category="salaire"]::after,.card[data-category="independant"]::after{background-image:url(/assets/illustrations/salaire.svg)}
+.card[data-category="salaire"]::after{background-image:url(/assets/illustrations/salaire.svg)}
+.card[data-category="independant"]::after{background-image:url(/assets/illustrations/salaire-2.svg)}
 .card[data-category="chomage"]::after{background-image:url(/assets/illustrations/chomage.svg)}
-.card[data-category="conges"]::after{background-image:url(/assets/illustrations/famille.svg)}
+.card[data-category="conges"]::after{background-image:url(/assets/illustrations/calendrier.svg)}
 .card[data-category="retraite"]::after{background-image:url(/assets/illustrations/retraite.svg)}
-.card[data-category="budget"]::after{background-image:url(/assets/illustrations/impots.svg)}
+.card[data-category="budget"]::after{background-image:url(/assets/illustrations/euro.svg)}
 
 /* Accueil : cartes guides, famille selon l'adresse du guide */
-.card[href*="licenciement"]::after,.card[href*="rupture"]::after{background-image:url(/assets/illustrations/rupture.svg)}
+.card[href*="licenciement"]::after{background-image:url(/assets/illustrations/licenciement.svg)}
+.card[href*="rupture"]::after{background-image:url(/assets/illustrations/rupture-2.svg)}
 .card[href*="chomage"]::after{background-image:url(/assets/illustrations/chomage.svg)}
-.card[href*="precarite"]::after,.card[href*="maternite"]::after,.card[href*="arret-maladie"]::after{background-image:url(/assets/illustrations/famille.svg)}
+.card[href*="precarite"]::after{background-image:url(/assets/illustrations/travail.svg)}
+.card[href*="maternite"]::after{background-image:url(/assets/illustrations/famille-2.svg)}
+.card[href*="arret-maladie"]::after{background-image:url(/assets/illustrations/sante.svg)}
 
 /* --- Accueil : tuiles « Calculez en quelques clics » --- */
 .cat{position:relative;overflow:hidden;padding-right:112px!important}
 .cat::after{content:"";position:absolute;right:10px;top:50%;transform:translateY(-50%);
   width:88px;height:59px;border:1px solid #e3d9c2;border-radius:12px;
   background:#f6f1e6 center/cover no-repeat;pointer-events:none}
-.cat[href*="licenciement"]::after,.cat[href*="rupture"]::after,.cat[href*="preavis"]::after{background-image:url(/assets/illustrations/rupture.svg)}
+.cat[href*="licenciement"]::after{background-image:url(/assets/illustrations/licenciement.svg)}
+.cat[href*="rupture"]::after{background-image:url(/assets/illustrations/rupture.svg)}
+.cat[href*="preavis"]::after{background-image:url(/assets/illustrations/horloge.svg)}
 .cat[href*="chomage"]::after{background-image:url(/assets/illustrations/chomage.svg)}
-.cat[href*="brut-net"]::after,.cat[href*="smic"]::after{background-image:url(/assets/illustrations/salaire.svg)}
-.cat[href*="maladie"]::after{background-image:url(/assets/illustrations/aides.svg)}
-.cat[href*="conges"]::after{background-image:url(/assets/illustrations/famille.svg)}
+.cat[href*="brut-net"]::after{background-image:url(/assets/illustrations/salaire.svg)}
+.cat[href*="smic"]::after{background-image:url(/assets/illustrations/salaire-2.svg)}
+.cat[href*="maladie"]::after{background-image:url(/assets/illustrations/sante.svg)}
+.cat[href*="conges"]::after{background-image:url(/assets/illustrations/calendrier.svg)}
 /* même famille répétée dans la grille : miroir discret pour éviter l'effet tampon */
 .cat[href*="rupture"]::after,.cat[href*="smic"]::after{transform:translateY(-50%) scaleX(-1)}
 
@@ -50,7 +58,10 @@ html[data-theme="dark"] .sit::after{border-color:#3a4055}
 .sit::after{content:"";position:absolute;right:12px;top:50%;transform:translateY(-50%);
   width:72px;height:48px;border:1px solid #e3d9c2;border-radius:11px;
   background:#f6f1e6 center/cover no-repeat;pointer-events:none}
-.sit[href="/parcours/"]::after,.sit[href*="independants"]::after,.sit[href*="employeurs"]::after,.sit[href*="reconversion"]::after{background-image:url(/assets/illustrations/rupture.svg)}
+.sit[href="/parcours/"]::after{background-image:url(/assets/illustrations/parcours.svg)}
+.sit[href*="independants"]::after{background-image:url(/assets/illustrations/travail.svg)}
+.sit[href*="employeurs"]::after{background-image:url(/assets/illustrations/document.svg)}
+.sit[href*="reconversion"]::after{background-image:url(/assets/illustrations/bouclier.svg)}
 .sit[href*="brut-net"]::after{background-image:url(/assets/illustrations/salaire.svg)}
 .sit[href="/aides/"]::after{background-image:url(/assets/illustrations/aides.svg)}
 .sit[href*="retraite"]::after{background-image:url(/assets/illustrations/retraite.svg)}
@@ -58,8 +69,8 @@ html[data-theme="dark"] .sit::after{border-color:#3a4055}
 .sit[href*="lettres"]::after{background-image:url(/assets/illustrations/lettres.svg)}
 .sit[href*="epargne"]::after{background-image:url(/assets/illustrations/epargne.svg)}
 .sit[href*="generateur-cv"]::after{background-image:url(/assets/illustrations/cv.svg)}
-.sit[href*="black-friday"]::after{background-image:url(/assets/illustrations/litiges.svg)}
-.sit[href*="ce-qui-change"]::after{background-image:url(/assets/illustrations/impots.svg)}
+.sit[href*="black-friday"]::after{background-image:url(/assets/illustrations/euro.svg)}
+.sit[href*="ce-qui-change"]::after{background-image:url(/assets/illustrations/calendrier.svg)}
 
 /* --- Accueil : héros illustré à toutes les tailles ---
    Grand écran : deux vignettes qui encadrent le titre.
@@ -100,4 +111,18 @@ html[data-theme="dark"] .sit::after{border-color:#3a4055}
   .sit{padding-right:86px!important}
   .sit::after{width:62px;height:41px;right:10px}
   .hero.hero-simple::before,.hero.hero-simple::after{margin-top:20px;border-radius:13px}
+}
+
+/* --- v3 Accueil : vignette d'en-tête de section (catégories, guides
+   populaires, boîte à outils), en élément flex à droite du titre --- */
+.section-head::after{content:"";flex:0 0 auto;width:132px;height:88px;align-self:center;
+  border:1.5px solid #d8c9a3;border-radius:14px;background:#f6f1e6 center/cover no-repeat;
+  box-shadow:0 8px 20px rgba(27,31,42,.10);pointer-events:none;
+  background-image:url(/assets/illustrations/travail.svg)}
+#une .section-head::after{background-image:url(/assets/illustrations/calendrier.svg)}
+#guides .section-head::after{background-image:url(/assets/illustrations/document.svg)}
+#simulateurs .section-head::after{background-image:url(/assets/illustrations/calculatrice.svg)}
+html[data-theme="dark"] .section-head::after{border-color:#3a4055}
+@media(max-width:760px){
+  .section-head::after{width:92px;height:61px;border-radius:11px;align-self:flex-start}
 }

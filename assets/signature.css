@@ -965,3 +965,177 @@ html[data-theme="dark"] .ad-card::after{border-color:#3a4055}
   .ad-card::after{width:54px;height:36px;right:12px;top:12px}
   .ad-card h3,.ad-card .ad-tags{padding-right:66px}
 }
+
+/* --- Illustrations v3 : corps de page (guides, aides, hubs, simulateurs,
+   comparateur, intégrer, listes, 404, accueil). Même grammaire que v1/v2 :
+   crème #f6f1e6, brique #c8321e, encre #1b1f2a, bordures sable, respiration.
+   Décoratif uniquement (alt vide, aria-hidden, fonds CSS), sombre lisible,
+   aucune animation ajoutée, mobile sans débordement. --- */
+/* Bandeau avant une section clé (posé par theme.js, 3 max par page) */
+.sd-band{display:block;width:100%;height:118px;object-fit:cover;object-position:76% center;
+  border:1.5px solid #d8c9a3;border-radius:16px;background:#f6f1e6;
+  box-shadow:0 8px 22px rgba(27,31,42,.10);margin:34px 0 18px;pointer-events:none}
+.sd-band-404{height:150px;margin:22px 0 26px}
+/* Vignette dans l'encadré « À retenir » */
+.sd-note-illus{float:right;width:132px;height:88px;object-fit:cover;margin:2px 0 8px 16px;
+  border:1px solid #e3d9c2;border-radius:12px;background:#f6f1e6;pointer-events:none}
+p.note:has(>.sd-note-illus)::after{content:"";display:block;clear:both}
+/* Vignette graphique dans la zone résultat (panneau encre des simulateurs) */
+.result{position:relative}
+.sd-result-illus{position:absolute;right:18px;top:18px;width:118px;height:79px;object-fit:cover;
+  border:1.5px solid #d8c9a3;border-radius:13px;background:#f6f1e6;pointer-events:none;
+  box-shadow:0 8px 20px rgba(0,0,0,.28)}
+.result:has(>.sd-result-illus){padding-right:154px!important}
+/* Comparateur : les 3 options illustrées (ordre fixe des cartes générées) */
+#calcul .cmp>div{overflow:hidden}
+#calcul .cmp>div::before{content:"";display:block;height:96px;margin:-16px -16px 14px;
+  background:#f6f1e6 center/contain no-repeat;border-bottom:1px solid #e3d9c2;pointer-events:none}
+#calcul .cmp>div:nth-child(1)::before{background-image:url(/assets/illustrations/demission.svg)}
+#calcul .cmp>div:nth-child(2)::before{background-image:url(/assets/illustrations/rupture.svg)}
+#calcul .cmp>div:nth-child(3)::before{background-image:url(/assets/illustrations/licenciement.svg)}
+/* Comparateur, état vide : les 3 motifs en frise, en attendant la saisie */
+#calcul .cmp:empty::before{content:"";display:block;height:104px;border:1.5px solid #d8c9a3;border-radius:16px;
+  background:url(/assets/illustrations/demission.svg) left center/33.4% 100% no-repeat,
+             url(/assets/illustrations/rupture.svg) center/33.4% 100% no-repeat,
+             url(/assets/illustrations/licenciement.svg) right center/33.4% 100% no-repeat,#f6f1e6;
+  pointer-events:none}
+/* Aides : vignette de section à droite du titre (sans hauteur ajoutée) */
+.ad-sec>h2{position:relative;padding-right:104px}
+.ad-sec>h2::after{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);
+  width:88px;height:59px;border:1px solid #e3d9c2;border-radius:12px;
+  background:#f6f1e6 center/cover no-repeat;pointer-events:none}
+#famille>h2::after{background-image:url(/assets/illustrations/famille-2.svg)}
+#logement>h2::after{background-image:url(/assets/illustrations/maison.svg)}
+#sante>h2::after{background-image:url(/assets/illustrations/sante.svg)}
+#emploi>h2::after{background-image:url(/assets/illustrations/travail.svg)}
+#handicap>h2::after{background-image:url(/assets/illustrations/aides-2.svg)}
+#jeunes>h2::after{background-image:url(/assets/illustrations/cv.svg)}
+#retraite>h2::after{background-image:url(/assets/illustrations/retraite-2.svg)}
+#energie>h2::after{background-image:url(/assets/illustrations/logement-2.svg)}
+/* Hubs : vignette en bas à droite des cartes « à savoir » / sections */
+main .sd-know-grid .sd-know-card{padding-bottom:66px!important}
+main .sd-know-card::after{content:"";position:absolute;right:14px;bottom:12px;width:72px;height:48px;
+  border:1px solid #e3d9c2;border-radius:11px;background:#f6f1e6 center/cover no-repeat;pointer-events:none;
+  background-image:url(/assets/illustrations/document.svg)}
+main .sd-know-card:has(a[href*="retraite"])::after{background-image:url(/assets/illustrations/retraite-2.svg)}
+main .sd-know-card:has(a[href*="epargne"],a[href*="livret"],a[href*="budget"])::after{background-image:url(/assets/illustrations/euro.svg)}
+main .sd-know-card:has(a[href*="litige"],a[href*="prud"])::after{background-image:url(/assets/illustrations/litiges.svg)}
+main .sd-know-card:has(a[href*="licenciement"])::after{background-image:url(/assets/illustrations/licenciement.svg)}
+main .sd-know-card:has(a[href*="demission"])::after{background-image:url(/assets/illustrations/demission.svg)}
+main .sd-know-card:has(a[href*="rupture"])::after{background-image:url(/assets/illustrations/rupture-2.svg)}
+main .sd-know-card:has(a[href*="chomage"])::after{background-image:url(/assets/illustrations/chomage-2.svg)}
+main .sd-know-card:has(a[href*="salaire"],a[href*="smic"],a[href*="brut"])::after{background-image:url(/assets/illustrations/salaire-2.svg)}
+main .sd-know-card:has(a[href*="impot"],a[href*="tva"],a[href*="micro"])::after{background-image:url(/assets/illustrations/impots-2.svg)}
+main .sd-know-card:has(a[href*="logement"],a[href*="apl"],a[href*="loyer"])::after{background-image:url(/assets/illustrations/maison.svg)}
+main .sd-know-card:has(a[href*="famille"],a[href*="maternite"],a[href*="enfant"])::after{background-image:url(/assets/illustrations/famille-2.svg)}
+main .sd-know-card:has(a[href*="maladie"],a[href*="sante"])::after{background-image:url(/assets/illustrations/sante.svg)}
+main .sd-know-card:has(a[href*="lettre"])::after{background-image:url(/assets/illustrations/lettres.svg)}
+main .sd-know-card:has(a[href*="cv"],a[href*="candidature"])::after{background-image:url(/assets/illustrations/cv.svg)}
+main .sd-know-card:has(a[href*="conge"],a[href*="delai"],a[href*="preavis"])::after{background-image:url(/assets/illustrations/calendrier.svg)}
+/* Listes : lettres et reconversion, vignette à droite sans hauteur ajoutée */
+.lt-card{position:relative;overflow:hidden;padding-right:92px}
+.lt-card::after{content:"";position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  width:66px;height:44px;border:1px solid #e3d9c2;border-radius:10px;
+  background:#f6f1e6 center/cover no-repeat;pointer-events:none;background-image:url(/assets/illustrations/lettres.svg)}
+.lt-cards .lt-card:nth-child(3n+2)::after{background-image:url(/assets/illustrations/document.svg)}
+.lt-cards .lt-card:nth-child(3n)::after{background-image:url(/assets/illustrations/demission.svg)}
+.rc-card{position:relative;overflow:hidden;padding-right:88px}
+.rc-card::after{content:"";position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  width:62px;height:41px;border:1px solid #e3d9c2;border-radius:10px;
+  background:#f6f1e6 center/cover no-repeat;pointer-events:none;background-image:url(/assets/illustrations/parcours.svg)}
+.rc-pick .rc-card:nth-child(2)::after{background-image:url(/assets/illustrations/travail.svg)}
+.rc-pick .rc-card:nth-child(3)::after{background-image:url(/assets/illustrations/cv.svg)}
+.rc-pick .rc-card:nth-child(4)::after{background-image:url(/assets/illustrations/euro.svg)}
+.rc-pick .rc-card:nth-child(5)::after{background-image:url(/assets/illustrations/document.svg)}
+.rc-pick .rc-card:nth-child(6)::after{background-image:url(/assets/illustrations/bouclier.svg)}
+.mt-c{position:relative;overflow:hidden;padding-right:88px}
+.mt-c::after{content:"";position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  width:62px;height:41px;border:1px solid #e3d9c2;border-radius:10px;
+  background:#f6f1e6 center/cover no-repeat;pointer-events:none;background-image:url(/assets/illustrations/travail.svg)}
+.mt-c[href*="infirmier"]::after,.mt-c[href*="sante"]::after{background-image:url(/assets/illustrations/sante.svg)}
+/* Accueil : frise confiance/sources avant le pied de page (posée par theme.js) */
+.sd-frise{display:flex;justify-content:center;gap:18px;padding:8px 20px 44px;background:#f6f1e6}
+.sd-frise img{width:min(240px,29vw);height:auto;aspect-ratio:240/160;object-fit:cover;
+  border:1.5px solid #d8c9a3;border-radius:16px;background:#f6f1e6;box-shadow:0 10px 26px rgba(27,31,42,.13);pointer-events:none}
+.sd-frise img:nth-child(1){transform:rotate(-2deg)}
+.sd-frise img:nth-child(3){transform:rotate(2deg)}
+@media(prefers-reduced-motion:reduce){.sd-frise img{transform:none}}
+/* Sombre : bordures adaptées, fonds crème des motifs conservés (lisibles) */
+html[data-theme="dark"] .sd-band,html[data-theme="dark"] .sd-note-illus,
+html[data-theme="dark"] .ad-sec>h2::after,html[data-theme="dark"] main .sd-know-card::after,
+html[data-theme="dark"] .lt-card::after,html[data-theme="dark"] .rc-card::after,
+html[data-theme="dark"] .mt-c::after,html[data-theme="dark"] .sd-frise img{border-color:#3a4055}
+html[data-theme="dark"] .sd-frise{background:transparent}
+@media(max-width:760px){
+  .sd-band{height:88px;border-radius:14px;margin:26px 0 14px}
+  .sd-band-404{height:110px}
+  .sd-note-illus{width:92px;height:61px;margin-left:12px;border-radius:10px}
+  .sd-result-illus{right:12px;top:12px;width:82px;height:55px;border-radius:10px}
+  .result:has(>.sd-result-illus){padding-right:106px!important}
+  #calcul .cmp>div::before{height:78px}
+  #calcul .cmp:empty::before{height:82px}
+  .ad-sec>h2{padding-right:76px}
+  .ad-sec>h2::after{width:62px;height:41px;border-radius:10px}
+  main .sd-know-grid .sd-know-card{padding-bottom:60px!important}
+  main .sd-know-card::after{width:62px;height:41px;right:12px;bottom:10px}
+  .lt-card{padding-right:70px}.lt-card::after{width:50px;height:33px;right:9px}
+  .rc-card,.mt-c{padding-right:78px}
+  .rc-card::after,.mt-c::after{width:54px;height:36px;right:10px}
+  .sd-frise{gap:10px;padding-bottom:34px}
+  .sd-frise img{border-radius:12px}
+}
+
+/* --- Menu déroulant v3 : icônes pleines maison (crème/menthe/corail/jaune/
+   brique, trait encre), tuile crème unique, burger brique, états nets --- */
+@media(max-width:1060px){
+  .sd-open .sd-mi{flex:0 0 44px;width:44px;height:44px;border:1.5px solid #e3d9c2;border-radius:13px;
+    background:#f6f1e6;color:#1b1f2a;box-shadow:0 4px 12px rgba(27,31,42,.08);
+    transition:transform .18s ease,border-color .18s ease}
+  .sd-open>a:nth-child(n) .sd-mi{background:#f6f1e6}
+  .sd-open .sd-mi svg{width:27px;height:27px}
+  header.sd-menu-on nav.sd-open>a:not(.cta-link){gap:13px;padding:7px 10px!important;border-radius:13px!important}
+  header.sd-menu-on nav.sd-open>a:not(.cta-link):hover,
+  header.sd-menu-on nav.sd-open>a:not(.cta-link):focus-visible{background:#fdf6e0!important}
+  header.sd-menu-on nav.sd-open>a:not(.cta-link):hover .sd-mi{transform:translateY(-1px) rotate(-2deg);border-color:#c8321e}
+  header.sd-menu-on nav.sd-open>a:not(.cta-link):focus-visible{outline:3px solid #c8321e;outline-offset:-3px}
+  .sd-open>a.sd-cur{background:#fdf6e0!important;box-shadow:inset 4px 0 0 #c8321e}
+  .sd-open>a.sd-cur .sd-mi{border-color:#c8321e}
+  .sd-open .sd-chips a{border:1.5px solid #e3d9c2!important;background:#f6f1e6!important}
+  .sd-open .sd-chips a:hover,.sd-open .sd-chips a:focus-visible{border-color:#c8321e!important;background:#fdf6e0!important;color:#a32616!important}
+  .sd-open .sd-chips a:focus-visible{outline:3px solid #c8321e;outline-offset:2px}
+  /* Burger : trois barres encre, celle du milieu brique et plus courte */
+  .sd-menu-on .sd-burger{border:1.5px solid #e3d9c2;border-radius:13px;background:#fffdf8}
+  .sd-menu-on .sd-burger:hover{border-color:#c8321e}
+  .sd-menu-on .sd-burger:focus-visible{outline:3px solid #c8321e;outline-offset:2px}
+  .sd-burger-i{width:15px;height:2.5px;background:#c8321e;box-shadow:none;transition:background .18s ease}
+  .sd-burger-i::before,.sd-burger-i::after{content:"";position:absolute;left:0;height:2.5px;border-radius:2px;
+    background:currentColor;transition:transform .22s ease,top .22s ease,width .22s ease}
+  .sd-burger-i::before{top:-6.5px;width:19px}
+  .sd-burger-i::after{top:6.5px;width:12px}
+  .sd-menu-on .sd-burger.on{background:#1b1f2a;border-color:#1b1f2a;color:#f6f1e6}
+  .sd-burger.on .sd-burger-i{background:transparent}
+  .sd-burger.on .sd-burger-i::before{top:0;width:19px;transform:rotate(45deg)}
+  .sd-burger.on .sd-burger-i::after{top:0;width:19px;transform:rotate(-45deg)}
+  html[data-theme="dark"] .sd-open>a:nth-child(n) .sd-mi{background:#f6f1e6;border-color:#3a4055}
+  html[data-theme="dark"] header.sd-menu-on nav.sd-open>a:not(.cta-link):hover,
+  html[data-theme="dark"] header.sd-menu-on nav.sd-open>a:not(.cta-link):focus-visible{background:rgba(246,241,230,.10)!important}
+  html[data-theme="dark"] .sd-open>a.sd-cur{background:rgba(246,241,230,.10)!important}
+  html[data-theme="dark"] .sd-open .sd-chips a{background:transparent!important;border-color:#3a4055!important;color:#f6f1e6!important}
+  html[data-theme="dark"] .sd-menu-on .sd-burger{background:#232838;border-color:#3a4055;color:#f6f1e6}
+}
+@media(prefers-reduced-motion:reduce){
+  .sd-open .sd-mi,.sd-burger-i,.sd-burger-i::before,.sd-burger-i::after{transition:none}
+  header.sd-menu-on nav.sd-open>a:not(.cta-link):hover .sd-mi{transform:none}
+}
+/* Navigation desktop : focus net, page courante soulignée brique */
+header nav a:focus-visible,.nav-links a:focus-visible,.header-nav a:focus-visible{
+  outline:3px solid #c8321e;outline-offset:2px;border-radius:99px}
+header nav a.sd-cur{box-shadow:inset 0 -3px 0 #c8321e}
+/* Comparateur, avant calcul : frise des 3 options (posée par theme.js,
+   masquée dès que le résultat s'affiche) */
+.sd-cmp-vide{display:flex;gap:12px;margin:18px 0 4px}
+.sd-cmp-vide img{flex:1 1 0;min-width:0;height:96px;object-fit:contain;border:1.5px solid #d8c9a3;
+  border-radius:14px;background:#f6f1e6;pointer-events:none}
+.sd-cmp-vide:has(+.result.visible){display:none}
+html[data-theme="dark"] .sd-cmp-vide img{border-color:#3a4055}
+@media(max-width:760px){.sd-cmp-vide{gap:8px}.sd-cmp-vide img{height:70px;border-radius:11px}}
