@@ -502,7 +502,7 @@
     if(nf!==null){var e=P.r2(nf-r.netAvantImpot);parts.push(Math.abs(e)<=1?"net cohérent":"net : écart de "+eur(Math.abs(e))+(e>0?" en plus":" en moins")+" sur votre fiche")}
     $("verdict").textContent=parts.length?parts.join(" ; "):"Saisissez des montants de votre fiche pour comparer";
     if((cf!==null&&Math.abs(cf-r.total)>1)||(nf!==null&&Math.abs(nf-r.netAvantImpot)>1))notes.push("Un écart n'est pas forcément une erreur : mutuelle, prévoyance, statut cadre, exonérations (heures supplémentaires) ou taux propres à votre entreprise ne sont pas recalculés. Repérez la ligne qui diffère et demandez-en la justification à votre employeur.");
-    if(b>4005)notes.push("Votre salaire dépasse le plafond mensuel de la Sécurité sociale (4 005 €) : les tranches 2 de la retraite complémentaire et la contribution d'équilibre technique sont incluses.");
+    if(b>4075)notes.push("Votre salaire dépasse le plafond mensuel de la Sécurité sociale (4 075 €) : les tranches 2 de la retraite complémentaire et la contribution d'équilibre technique sont incluses.");
     notes.push("Estimation indicative pour un salarié non cadre du régime général. Le prélèvement à la source est estimé en appliquant le taux au net imposable, sans tenir compte des retenues particulières.");
     $("notes").innerHTML=notes.map(function(n){return "<p style=\"margin:0 0 8px\">"+n+"</p>"}).join("");
     $("result").classList.add("visible");
