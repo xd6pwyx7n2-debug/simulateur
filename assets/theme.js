@@ -47,14 +47,14 @@
     b.innerHTML='<span class="sd-burger-i" aria-hidden="true"></span><span>Menu</span>';
     nav.parentNode.insertBefore(b,nav);h.classList.add("sd-menu-on");
     /* Panneau enrichi : icône colorée, courte description, accès rapides, bouton d'action */
-    var IC={"simulateurs":'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h1M12 12h1M16 12h0M8 16h1M12 16h4"/>',"assistant":'<path d="M4 5h16v11H9l-5 4z"/>',"independants":'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/>',"modeles-de-lettres":'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',"guides":'<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/>',"aides":'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.500-7 10-7 10z"/>',"fiches-revision":'<rect x="4" y="6" width="13" height="14" rx="2"/><path d="M8 3h11a1 1 0 0 1 1 1v13"/>',"actualites":'<path d="M5 20V10M12 20V4M19 20v-7"/>',"metiers":'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',"faq":'<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.700.400-1 .900-1 1.700M12 17h.01"/>',"epargne":'<path d="M4 20V4M4 20h16M7 16l4-4 3 3 5-6"/>',"recherche":'<circle cx="11" cy="11" r="6"/><path d="m20 20-4.500-4.500"/>'};
+    var IC={"simulateurs":'<rect x="5" y="2.5" width="14" height="19" rx="3" fill="#cfe3d6"/><rect x="8" y="5.5" width="8" height="4" rx="1.2" fill="#fffdf8"/><circle cx="8.6" cy="13" r="1.15" fill="#1b1f2a" stroke="none"/><circle cx="12" cy="13" r="1.15" fill="#1b1f2a" stroke="none"/><circle cx="15.4" cy="13" r="1.15" fill="#f2c94c"/><circle cx="8.6" cy="17.2" r="1.15" fill="#1b1f2a" stroke="none"/><circle cx="12" cy="17.2" r="1.15" fill="#78dfc1"/><circle cx="15.4" cy="17.2" r="1.15" fill="#c8321e"/>',"assistant":'<path d="M4 4.5h16a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 16.5h-9.5L5 21v-4.5H4A1.5 1.5 0 0 1 2.5 15V6A1.5 1.5 0 0 1 4 4.5z" fill="#fbe3e0"/><circle cx="8" cy="10.5" r="1.3" fill="#c8321e" stroke="none"/><circle cx="12" cy="10.5" r="1.3" fill="#1b1f2a" stroke="none"/><circle cx="16" cy="10.5" r="1.3" fill="#1f5f4a" stroke="none"/>',"independants":'<path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7" fill="none"/><rect x="2.5" y="7" width="19" height="13.5" rx="3" fill="#cfe3d6"/><path d="M2.5 12.5h19" fill="none"/><rect x="9.5" y="10.8" width="5" height="3.6" rx="1.2" fill="#f2c94c"/>',"modeles-de-lettres":'<rect x="2.5" y="5" width="19" height="14.5" rx="2.5" fill="#fffdf8"/><path d="M3.5 6.5 12 13l8.5-6.5" fill="none"/><path d="M2.5 17.5 9 12M21.5 17.5 15 12" fill="none" opacity=".45"/>',"guides":'<path d="M6 3.5h11A1.5 1.5 0 0 1 18.5 5v15.5H7A2.5 2.5 0 0 1 4.5 18V5A1.5 1.5 0 0 1 6 3.5z" fill="#78dfc1"/><path d="M4.5 18A2.5 2.5 0 0 1 7 15.5h11.5v5H7A2.5 2.5 0 0 1 4.5 18z" fill="#fffdf8"/><path d="M14 3.5v6l-2-1.6L10 9.5v-6" fill="#c8321e"/>',"aides":'<path d="M12 20.5S4 15.6 4 9.9A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.9c0 5.7-8 10.6-8 10.6z" fill="#ff795f"/><path d="M7.5 10.2c.4-1.6 1.6-2.6 3.2-2.7" fill="none" stroke="#fffdf8"/>',"fiches-revision":'<rect x="7" y="3" width="13.5" height="15" rx="2.5" fill="#f2c94c"/><rect x="3.5" y="6" width="13.5" height="15" rx="2.5" fill="#fffdf8"/><path d="M6.8 10.5h7M6.8 14h7M6.8 17.5h4.5" fill="none" opacity=".55"/>',"actualites":'<path d="M3.5 20.5h17" fill="none"/><rect x="5" y="12" width="3.6" height="8" rx="1" fill="#cfe3d6"/><rect x="10.2" y="7" width="3.6" height="13" rx="1" fill="#78dfc1"/><rect x="15.4" y="3.5" width="3.6" height="16.5" rx="1" fill="#c8321e"/>',"metiers":'<circle cx="12" cy="7.5" r="3.8" fill="#f2c94c"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0z" fill="#78dfc1"/>',"faq":'<path d="M4 4.5h16a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 16.5h-9.5L5 21v-4.5H4A1.5 1.5 0 0 1 2.5 15V6A1.5 1.5 0 0 1 4 4.5z" fill="#fffdf8"/><path d="M9.8 9.2a2.3 2.3 0 1 1 3.2 2.1c-.6.35-1 .8-1 1.6" fill="none" stroke="#c8321e"/><circle cx="12" cy="15.8" r="1.15" fill="#c8321e" stroke="none"/>',"epargne":'<path d="M12 9V5.5" fill="none" stroke="#1f5f4a"/><path d="M12 5.5C9.8 5.8 8.6 4.4 8.5 2.5c2 .1 3.3 1.2 3.5 3z" fill="#78dfc1"/><path d="M12 5.5c2.2.3 3.4-1.1 3.5-3-2 .1-3.3 1.2-3.5 3z" fill="#cfe3d6"/><path d="M5.5 9h13l-1.2 10A2 2 0 0 1 15.3 21H8.7a2 2 0 0 1-2-2z" fill="#fffdf8"/><path d="M6.3 14.5h11.4l-.4 4.5A2 2 0 0 1 15.3 21H8.7a2 2 0 0 1-2-2z" fill="#78dfc1" opacity=".75"/><rect x="4" y="7.5" width="16" height="2.6" rx="1.3" fill="#c8321e"/>',"recherche":'<circle cx="10.5" cy="10.5" r="6.5" fill="#cfe3d6"/><path d="M8 8.2a3.4 3.4 0 0 1 2.4-1.7" fill="none" stroke="#fffdf8"/><path d="m15.5 15.5 5 5" fill="none" stroke="#c8321e" stroke-width="3"/>'};
     var DS={"simulateurs":"Salaire, chômage, congés, retraite","assistant":"Décrivez votre cas, on vous guide","independants":"Micro-entreprise, TVA, protection","modeles-de-lettres":"Démission, litige, réclamation","guides":"Pas à pas, sources officielles","aides":"RSA, prime d'activité, APL","fiches-revision":"Réviser le droit en 5 minutes","actualites":"SMIC, plafonds, taux en vigueur","metiers":"Salaires et règles par métier","faq":"Les réponses rapides","epargne":"Livret A, assurance-vie, PER, budget","recherche":"Trouver une page ou un outil"};
     var cur=location.pathname.replace(/\/index\.html$/,"/");
     [].forEach.call(nav.querySelectorAll("a:not(.cta-link)"),function(a){
       if(a.querySelector(".sd-mi"))return;
       var raw=a.getAttribute("href")||"",k=raw.indexOf("#recherche")>-1?"recherche":raw.replace(/^https?:\/\/[^\/]+/,"").replace(/^\/|\/$/g,"").split("/")[0].replace(/^simulateur-.*/,"simulateurs");
       var lab=a.textContent.trim();
-      a.innerHTML='<span class="sd-mi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(IC[k]||IC.guides)+'</svg></span><span class="sd-mt"'+(DS[k]?' data-d="'+DS[k]+'"':'')+'>'+lab+'</span>';
+      a.innerHTML='<span class="sd-mi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+(IC[k]||IC.guides)+'</svg></span><span class="sd-mt"'+(DS[k]?' data-d="'+DS[k]+'"':'')+'>'+lab+'</span>';
       if(k&&k!=="recherche"&&cur.indexOf("/"+k+"/")===0)a.classList.add("sd-cur");
     });
     var last=nav.querySelector("a.cta-link"),row=document.createElement("div");row.className="sd-chips";
@@ -464,6 +464,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     for(var i=0;i<regles.length;i++){if(regles[i][1].test(slug))return regles[i][0];}
     return "aides";
   }
+  window.__sdFamille=famille; /* réutilisée par les illustrations v3 ci-dessous */
   function go(){
     try{
       var path=location.pathname;
@@ -486,6 +487,109 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
         img.srcset="/assets/illustrations/"+fam+".svg 240w,/assets/illustrations/"+fam+"-bandeau.svg 960w";
         img.sizes="(max-width:760px) 100vw,176px";
         hero.appendChild(img);
+      }
+    }catch(e){}
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
+})();
+
+/* Illustrations v3 (2027-01-01) : le corps des pages aussi, pas seulement les
+   en-têtes. Bandeaux décoratifs avant les sections clés (FAQ, sources, étapes,
+   délais, calcul…), vignette dans l'encadré « À retenir », vignette graphique
+   dans la zone résultat des simulateurs, frise confiance en bas d'accueil,
+   loupe sur la 404. Purement décoratif : alt vide, aria-hidden, lazy, tailles
+   fixes (styles .sd-band/.sd-note-illus/.sd-result-illus/.sd-frise dans
+   signature.css). Plafond : 3 bandeaux par page, espacés, jamais dans le
+   formulaire ni collés à l'en-tête illustré. */
+(function(){
+  var VARIANTES={rupture:"rupture-2",salaire:"salaire-2",famille:"famille-2",
+    retraite:"retraite-2",chomage:"chomage-2",impots:"impots-2",aides:"aides-2",
+    logement:"maison",epargne:"euro",litiges:"document",cv:"document",lettres:"document"};
+  function motifSection(t){
+    t=t.toLowerCase();
+    if(/questions fréquentes|faq|questions/.test(t))return "question";
+    if(/sources|textes de référence|d'où viennent|règles|méthode/.test(t))return "bouclier";
+    if(/checklist|étapes|démarche|comment faire|comment demander|comment réagir|procédure|parcours/.test(t))return "parcours";
+    if(/délai|date|calendrier|échéance|quand|durée|préavis/.test(t))return "calendrier";
+    if(/exemple/.test(t))return "euro";
+    if(/calcul|montant|combien|barème|taux/.test(t))return "calculatrice";
+    if(/lettre|document|dossier|pièces|justificatif|codes à copier/.test(t))return "document";
+    if(/attention|à savoir|risque|vigilance/.test(t))return "horloge";
+    if(/pourquoi|confiance|garantie/.test(t))return "bouclier";
+    if(/aperçu|résultat|compar/.test(t))return "graphique";
+    if(/voir aussi|aller plus loin|ensuite|utiliser le simulateur|autres/.test(t))return "parcours";
+    return null;
+  }
+  function img(cls,src,w,h){
+    var i=document.createElement("img");
+    i.className=cls;i.alt="";i.setAttribute("aria-hidden","true");
+    i.width=w;i.height=h;i.loading="lazy";i.decoding="async";i.src=src;
+    return i;
+  }
+  function go(){
+    try{
+      var path=location.pathname;
+      var slug=path.replace(/^\/|\/$/g,"");
+      var fam=(window.__sdFamille||function(){return "aides";})(slug);
+      var main=document.querySelector("main")||document.body;
+      /* 404 : loupe en bandeau sous l'intro */
+      if(/404/.test(path)){
+        var intro=main.querySelector(".intro")||main.querySelector("h1");
+        if(intro)intro.after(img("sd-band sd-band-404","/assets/illustrations/loupe-bandeau.svg",960,190));
+        return;
+      }
+      /* Accueil : frise confiance/sources avant le pied de page */
+      if(path==="/"){
+        var foot=document.querySelector("footer");
+        if(foot&&!document.querySelector(".sd-frise")){
+          var fr=document.createElement("div");
+          fr.className="sd-frise";fr.setAttribute("aria-hidden","true");
+          ["bouclier","document","calculatrice"].forEach(function(m){
+            fr.appendChild(img("sd-v3","/assets/illustrations/"+m+".svg",240,160));
+          });
+          foot.before(fr);
+        }
+        return;
+      }
+      if(path==="/simulateurs/"||path==="/guides/"||path==="/aides/")return; /* listes : cartes déjà illustrées, hauteurs comptées */
+      /* Encadré « À retenir » : vignette de la famille, variante si elle existe */
+      var notes=main.querySelectorAll("p.note");
+      for(var n=0;n<notes.length;n++){
+        if(/à retenir/i.test(notes[n].textContent)&&!notes[n].querySelector(".sd-note-illus")){
+          var m=VARIANTES[fam]||fam;
+          notes[n].prepend(img("sd-note-illus","/assets/illustrations/"+m+".svg",240,160));
+          break;
+        }
+      }
+      /* Comparateur avant calcul : frise démission/rupture/licenciement */
+      var cmp=main.querySelector("#cmp");
+      if(cmp&&!main.querySelector(".sd-cmp-vide")){
+        var fr2=document.createElement("div");
+        fr2.className="sd-cmp-vide";fr2.setAttribute("aria-hidden","true");
+        ["demission","rupture","licenciement"].forEach(function(m){
+          fr2.appendChild(img("sd-v3","/assets/illustrations/"+m+".svg",240,160));
+        });
+        cmp.closest(".result").before(fr2);
+      }
+      /* Zone résultat des simulateurs : graphique discret, hors comparateur */
+      var res=main.querySelector(".calculator .result")||main.querySelector(".result");
+      if(res&&!res.querySelector("#cmp")&&!res.querySelector(".sd-result-illus")){
+        res.prepend(img("sd-result-illus","/assets/illustrations/graphique.svg",240,160));
+      }
+      /* Bandeaux de sections clés, 3 maximum, espacés d'au moins 850 px */
+      var h2s=main.querySelectorAll("h2"),poses=0,dernierY=-1e9;
+      for(var i=0;i<h2s.length&&poses<3;i++){
+        var h=h2s[i];
+        if(h.closest(".fiche-hero,section.hero,.calculator,footer,nav,.sd-explore"))continue;
+        var motif=motifSection(h.textContent||"");
+        if(!motif)continue;
+        var y=h.getBoundingClientRect().top+window.scrollY;
+        if(y<620&&motif!=="question"&&motif!=="bouclier")continue; /* trop près de l'en-tête illustré */
+        if(y-dernierY<850)continue;
+        var band=img("sd-band sd-band-"+motif,"/assets/illustrations/"+motif+"-bandeau.svg",960,190);
+        /* mobile : sections pliées en details>summary (flex) — bandeau avant le pli */
+        var pli=h.closest("summary")?h.closest("details"):null;
+        (pli||h).before(band);poses++;dernierY=y;
       }
     }catch(e){}
   }
