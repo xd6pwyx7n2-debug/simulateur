@@ -217,3 +217,12 @@ body.sd-tool main>.hero .eyebrow,body.sd-tool main>.hero .kicker{margin-bottom:6
 /* DA harmonisée 2027-01 : fond crème commun home/pages, accent rouge #c8321e */
 :focus-visible{outline:3px solid var(--accent,#c8321e);outline-offset:3px}
 @media(max-width:700px){nav a,.nav a,header a{min-height:44px;display:inline-flex;align-items:center}}
+
+/* Badge UNIKT (pied de page) : discret, fond crème et liseré brique sur le footer encre */
+.sd-unikt{display:inline-flex;align-items:center;align-self:center}
+footer>.sd-unikt{display:flex;justify-content:center;margin:10px auto 6px}
+footer .sd-unikt a{display:inline-flex;line-height:0;padding:5px 7px;background:#f7f2e7;border:1px solid rgba(200,50,30,.35);border-radius:12px;transition:border-color .18s,transform .18s}
+footer .sd-unikt a:hover{border-color:#c8321e;transform:translateY(-1px)}
+footer .sd-unikt img{display:block;width:132px;height:auto;max-width:100%}
+@media(max-width:640px){footer .sd-unikt img{width:118px}}
+@media print{.sd-unikt{display:none!important}}
