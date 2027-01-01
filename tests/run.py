@@ -116,6 +116,25 @@ for f in pages:
         if 'fetchpriority="high"' not in _tag: fail("%s : heros de guide sans fetchpriority=high" % _rel)
     if "signature.css" in _s and "/assets/fonts/caladea-700.woff2" not in _s:
         fail("%s : police des titres Caladea 700 non prechargee" % _rel)
+# Performance : graisses Inter sous-ensemblees latin (budget par fichier, sinon retour
+# aux ~52 Ko pleine couverture) et og-image accueil 1200x630 legere (texte 2027, DA creme/brique)
+for _w in (400, 500, 600, 700, 800):
+    _fp = os.path.join(ROOT, "assets", "fonts", "inter-%d.woff2" % _w)
+    if not os.path.exists(_fp) or os.path.getsize(_fp) > 25000:
+        fail("performance : inter-%d.woff2 absent ou trop lourd (%s octets)" % (_w, os.path.getsize(_fp) if os.path.exists(_fp) else "?"))
+_og = open(os.path.join(ROOT, "og-image.jpg"), "rb").read()
+if len(_og) > 65000: fail("performance : og-image.jpg trop lourde (%d octets)" % len(_og))
+_i = 2
+while _i < len(_og) - 9:
+    if _og[_i] != 0xFF: break
+    _m = _og[_i + 1]
+    if _m in (0xC0, 0xC1, 0xC2):
+        _h = int.from_bytes(_og[_i + 5:_i + 7], "big"); _wd = int.from_bytes(_og[_i + 7:_i + 9], "big")
+        if (_wd, _h) != (1200, 630): fail("og-image.jpg : dimensions %dx%d au lieu de 1200x630" % (_wd, _h))
+        break
+    _i += 2 + int.from_bytes(_og[_i + 2:_i + 4], "big")
+else:
+    fail("og-image.jpg : dimensions introuvables")
 _lst = open(os.path.join(ROOT, "simulateurs", "index.html"), encoding="utf-8").read()
 for _d in sorted(os.listdir(ROOT)):
     if _d.startswith("simulateur-") and os.path.isdir(os.path.join(ROOT, _d)) and ('href="/%s/"' % _d) not in _lst:
