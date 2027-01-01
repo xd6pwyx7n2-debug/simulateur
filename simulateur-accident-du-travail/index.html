@@ -323,7 +323,7 @@
     }
   </style>
   <link rel="stylesheet" href="../assets/simulateur.css">
-  <script src="../assets/params.js"></script>
+  <script defer src="../assets/params.js"></script>
   <style>
     table.sd-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.95rem;background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden}
     table.sd-table th,table.sd-table td{padding:10px 12px;border-bottom:1px solid var(--border);text-align:left}
@@ -355,6 +355,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/caladea-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/theme.css">
 <script>try{var t=localStorage.getItem("sd-theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><script defer src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/signature.css"></head>
@@ -542,8 +543,9 @@
     return a;
   }
 
-  var CAPS=SD_PARAMS.accidentTravail;
+  var CAPS;
   document.getElementById("calculate").addEventListener("click",function(){
+    CAPS=SD_PARAMS.accidentTravail;
     var sal=num("salaire"), jours=num("jours"), c=CAPS[document.getElementById("periode").value];
     if(!Number.isFinite(sal)||sal<=0){alert("Indiquez le salaire brut du mois précédant l'accident.");return;}
     if(!Number.isFinite(jours)||jours<1||jours>1460){alert("Indiquez la durée de l'arrêt en jours.");return;}

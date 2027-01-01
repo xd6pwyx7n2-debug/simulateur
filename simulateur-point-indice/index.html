@@ -323,7 +323,7 @@
     }
   </style>
   <link rel="stylesheet" href="../assets/simulateur.css">
-  <script src="../assets/params.js"></script>
+  <script defer src="../assets/params.js"></script>
   <style>
     table.sd-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.95rem;background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden}
     table.sd-table th,table.sd-table td{padding:10px 12px;border-bottom:1px solid var(--border);text-align:left}
@@ -354,6 +354,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/caladea-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/theme.css">
 <script>try{var t=localStorage.getItem("sd-theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><script defer src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/signature.css"></head>
@@ -467,8 +468,9 @@
   function eur(v){return new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"}).format(v)}
   function r2(x){return Math.round((x+1e-9)*100)/100}
   function notes(a){$("notes").innerHTML=a.map(function(n){return "<p style=\"margin:0 0 8px\">"+n+"</p>"}).join("")}
-  var PT=window.SD_PARAMS.fonctionPublique.pointAnnuel/12;
+  var PT;
   $("calculate").addEventListener("click",function(){
+    PT=window.SD_PARAMS.fonctionPublique.pointAnnuel/12;
     var im=parseInt($("im").value,10),c=parseInt($("enfants").value,10)||0,n=[];
     if(!(im>=1)){notes(["Indiquez votre indice majoré (visible sur votre bulletin de paie)."]);$("result").classList.add("visible");return}
     var T=r2(im*PT),smic=window.SD_PARAMS.smic.brutMensuel35h;

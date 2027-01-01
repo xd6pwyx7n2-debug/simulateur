@@ -323,7 +323,7 @@
     }
   </style>
   <link rel="stylesheet" href="../assets/simulateur.css">
-  <script src="../assets/params.js"></script>
+  <script defer src="../assets/params.js"></script>
   <style>
     table.sd-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.95rem;background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden}
     table.sd-table th,table.sd-table td{padding:10px 12px;border-bottom:1px solid var(--border);text-align:left}
@@ -354,6 +354,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/caladea-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/theme.css">
 <script>try{var t=localStorage.getItem("sd-theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><script defer src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/signature.css"></head>
@@ -490,10 +491,10 @@
 
 <script>
 (function(){
-  var P=(window.SD_PARAMS&&window.SD_PARAMS.ati)||{maxJour:26.30,minJour:19.73,jours:182,revenuMinAnnuel:10000,moisActiviteMin:24,moisCessationMax:12};
   var $=function(i){return document.getElementById(i)};
   function eur(n){return n.toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})+" €"}
   $("atiGo").addEventListener("click",function(){
+    var P=(window.SD_PARAMS&&window.SD_PARAMS.ati)||{maxJour:26.30,minJour:19.73,jours:182,revenuMinAnnuel:10000,moisActiviteMin:24,moisCessationMax:12};
     var cause=$("atiCause").value,mois=parseFloat($("atiMois").value),dep=parseFloat($("atiDepuis").value),
         r1=parseFloat($("atiR1").value),r2=parseFloat($("atiR2").value),res=$("atiRes").checked,out=$("atiOut");
     if(isNaN(mois)||isNaN(dep)||isNaN(r1)||isNaN(r2)||mois<0||dep<0||r1<0||r2<0){
