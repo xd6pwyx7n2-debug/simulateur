@@ -1,5 +1,5 @@
 /* Fiches de révision : habillage visuel */
-article.fiche{--a:#a32616;--b:#8a6dff}
+article.fiche{--a:#a32616;--b:#c8321e}
 .fiche-hero{position:relative;overflow:hidden;display:flex;gap:18px;align-items:flex-start;margin:6px 0 18px;padding:24px 22px;border-radius:24px;color:#fff;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 18px 40px color-mix(in srgb,var(--a) 30%,transparent)}
 .fiche-hero:before,.fiche-hero:after{content:"";position:absolute;border-radius:50%;background:#fff;opacity:.09;pointer-events:none}
 .fiche-hero:before{width:260px;height:260px;right:-70px;top:-110px}
@@ -95,19 +95,19 @@ article.fiche .sd-table tbody th[scope=row]{padding:12px 14px;vertical-align:top
 /* checklist à cocher */
 article.fiche ul.cl{list-style:none;padding:0;margin:10px 0 6px;display:grid;gap:8px}
 article.fiche ul.cl li{margin:0;max-width:none}
-article.fiche ul.cl label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1.5px solid color-mix(in srgb,var(--a) 22%,#fff);border-radius:12px;background:#fff;cursor:pointer;line-height:1.45;color:#3f3d66}
+article.fiche ul.cl label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1.5px solid color-mix(in srgb,var(--a) 22%,#fff);border-radius:12px;background:#fff;cursor:pointer;line-height:1.45;color:#3d4356}
 article.fiche ul.cl label:hover{background:color-mix(in srgb,var(--a) 6%,#fff)}
 article.fiche ul.cl input{flex:0 0 22px;width:22px;height:22px;margin-top:1px;accent-color:var(--a)}
 article.fiche ul.cl input:checked+span{text-decoration:line-through;opacity:.65}
 article.fiche ul.cl label:focus-within{outline:3px solid color-mix(in srgb,var(--a) 55%,#fff);outline-offset:2px}
 article.fiche .cl-prog{font-weight:700;color:var(--a);margin:6px 0 18px}
-.gd-tool{display:flex;gap:18px;align-items:center;border:1.5px solid #c9bfa6;border-radius:18px;padding:16px 18px;margin:18px 0;background:linear-gradient(135deg,#f1effd,#eaf7f5)}
+.gd-tool{display:flex;gap:18px;align-items:center;border:1.5px solid #c9bfa6;border-radius:18px;padding:16px 18px;margin:18px 0;background:linear-gradient(135deg,#fdf6ea,#eaf7f5)}
 .gd-tool>svg{flex:0 0 92px;width:92px;height:auto;filter:drop-shadow(0 2px 6px rgba(32,30,72,.25))}
 .gd-tool-tag{display:inline-block;font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#0b5d52;background:#fff;border-radius:99px;padding:3px 10px}
 .gd-tool strong{display:block;font-size:1.15rem;color:#1b1f2a;margin:6px 0 2px}
 .gd-tool p{margin:0 0 10px;color:#3b3a5a}
 .gd-tool-btn{display:inline-flex;align-items:center;background:#a32616;color:#fff!important;font-weight:800;padding:0 20px;min-height:44px;border-radius:12px;text-decoration:none}
-.gd-tool-btn:hover{background:#3b2dbf}.gd-tool-btn:focus-visible{outline:3px solid #00a58e;outline-offset:2px}
+.gd-tool-btn:hover{background:#a32616}.gd-tool-btn:focus-visible{outline:3px solid #00a58e;outline-offset:2px}
 @media(max-width:560px){.gd-tool{flex-direction:column;align-items:flex-start}}
 /* Parcours en ligne de métro : étapes numérotées reliées par une ligne */
 .gd-metro{list-style:none;margin:22px 0;padding:0;counter-reset:st}
