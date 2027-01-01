@@ -329,3 +329,21 @@ article .crumbs a:hover{text-decoration:underline!important}
 @media print{.fiche-actions{display:none!important}#sd-print .note{background:#f6f1e6;border-left:5px solid #c8321e;border-radius:10px;padding:10px 14px;margin:10px 0}#sd-print summary{font-weight:700}#sd-print .table-wrap{overflow:visible}}
 @media print{#sd-print .table-wrap td:first-child,#sd-print .table-wrap th:first-child{width:auto}#sd-print .table-wrap td{font-size:12px}}
 @media print{html,body{background-image:none!important;background:#fff!important}}
+
+/* ===== UX pro parcours simulateur (2027-01-01) =====
+   DA stricte crème/brique/encre : suppression des dégradés violets restants,
+   résultat en encre plein, champs 16px (pas de zoom iOS), héros resserré
+   sur mobile pour atteindre le formulaire dès le premier écran. */
+html body .result{background:linear-gradient(150deg,#232838,#141824)!important;border:1px solid #232838!important;border-radius:20px!important;box-shadow:0 18px 44px rgba(27,31,42,.22)!important}
+html body .result-title,html body .result-label,html body .result-subtitle,html body .result-card-label{color:#f3c6bd!important}
+html body .result-main,html body .result .amount,html body .result-total,html body .date-result{color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important}
+html body .result-row,html body .breakdown-row{color:#e8e2d2!important;border-bottom:1px solid rgba(246,241,230,.16)!important}
+html body .result-details,html body .result .details{color:#d8d2c2!important}
+html body .calculator button:not(.sd-chip):not(.sd-secondary):not(.sd-choice):not(.sd-back){background:#c8321e!important;box-shadow:0 12px 26px rgba(200,50,30,.32)!important;border-radius:14px!important;min-height:56px}
+html body .calculator button:not(.sd-chip):not(.sd-secondary):not(.sd-choice):not(.sd-back):hover{background:#a32616!important;filter:none!important}
+html body .calculator input,html body .calculator select,html body .calculator textarea{font-size:16px!important;min-height:52px;border-radius:12px!important}
+html body .calculator label{font-weight:700}
+@media(max-width:760px){
+ html body section.hero .sd-illus{max-height:104px!important;object-fit:cover}
+ html body .calculator{padding:20px 16px!important;border-radius:20px!important}
+}
