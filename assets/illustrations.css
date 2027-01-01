@@ -1,22 +1,26 @@
-/* SimuDroit : illustrations discrètes maison (SVG légers, assets/illustrations/).
-   DA papier et tampon : crème #f6f1e6, encre #1b1f2a, brique #c8321e, corail #ff795f, menthe #78dfc1.
-   Purement décoratif : vignettes en fond, aucun texte porté, aucune hauteur ajoutée
-   (la page simulateurs reste sous sa limite de 8 écrans mobiles : vignettes desktop seulement). */
+/* SimuDroit : illustrations maison visibles (SVG légers, assets/illustrations/).
+   DA harmonisée : crème #f6f1e6, encre #1b1f2a, brique #c8321e, Inter, respiration.
+   Purement décoratif (fond CSS, aucun texte porté). Mobile compris : sur la page
+   simulateurs la vignette remplace l'icône générique de la carte, sans hauteur
+   ajoutée (la page reste sous sa limite de 8 écrans mobiles). */
 
 /* --- Cartes (accueil : guides ; page simulateurs : outils) --- */
 .card{position:relative;overflow:hidden}
-.card::after{content:"";position:absolute;right:18px;bottom:18px;width:84px;height:56px;
-  border:1px solid #e3d9c2;border-radius:12px;background:#f6f1e6 center/cover no-repeat;
-  pointer-events:none;transition:transform .25s ease}
+.card::after{content:"";position:absolute;right:18px;bottom:18px;width:100px;height:67px;
+  border:1px solid #e3d9c2;border-radius:14px;background:#f6f1e6 center/cover no-repeat;
+  box-shadow:0 8px 20px rgba(27,31,42,.10);pointer-events:none;transition:transform .25s ease}
 .card:hover::after{transform:translateY(-3px) rotate(-1.5deg)}
-@media (prefers-reduced-motion:reduce){.card::after{transition:none}.card:hover::after{transform:none}}
-html[data-theme="dark"] .card::after,html[data-theme="dark"] .cat::after{border-color:#3a4055}
+@media (prefers-reduced-motion:reduce){.card::after,.cat::after,.sit::after{transition:none}
+  .card:hover::after{transform:none}}
+html[data-theme="dark"] .card::after,html[data-theme="dark"] .cat::after,
+html[data-theme="dark"] .sit::after{border-color:#3a4055}
 
 /* le texte des cartes ne passe jamais sous la vignette */
-@media (min-width:761px){.card h3,.card p{padding-right:100px}}
+@media (min-width:761px){.card h3,.card p{padding-right:114px}}
 
 /* Page simulateurs : famille selon la catégorie de la carte */
-.card[data-category="rupture"]::after,.card[data-category="employeur"]::after,.card[data-category="litiges"]::after{background-image:url(/assets/illustrations/rupture.svg)}
+.card[data-category="rupture"]::after,.card[data-category="employeur"]::after{background-image:url(/assets/illustrations/rupture.svg)}
+.card[data-category="litiges"]::after{background-image:url(/assets/illustrations/litiges.svg)}
 .card[data-category="salaire"]::after,.card[data-category="independant"]::after{background-image:url(/assets/illustrations/salaire.svg)}
 .card[data-category="chomage"]::after{background-image:url(/assets/illustrations/chomage.svg)}
 .card[data-category="conges"]::after{background-image:url(/assets/illustrations/famille.svg)}
@@ -29,9 +33,9 @@ html[data-theme="dark"] .card::after,html[data-theme="dark"] .cat::after{border-
 .card[href*="precarite"]::after,.card[href*="maternite"]::after,.card[href*="arret-maladie"]::after{background-image:url(/assets/illustrations/famille.svg)}
 
 /* --- Accueil : tuiles « Calculez en quelques clics » --- */
-.cat{position:relative;overflow:hidden;padding-right:104px}
+.cat{position:relative;overflow:hidden;padding-right:112px!important}
 .cat::after{content:"";position:absolute;right:10px;top:50%;transform:translateY(-50%);
-  width:72px;height:48px;border:1px solid #e3d9c2;border-radius:10px;
+  width:88px;height:59px;border:1px solid #e3d9c2;border-radius:12px;
   background:#f6f1e6 center/cover no-repeat;pointer-events:none}
 .cat[href*="licenciement"]::after,.cat[href*="rupture"]::after,.cat[href*="preavis"]::after{background-image:url(/assets/illustrations/rupture.svg)}
 .cat[href*="chomage"]::after{background-image:url(/assets/illustrations/chomage.svg)}
@@ -41,24 +45,59 @@ html[data-theme="dark"] .card::after,html[data-theme="dark"] .cat::after{border-
 /* même famille répétée dans la grille : miroir discret pour éviter l'effet tampon */
 .cat[href*="rupture"]::after,.cat[href*="smic"]::after{transform:translateY(-50%) scaleX(-1)}
 
-/* --- Accueil : deux vignettes qui encadrent le titre, grand écran seulement --- */
+/* --- Accueil : tuiles « Que souhaitez-vous faire ? » --- */
+.sit{position:relative;overflow:hidden;padding-right:96px!important}
+.sit::after{content:"";position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  width:72px;height:48px;border:1px solid #e3d9c2;border-radius:11px;
+  background:#f6f1e6 center/cover no-repeat;pointer-events:none}
+.sit[href="/parcours/"]::after,.sit[href*="independants"]::after,.sit[href*="employeurs"]::after,.sit[href*="reconversion"]::after{background-image:url(/assets/illustrations/rupture.svg)}
+.sit[href*="brut-net"]::after{background-image:url(/assets/illustrations/salaire.svg)}
+.sit[href="/aides/"]::after{background-image:url(/assets/illustrations/aides.svg)}
+.sit[href*="retraite"]::after{background-image:url(/assets/illustrations/retraite.svg)}
+.sit[href*="litiges"]::after{background-image:url(/assets/illustrations/litiges.svg)}
+.sit[href*="lettres"]::after{background-image:url(/assets/illustrations/lettres.svg)}
+.sit[href*="epargne"]::after{background-image:url(/assets/illustrations/epargne.svg)}
+.sit[href*="generateur-cv"]::after{background-image:url(/assets/illustrations/cv.svg)}
+.sit[href*="black-friday"]::after{background-image:url(/assets/illustrations/litiges.svg)}
+.sit[href*="ce-qui-change"]::after{background-image:url(/assets/illustrations/impots.svg)}
+
+/* --- Accueil : héros illustré à toutes les tailles ---
+   Grand écran : deux vignettes qui encadrent le titre.
+   En dessous : les deux vignettes côte à côte sous la recherche. */
+.hero.hero-simple{display:flex;flex-wrap:wrap;justify-content:center}
+.hero.hero-simple>.wrap{flex:1 1 100%;order:1}
+.hero.hero-simple::before,.hero.hero-simple::after{content:"";display:inline-block!important;position:relative;inset:auto;order:2;vertical-align:top;
+  width:min(300px,calc(50% - 26px));height:auto;aspect-ratio:240/160;margin:26px 6px 0;
+  border:1.5px solid #d8c9a3;border-radius:16px;background:#f6f1e6 center/cover no-repeat;
+  box-shadow:0 10px 26px rgba(27,31,42,.14);pointer-events:none}
+.hero.hero-simple::before{transform:rotate(-2deg);background-image:url(/assets/illustrations/rupture.svg)}
+.hero.hero-simple::after{transform:rotate(2deg);background-image:url(/assets/illustrations/logement.svg)}
+@media (prefers-reduced-motion:reduce){.hero.hero-simple::before,.hero.hero-simple::after{transform:none}}
 @media (min-width:1180px){
   .hero.hero-simple{position:relative;overflow:hidden}
   .hero.hero-simple>.wrap{position:relative;z-index:1}
-  .hero.hero-simple::before,.hero.hero-simple::after{display:block!important;content:"";
-    position:absolute;top:150px;width:176px;height:117px;border:1.5px solid #d8c9a3;border-radius:16px;
-    background:#f6f1e6 center/cover no-repeat;box-shadow:0 10px 26px rgba(27,31,42,.14);pointer-events:none}
-  .hero.hero-simple::before{left:max(18px,calc(50% - 660px));right:auto;transform:rotate(-3deg);
-    background-image:url(/assets/illustrations/rupture.svg)}
-  .hero.hero-simple::after{right:max(18px,calc(50% - 660px));left:auto;transform:rotate(3deg);
-    background-image:url(/assets/illustrations/logement.svg)}
+  .hero.hero-simple::before,.hero.hero-simple::after{display:block!important;position:absolute;top:150px;margin:0;
+    width:196px;height:131px;aspect-ratio:auto}
+  .hero.hero-simple::before{left:max(18px,calc(50% - 680px));right:auto;transform:rotate(-3deg)}
+  .hero.hero-simple::after{right:max(18px,calc(50% - 680px));left:auto;transform:rotate(3deg)}
 }
 
-/* Mobile : pas de vignette sur les cartes (place et hauteur comptées),
-   tuiles accueil en vignette réduite. */
+/* --- Mobile : vignettes partout, sans rallonger les pages comptées --- */
 @media (max-width:760px){
-  .card::after{display:none}
-  .cat{padding:14px 16px 56px}
-  .cat::after{width:62px;height:41px;left:14px;right:auto;top:auto;bottom:8px;transform:none}
+  /* Cartes guides de l'accueil : vignette en bas à droite, texte dégagé */
+  .card::after{right:12px;bottom:12px;width:78px;height:52px;border-radius:11px}
+  .card h3,.card p{padding-right:92px}
+  /* Page simulateurs : la vignette prend la place de l'icône générique,
+     même hauteur de carte, limite de 8 écrans inchangée */
+  #simulateurs .card::after{left:10px;right:auto;top:10px;bottom:auto;width:48px;height:32px;border-radius:9px;box-shadow:none}
+  #simulateurs .card .icon{display:none}
+  #simulateurs .card-top{padding-left:42px;justify-content:flex-end;min-height:34px;align-items:flex-start}
+  #simulateurs .card h3,#simulateurs .card p{padding-right:0}
+  /* Tuiles accueil : vignette réduite sous le texte */
+  .cat{padding:14px 16px 64px!important}
+  .cat::after{width:74px;height:49px;left:14px;right:auto;top:auto;bottom:8px;transform:none}
   .cat[href*="rupture"]::after,.cat[href*="smic"]::after{transform:scaleX(-1)}
+  .sit{padding-right:86px!important}
+  .sit::after{width:62px;height:41px;right:10px}
+  .hero.hero-simple::before,.hero.hero-simple::after{margin-top:20px;border-radius:13px}
 }
