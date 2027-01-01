@@ -293,9 +293,9 @@ if "sans diplôme ne veut pas dire sans formation" not in _md: fail("guide méti
 _ae = _g("comment-devenir-auto-entrepreneur-micro-entrepreneur-etapes")
 for _v in ("203 100 €", "83 600 €", "60 jours", "30 septembre", "2042-C PRO", "24 mois", "F23267", "F11677", "Limites", "n'a pas pu être vérifiée"):
     if _v not in _ae: fail("guide devenir auto-entrepreneur : mention absente (%s)" % _v)
-# Guide prime de Noël 2026 : montants 2025 officiels (Service-Public), aucune invention pour 2026
+# Guide prime de Noël 2026 : montants fixés par le décret n° 2026-1162 du 12 décembre 2026
 _pn = _g("prime-de-noel-2026-montants-date-de-versement-qui-y-a-droit")
-for _v in ("152,45 €", "228,68 €", "274,41 €", "60,98 €", "76,23 €", "15 décembre", "F1325", "sous réserve de la publication du décret", "Limites"):
+for _v in ("152,45 €", "228,68 €", "274,41 €", "60,98 €", "76,23 €", "15 décembre", "F1325", "décret n° 2026-1162", "Pas reçue en janvier", "Méthode"):
     if _v not in _pn: fail("guide prime de Noël : mention absente (%s)" % _v)
 # Guide devenir assistante maternelle : délais et chiffres Service-Public, limites assumées
 _am = _g("comment-devenir-assistante-maternelle-agrement-formation-demarches")
