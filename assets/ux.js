@@ -20,7 +20,7 @@
     ["Congés payés", "/simulateur-conges-payes/", "Simulateur"],
     ["Préavis de démission", "/simulateur-preavis-demission/", "Simulateur"],
     ["Solde de tout compte", "/simulateur-solde-tout-compte/", "Simulateur"],
-    ["SMIC 2027", "/simulateur-smic/", "Simulateur"]
+    ["SMIC", "/simulateur-smic/", "Simulateur"]
   ];
   var idx = null, idxLoading = false, overlay = null, input = null,
       list = null, live = null, results = [], active = -1, lastFocus = null;
@@ -325,6 +325,14 @@
       inner.appendChild(ft);
     }
     var year = document.getElementById("year");
-    if (year) year.textContent = new Date().getFullYear();
+    var y = String(new Date().getFullYear());
+    if (year) year.textContent = y;
+    /* Pied de page statique « © 2026 » sur les pages sans #year */
+    var walker = document.createTreeWalker(footer, NodeFilter.SHOW_TEXT), node;
+    while ((node = walker.nextNode())) {
+      if (/©\s*20\d\d/.test(node.nodeValue)) {
+        node.nodeValue = node.nodeValue.replace(/©(\s*)20\d\d/, "©$1" + y);
+      }
+    }
   }
 })();
