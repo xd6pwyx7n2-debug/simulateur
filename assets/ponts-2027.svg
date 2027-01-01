@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="t d">
+<title id="t">Ponts 2027 : 1 jour posé, 4 jours de repos</title>
+<desc id="d">Ascension jeudi 6 mai 2027 et Armistice jeudi 11 novembre 2027 : en posant le vendredi, quatre jours de repos d'affilée. SimuDroit.fr</desc>
+<rect width="1200" height="630" fill="#f6f1e6"/>
+<rect x="48" y="48" width="1104" height="534" rx="36" fill="#fffdf8"/>
+<text x="96" y="140" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="700" fill="#c8321e" letter-spacing="3">PONTS 2027</text>
+<text x="96" y="222" font-family="Inter, Arial, sans-serif" font-size="72" font-weight="800" fill="#1b1f2a">1 jour posé =</text>
+<text x="96" y="306" font-family="Inter, Arial, sans-serif" font-size="72" font-weight="800" fill="#1b1f2a">4 jours de repos</text>
+<g font-family="Inter, Arial, sans-serif">
+<rect x="96" y="356" width="472" height="132" rx="24" fill="#f6f1e6"/>
+<text x="128" y="408" font-size="30" font-weight="700" fill="#1b1f2a">Ascension · jeudi 6 mai</text>
+<text x="128" y="452" font-size="26" fill="#5b6070">Posez le vendredi 7 mai</text>
+<rect x="632" y="356" width="472" height="132" rx="24" fill="#f6f1e6"/>
+<text x="664" y="408" font-size="30" font-weight="700" fill="#1b1f2a">Armistice · jeudi 11 novembre</text>
+<text x="664" y="452" font-size="26" fill="#5b6070">Posez le vendredi 12 novembre</text>
+</g>
+<text x="96" y="548" font-family="Inter, Arial, sans-serif" font-size="26" fill="#5b6070">Le pont n'est pas de droit : il dépend de votre employeur ou de votre accord.</text>
+<text x="1104" y="548" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="800" fill="#c8321e">SimuDroit.fr</text>
+</svg>
