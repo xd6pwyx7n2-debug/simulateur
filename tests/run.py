@@ -621,7 +621,7 @@ _cp = _page("comparer-demission-rupture-licenciement")
 for _v in ("sdPartir", "indemnité légale", "15 jours calendaires", "dégressivité", "F38881", "162,40", "456 jours", "Trajectoire mensuelle"):
     if _v not in _cp: fail("comparateur départ : mention absente (%s)" % _v)
 _cr = _page("cout-rupture-conventionnelle-employeur")
-for _v in ("A16711", "30 %", "CTP 719", "sdCoutRC"):
+for _v in ("40 %", "CTP 719", "sdCoutRC", "48 900"):
     if _v not in _cr: fail("coût rupture conventionnelle : mention absente (%s)" % _v)
 _qz = open(os.path.join(ROOT, "quiz-droit-du-travail-vrai-ou-faux", "index.html"), encoding="utf-8").read()
 for _v in ("F1643", "F19030", "L1237-1-1", "L3245-1", "F24661", "L6315-1", "qz-static"):
@@ -1191,9 +1191,9 @@ with sync_playwright() as pw:
     # coût rupture conventionnelle employeur
     pg.goto(LOCAL + "simulateur-cout-rupture-conventionnelle-employeur/"); pg.wait_for_timeout(500)
     _c = pg.evaluate("()=>window.sdCoutRC({sal:2400,an:6,mo:0})")
-    if abs(_c["legale"] - 3600) > 0.01 or abs(_c["contrib"] - 1080) > 0.01 or abs(_c["total"] - 4680) > 0.01: fail("coût RC : 2400 euros, 6 ans (%s)" % _c)
+    if abs(_c["legale"] - 3600) > 0.01 or abs(_c["contrib"] - 1440) > 0.01 or abs(_c["total"] - 5040) > 0.01: fail("coût RC : 2400 euros, 6 ans (%s)" % _c)
     _c = pg.evaluate("()=>window.sdCoutRC({sal:2400,an:6,mo:0,ind:5000})")
-    if abs(_c["total"] - 6500) > 0.01 or _c["sousMinimum"]: fail("coût RC : indemnité négociée")
+    if abs(_c["total"] - 7000) > 0.01 or _c["sousMinimum"]: fail("coût RC : indemnité négociée")
     if not pg.evaluate("()=>window.sdCoutRC({sal:2400,an:6,mo:0,ind:1000})")["sousMinimum"]: fail("coût RC : sous le minimum légal")
     # quiz travail : parcours complet
     pg.goto(LOCAL + "quiz-droit-du-travail-vrai-ou-faux/"); pg.wait_for_timeout(500)
