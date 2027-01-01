@@ -1,0 +1,64 @@
+/* SimuDroit : illustrations discrètes maison (SVG légers, assets/illustrations/).
+   DA papier et tampon : crème #f6f1e6, encre #1b1f2a, brique #c8321e, corail #ff795f, menthe #78dfc1.
+   Purement décoratif : vignettes en fond, aucun texte porté, aucune hauteur ajoutée
+   (la page simulateurs reste sous sa limite de 8 écrans mobiles : vignettes desktop seulement). */
+
+/* --- Cartes (accueil : guides ; page simulateurs : outils) --- */
+.card{position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;right:14px;bottom:14px;width:88px;height:59px;
+  border:1px solid #e3d9c2;border-radius:12px;background:#f6f1e6 center/cover no-repeat;
+  pointer-events:none;transition:transform .25s ease}
+.card:hover::after{transform:translateY(-3px) rotate(-1.5deg)}
+@media (prefers-reduced-motion:reduce){.card::after{transition:none}.card:hover::after{transform:none}}
+html[data-theme="dark"] .card::after,html[data-theme="dark"] .cat::after{border-color:#3a4055}
+
+/* le texte des cartes ne passe jamais sous la vignette */
+@media (min-width:761px){.card h3,.card p{padding-right:98px}}
+
+/* Page simulateurs : famille selon la catégorie de la carte */
+.card[data-category="rupture"]::after,.card[data-category="employeur"]::after,.card[data-category="litiges"]::after{background-image:url(/assets/illustrations/rupture.svg)}
+.card[data-category="salaire"]::after,.card[data-category="independant"]::after{background-image:url(/assets/illustrations/salaire.svg)}
+.card[data-category="chomage"]::after{background-image:url(/assets/illustrations/chomage.svg)}
+.card[data-category="conges"]::after{background-image:url(/assets/illustrations/famille.svg)}
+.card[data-category="retraite"]::after{background-image:url(/assets/illustrations/retraite.svg)}
+.card[data-category="budget"]::after{background-image:url(/assets/illustrations/impots.svg)}
+
+/* Accueil : cartes guides, famille selon l'adresse du guide */
+.card[href*="licenciement"]::after,.card[href*="rupture"]::after{background-image:url(/assets/illustrations/rupture.svg)}
+.card[href*="chomage"]::after{background-image:url(/assets/illustrations/chomage.svg)}
+.card[href*="precarite"]::after,.card[href*="maternite"]::after,.card[href*="arret-maladie"]::after{background-image:url(/assets/illustrations/famille.svg)}
+
+/* --- Accueil : tuiles « Calculez en quelques clics » --- */
+.cat{position:relative;overflow:hidden;padding-right:96px}
+.cat::after{content:"";position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  width:72px;height:48px;border:1px solid #e3d9c2;border-radius:10px;
+  background:#f6f1e6 center/cover no-repeat;pointer-events:none}
+.cat[href*="licenciement"]::after,.cat[href*="rupture"]::after,.cat[href*="preavis"]::after{background-image:url(/assets/illustrations/rupture.svg)}
+.cat[href*="chomage"]::after{background-image:url(/assets/illustrations/chomage.svg)}
+.cat[href*="brut-net"]::after,.cat[href*="smic"]::after{background-image:url(/assets/illustrations/salaire.svg)}
+.cat[href*="maladie"]::after{background-image:url(/assets/illustrations/aides.svg)}
+.cat[href*="conges"]::after{background-image:url(/assets/illustrations/famille.svg)}
+/* même famille répétée dans la grille : miroir discret pour éviter l'effet tampon */
+.cat[href*="rupture"]::after,.cat[href*="smic"]::after{transform:translateY(-50%) scaleX(-1)}
+
+/* --- Accueil : deux vignettes qui encadrent le titre, grand écran seulement --- */
+@media (min-width:1180px){
+  .hero.hero-simple{position:relative;overflow:hidden}
+  .hero.hero-simple>.wrap{position:relative;z-index:1}
+  .hero.hero-simple::before,.hero.hero-simple::after{display:block!important;content:"";
+    position:absolute;top:132px;width:176px;height:117px;border:1.5px solid #d8c9a3;border-radius:16px;
+    background:#f6f1e6 center/cover no-repeat;box-shadow:0 10px 26px rgba(27,31,42,.14);pointer-events:none}
+  .hero.hero-simple::before{left:max(18px,calc(50% - 660px));right:auto;transform:rotate(-3deg);
+    background-image:url(/assets/illustrations/rupture.svg)}
+  .hero.hero-simple::after{right:max(18px,calc(50% - 660px));left:auto;transform:rotate(3deg);
+    background-image:url(/assets/illustrations/logement.svg)}
+}
+
+/* Mobile : pas de vignette sur les cartes (place et hauteur comptées),
+   tuiles accueil en vignette réduite. */
+@media (max-width:760px){
+  .card::after{display:none}
+  .cat{padding:14px 16px 56px}
+  .cat::after{width:62px;height:41px;left:14px;right:auto;top:auto;bottom:8px;transform:none}
+  .cat[href*="rupture"]::after,.cat[href*="smic"]::after{transform:scaleX(-1)}
+}

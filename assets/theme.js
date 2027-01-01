@@ -438,3 +438,48 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
 })();
+
+/* Illustrations discrètes des en-têtes de guides (2027-01-01) : une vignette maison
+   par grande famille (assets/illustrations/), purement décorative (alt vide).
+   Guides anciens : le bandeau coloré est remplacé par le bandeau crème de la famille,
+   même emplacement, aucune hauteur ajoutée. Guides « fiche » : vignette en haut à
+   droite de l'en-tête, grand écran seulement pour ne pas serrer le titre sur mobile. */
+(function(){
+  function famille(slug){
+    var regles=[
+      ["logement",/apl|logement|loyer|hebergement|bail|locataire|habitation|expulsion/],
+      ["impots",/impot|fiscal|taxe|tva|cfe|acre|donation|succession|prelevement|budget-2027|ce-qui-change/],
+      ["retraite",/retraite|agirc|arrco/],
+      ["famille",/maternite|paternite|naissance|enfant|famille|parental|adoption|garde|conge|maladie|accident-du-travail|invalidite/],
+      ["chomage",/chomage|france-travail/],
+      ["rupture",/licenciement|rupture|demission|preavis|contrat|cdd|periode-essai|prud|solde-de-tout|anciennete|abandon-de-poste|entretien-prealable|harcelement|teletravail|temps-partiel|formation|reconversion|stage|apprenti|emploi|travail|entreprise|auto-entrepreneur|independant|freelance|micro|urssaf|cotisation|salarie|employeur|embauche|fonctionnaire|infirmier|artisan|commerce|creation|statut|devenir|metier/],
+      ["salaire",/salaire|smic|paie|brut|heures-sup|gratification|remuneration/]
+    ];
+    for(var i=0;i<regles.length;i++){if(regles[i][1].test(slug))return regles[i][0];}
+    return "aides";
+  }
+  function go(){
+    try{
+      var m=location.pathname.match(/^\/guides\/([^\/]+)\//);
+      if(!m)return;
+      var fam=famille(m[1]);
+      var bandeau=document.querySelector("img.gd-hero");
+      if(bandeau){bandeau.src="/assets/illustrations/"+fam+"-bandeau.svg";bandeau.alt="";bandeau.style.filter="none";}
+      var hero=document.querySelector(".fiche-hero");
+      if(hero&&!hero.querySelector(".sd-illus")){
+        var st=document.createElement("style");
+        st.textContent=".fiche-hero .sd-illus{display:none}"
+          +"@media (min-width:900px){.fiche-hero .sd-illus{display:block;position:absolute;right:18px;top:18px;"
+          +"width:148px;height:99px;border:1px solid #e3d9c2;border-radius:14px;pointer-events:none}"
+          +".fiche-hero .fh-txt h1,.fiche-hero .fh-txt .intro{padding-right:168px}}";
+        document.head.appendChild(st);
+        var img=document.createElement("img");
+        img.className="sd-illus";img.alt="";img.setAttribute("aria-hidden","true");
+        img.width=148;img.height=99;img.decoding="async";
+        img.src="/assets/illustrations/"+fam+".svg";
+        hero.appendChild(img);
+      }
+    }catch(e){}
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
+})();

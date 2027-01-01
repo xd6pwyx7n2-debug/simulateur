@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" aria-hidden="true"><rect width="240" height="160" fill="#f6f1e6"/><path d="M52 160V74a68 68 0 0 1 136 0v86z" fill="#cfe3d6"/><circle cx="196" cy="34" r="17" fill="#f2c94c" opacity=".8"/><circle cx="34" cy="118" r="22" fill="#78dfc1" opacity=".45"/><path d="M14 146h212" stroke="#1b1f2a" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 11" opacity=".35"/><g transform="translate(120 82) scale(1.02)">
+<rect x="-48" y="-46" width="64" height="88" rx="7" fill="#fffdf8" stroke="#1b1f2a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="-16" y="-6" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="40" font-weight="700" fill="#c8321e">%</text>
+<path d="M-36 14h40M-36 28h26" stroke="#1b1f2a" stroke-width="5" stroke-linecap="round" opacity=".45"/>
+<circle cx="36" cy="24" r="24" fill="#78dfc1" stroke="#1b1f2a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="36" y="34" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="28" font-weight="700" fill="#1b1f2a">€</text>
+<path d="M30-40l8 10 16-18" fill="none" stroke="#1f5f4a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
