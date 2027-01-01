@@ -157,8 +157,8 @@ def build():
         if rel.startswith(("tests/", "assets/", "node_modules/")) or rel == "index.html": continue
         s = open(f, encoding="utf-8").read()
         if re.search(r'name="robots" content="[^"]*noindex', s): continue
-        t = re.search(r'<meta property="og:title" content="([^"]*)"', s) or re.search(r"<title>([^<]*)</title>", s)
-        d = re.search(r'<meta name="description" content="([^"]*)"', s)
+        t = re.search(r"<title>([^<]*)</title>", s) or re.search(r'<meta property="og:title" content="([^"]*)"', s)
+        d = re.search(r'<meta\s+name="description"\s+content="([^"]*)"', s)
         if not t: continue
         title = re.sub(r"\s*\|\s*SimuDroit\s*$", "", html.unescape(t.group(1)))
         path = os.path.dirname(rel)
