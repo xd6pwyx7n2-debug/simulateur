@@ -213,3 +213,7 @@ body.sd-tool .calculator>details.sd-savoir>div{padding:0 0 12px}
 body.sd-tool main>.hero{padding:18px 26px!important;margin-bottom:12px!important;min-height:0!important}
 body.sd-tool main>.hero h1{font-size:clamp(1.6rem,4vw,2.2rem)!important}
 body.sd-tool main>.hero .eyebrow,body.sd-tool main>.hero .kicker{margin-bottom:6px}
+
+/* DA harmonisée 2027-01 : fond crème commun home/pages, accent rouge #c8321e */
+:focus-visible{outline:3px solid var(--accent,#c8321e);outline-offset:3px}
+@media(max-width:700px){nav a,.nav a,header a{min-height:44px;display:inline-flex;align-items:center}}
