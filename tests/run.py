@@ -149,6 +149,33 @@ for f in pages:
     if rel in ("404.html", "simulateur/index.html", "dossiers/index.html"): continue
     url = BASE + (rel[:-len("index.html")] if rel.endswith("index.html") else rel)
     if url not in locs: fail("sitemap : page absente %s" % url)
+# SEO technique 2027-01-01 : hreflang pages fortes, Article complet, sitemap doublon aligné, ancres/meta/titres
+for _slug in ("simulateur-chomage", "simulateur-conges-payes", "simulateur-indemnite-licenciement", "simulateur-rupture-conventionnelle"):
+    _h = open(os.path.join(ROOT, _slug, "index.html"), encoding="utf-8").read()
+    for _hl in ("fr", "x-default"):
+        if 'hreflang="%s" href="https://simudroit.fr/%s/"' % (_hl, _slug) not in _h:
+            fail("%s : hreflang %s absent" % (_slug, _hl))
+for _f in pages:
+    _h = open(_f, encoding="utf-8").read()
+    if "<strong>Chèque énergie 2026 : conditions et montants</strong>" in _h:
+        fail("%s : ancre chèque énergie 2026 périmée" % os.path.relpath(_f, ROOT))
+    for _m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', _h, re.S):
+        try: _d = json.loads(_m.group(1))
+        except Exception: continue
+        if isinstance(_d, dict) and _d.get("@type") == "Article":
+            for _k in ("datePublished", "dateModified", "mainEntityOfPage", "image"):
+                if not _d.get(_k): fail("%s : Article sans %s" % (os.path.relpath(_f, ROOT), _k))
+if open(os.path.join(ROOT, "sitemap-simudroit.xml"), encoding="utf-8").read() != sm:
+    fail("sitemap-simudroit.xml : contenu non aligné sur sitemap.xml")
+for _slug, _max in (("simulateur-prime-de-noel", 160), ("simulateur-indemnite-licenciement", 160)):
+    _h = open(os.path.join(ROOT, _slug, "index.html"), encoding="utf-8").read()
+    _m = re.search(r'<meta\s+name="description"\s+content="([^"]*)"', _h)
+    if not _m or len(_m.group(1)) > _max: fail("%s : meta description trop longue" % _slug)
+for _slug in ("simulateur-salaire-net-apres-impot", "simulateur-prorata-salaire", "simulateur-impot-revenu"):
+    _h = open(os.path.join(ROOT, _slug, "index.html"), encoding="utf-8").read()
+    _m = re.search(r"<title>([^<]*)</title>", _h)
+    if not _m or len(_m.group(1)) < 30 or "SimuDroit" not in _m.group(1):
+        fail("%s : titre trop court ou sans marque" % _slug)
 # Clavier mobile : tout champ numérique à minimum positif doit déclarer son inputmode
 for f in pages:
     _h = open(f, encoding="utf-8").read()
