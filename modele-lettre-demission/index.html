@@ -467,6 +467,11 @@
   $("imprimer").addEventListener("click",function(){window.print()});
   $("vider").addEventListener("click",function(){ids.forEach(function(i){if($(i).tagName==="SELECT"){$(i).selectedIndex=0}else{$(i).value=""}});maj()});
   ids.forEach(function(i){$(i).addEventListener("change",maj)});
+  /* Pré-remplissage depuis le comparateur rupture (même origine, clé éphémère effacée après lecture). */
+  try{var pre=sessionStorage.getItem("sd-lettre-demission");
+    if(pre){sessionStorage.removeItem("sd-lettre-demission");
+      var o=JSON.parse(pre);if(o&&o.fin&&!$("fin").value)$("fin").value=o.fin;}
+  }catch(e){}
   maj();
   function compose(){
     var L=[];
