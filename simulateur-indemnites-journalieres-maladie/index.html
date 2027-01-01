@@ -323,7 +323,7 @@
     }
   </style>
   <link rel="stylesheet" href="../assets/simulateur.css">
-  <script src="../assets/params.js"></script>
+  <script defer src="../assets/params.js"></script>
   <style>
     table.sd-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.95rem;background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden}
     table.sd-table th,table.sd-table td{padding:10px 12px;border-bottom:1px solid var(--border);text-align:left}
@@ -355,6 +355,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/caladea-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/theme.css">
 <script>try{var t=localStorage.getItem("sd-theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><script defer src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/signature.css"></head>
@@ -598,7 +599,7 @@
     return a;
   }
 
-  var CAP=SD_PARAMS.ijMaladie.plafondSalaire, MAXIJ=SD_PARAMS.ijMaladie.maxJour, IND=SD_PARAMS.ijIndependant;
+  var CAP, MAXIJ, IND;
   var AVERT_SAL="Estimation de l'indemnité de base, avant d'éventuels prélèvements sociaux. Elle ne comprend pas le complément que peut verser votre employeur. Seule votre caisse d'assurance maladie fixe le montant définitif.";
   var AVERT_AE="Estimation fondée sur le chiffre d'affaires déclaré, avant d'éventuels prélèvements sociaux. La caisse retient en réalité vos revenus transmis par l'Urssaf. Seule votre caisse d'assurance maladie fixe le montant définitif.";
   var DUREE_AE="Durée : d'après les réponses certifiées de l'équipe ameli, un indépendant (hors profession libérale réglementée) peut être indemnisé 360 jours par période glissante de 3 ans pour un arrêt à temps plein hors affection de longue durée, sans la limite de 90 jours par arrêt. Au-delà, les indemnités cessent : vérifiez votre cas auprès de votre CPAM (3646).";
@@ -623,6 +624,7 @@
     document.getElementById("result").classList.add("visible");
   }
   document.getElementById("calculate").addEventListener("click",function(){
+    CAP=SD_PARAMS.ijMaladie.plafondSalaire; MAXIJ=SD_PARAMS.ijMaladie.maxJour; IND=SD_PARAMS.ijIndependant;
     var jours=null;
     if(statut()==="ae"){
       var ca=num("ca"), aff=num("affil"); jours=num("jours");

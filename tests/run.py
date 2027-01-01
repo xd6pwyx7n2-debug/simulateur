@@ -105,6 +105,17 @@ for f in pages:
             try:
                 if json.loads(_j).get("@type") == "WebSite": fail("%s : schéma WebSite hors page d'accueil" % _rel)
             except Exception: pass
+# Performance : params.js/paie.js en defer (ordre conserve : params avant paie et theme),
+# heros de guides prioritaires, police des titres (Caladea 700) prechargee
+for f in pages:
+    _rel = os.path.relpath(f, ROOT)
+    _s = open(f, encoding="utf-8").read()
+    for _tag in re.findall(r'<script\b[^>]*\bsrc="[^"]*(?:params|paie)\.js"[^>]*>', _s):
+        if "defer" not in _tag: fail("%s : script bloquant sans defer : %s" % (_rel, _tag))
+    for _tag in re.findall(r'<img\b[^>]*class="[^"]*gd-hero[^"]*"[^>]*>', _s):
+        if 'fetchpriority="high"' not in _tag: fail("%s : heros de guide sans fetchpriority=high" % _rel)
+    if "signature.css" in _s and "/assets/fonts/caladea-700.woff2" not in _s:
+        fail("%s : police des titres Caladea 700 non prechargee" % _rel)
 _lst = open(os.path.join(ROOT, "simulateurs", "index.html"), encoding="utf-8").read()
 for _d in sorted(os.listdir(ROOT)):
     if _d.startswith("simulateur-") and os.path.isdir(os.path.join(ROOT, _d)) and ('href="/%s/"' % _d) not in _lst:
