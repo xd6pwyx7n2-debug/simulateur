@@ -76,3 +76,86 @@ h1,h2,h3{text-wrap:balance}
  .section-desc{display:none}
  .section{padding-top:28px;padding-bottom:28px}
 }
+
+/* ===== UX pro accueil (2027-01-01) : promesse claire, recherche proéminente,
+   raccourcis visibles, confiance chiffrée. ===== */
+.hero.hero-simple{padding:44px 0 34px}
+.hero-simple h1{font-size:clamp(40px,5.6vw,66px);line-height:1.05;letter-spacing:-2.6px}
+.hero-simple .intro{max-width:680px;font-size:18px;line-height:1.65}
+.hero-simple .intro strong{color:#1b1f2a}
+.site-search{max-width:680px}
+.site-search form{border:2px solid #e3d8bf;border-radius:18px;box-shadow:0 14px 36px rgba(27,31,42,.12);align-items:center;padding:5px}
+.site-search form:focus-within{border-color:#c8321e;box-shadow:0 0 0 4px rgba(200,50,30,.16),0 14px 36px rgba(27,31,42,.12)}
+.site-search input{font-size:1.06rem;padding:14px 10px}
+.ux-hero-go{flex:0 0 auto;min-height:50px;padding:0 22px;border:0;border-radius:13px;background:#c8321e;color:#fff;font:800 15px Inter,sans-serif;cursor:pointer;transition:background .15s,transform .15s}
+.ux-hero-go:hover{background:#a32616;transform:translateY(-1px)}
+.sd-top{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;max-width:860px;margin:0 auto}
+.sd-top a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1.5px solid #e3d8bf;border-radius:99px;background:#fffdf8;color:#1b1f2a;font-weight:700;font-size:14.5px;text-decoration:none;transition:border-color .15s,color .15s,transform .15s}
+.sd-top a:hover{border-color:#c8321e;color:#a32616;transform:translateY(-1px)}
+.sd-top-l{font:800 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5b6070;margin-right:2px}
+.ux-home-trust{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;list-style:none;max-width:1020px;margin:30px auto 0;padding:0;text-align:left}
+.ux-home-trust li{display:flex;gap:10px;align-items:flex-start;background:rgba(255,253,248,.82);border:1px solid #e3d8bf;border-radius:16px;padding:14px 16px}
+.ux-home-trust b{display:grid;place-items:center;flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:#1f5f4a;color:#fff;font-size:13px}
+.ux-home-trust strong{display:block;font-size:14.5px;line-height:1.3}
+.ux-home-trust small{display:block;color:#5b6070;font-size:12.8px;line-height:1.45;margin-top:3px}
+.ux-home-method{margin:16px 0 0;font-weight:700}
+.ux-home-method a{color:#a32616;text-decoration:underline;text-underline-offset:3px}
+.sit-more{margin-top:10px}
+@media(max-width:900px){.ux-home-trust{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){
+ .hero.hero-simple{padding:26px 0 24px}
+ .hero-simple h1{font-size:clamp(34px,10vw,44px)}
+ .hero-simple .intro{font-size:16px}
+ .ux-hero-go{padding:0 14px;font-size:14px}
+ .sd-top{justify-content:flex-start}
+ .sd-top-l{flex-basis:100%}
+ .ux-home-trust{grid-template-columns:1fr;gap:8px;margin-top:22px}
+ .ux-home-trust li{padding:11px 14px}
+}
+/* Illustrations latérales du héros : seulement sur très grand écran,
+   sinon elles sont coupées aux bords et font amateur. */
+@media(max-width:1500px){.hero.hero-simple::before,.hero.hero-simple::after{display:none!important}}
+
+/* ===== UX pro page simulateurs (2027-01-01) : trouver en quelques secondes ===== */
+.controls{position:sticky;top:74px;z-index:60;background:rgba(246,241,230,.94);backdrop-filter:blur(8px);padding:12px 0 10px;border-radius:0 0 16px 16px}
+.controls .search{display:flex;align-items:center;gap:10px;background:#fffdf8;border:2px solid #e3d8bf;border-radius:16px;padding:5px 16px;box-shadow:0 8px 24px rgba(27,31,42,.08)}
+.controls .search:focus-within{border-color:#c8321e;box-shadow:0 0 0 4px rgba(200,50,30,.16)}
+.controls .search input{flex:1;min-width:0;border:0!important;background:transparent!important;box-shadow:none!important;font:600 16px Inter,sans-serif;padding:12px 0;color:#1b1f2a}
+.controls .search svg{width:20px;height:20px;color:#c8321e;flex:0 0 auto}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.filter{min-height:44px;padding:8px 16px;border:1.5px solid #e3d8bf;border-radius:99px;background:#fffdf8;color:#1b1f2a;font:700 14px Inter,sans-serif;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.filter:hover{border-color:#c8321e;color:#a32616}
+.filter.active{background:#1b1f2a;border-color:#1b1f2a;color:#f6f1e6}
+#count{font:700 13.5px Inter,sans-serif;color:#5b6070;margin:14px 0 0}
+.quick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px}
+.quick a{display:inline-flex;align-items:center;min-height:44px;padding:8px 15px;border-radius:99px;background:#fbe9e4;color:#a32616;font-weight:700;font-size:14px;text-decoration:none}
+.quick a:hover{background:#c8321e;color:#fff}
+.quick-title{font:800 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5b6070}
+#grid .card .tag{font-size:10.5px;letter-spacing:.06em}
+#empty{padding:28px;border:1.5px dashed #c9bfa4;border-radius:16px;background:#fffdf8;color:#5b6070;font-weight:600;text-align:center}
+@media(max-width:760px){
+ .controls{top:66px}
+ .filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .filters::-webkit-scrollbar{display:none}
+ .filter{flex:0 0 auto}
+ #grid .card p{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.45}
+}
+@media(max-width:760px){
+ #grid .card{padding:12px!important}
+ #grid .card h3{font-size:15px!important;line-height:1.25!important;margin:6px 0 4px!important}
+ #grid .card p{font-size:12.5px}
+ #grid .card .icon{width:34px!important;height:34px!important}
+ .ux-home-trust{grid-template-columns:1fr 1fr}
+ .ux-home-trust li{flex-direction:column;gap:6px}
+ .ux-home-trust small{font-size:12px}
+}
+html body .sd-top{flex-wrap:wrap!important;overflow:visible!important}
+html body #grid .card .tag{white-space:nowrap;font-size:9.5px!important;padding:4px 8px!important}
+@media(max-width:760px){
+ html body .sd-top{justify-content:flex-start!important}
+ html body .sd-news strong{white-space:nowrap;font-size:13px}
+ html body .sd-news .sd-news-tag{display:none!important}
+ html body #grid{gap:10px!important}
+ html body #grid .card{padding:11px!important;min-height:0!important}
+ html body #grid .card-top{margin-bottom:2px!important}
+}
