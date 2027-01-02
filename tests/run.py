@@ -1320,6 +1320,19 @@ with sync_playwright() as pw:
     for _bad in ("Copier le lien du calcul", "shareUrl", "text: resultText()"):
         if _bad in _sim: fail("partage : motif interdit réintroduit (%s)" % _bad)
     if "Partager un outil, sans partager vos données" not in open(os.path.join(ROOT, "confidentialite", "index.html"), encoding="utf-8").read(): fail("partage : confidentialité non mise à jour")
+    # Mobile 360 px : aucun débordement, cibles pied de page 44 px, champs 16 px
+    pg.set_viewport_size({"width": 360, "height": 740})
+    for _path in ("", "simulateur-brut-net/", "simulateur-comparer-demission-rupture-licenciement/", "modele-lettre-demission/", "simulateur-conges-payes/"):
+        pg.goto(LOCAL + _path); pg.wait_for_timeout(700)
+        _ov = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+        if _ov > 1: fail("mobile 360 : débordement %s px sur /%s" % (_ov, _path))
+        _small = pg.evaluate("Array.from(document.querySelectorAll('footer .foot-top a')).filter(a=>a.getBoundingClientRect().height<43.5).length")
+        if _small: fail("mobile 360 : %s liens pied de page sous 44 px sur /%s" % (_small, _path))
+        _fs = pg.evaluate("Array.from(document.querySelectorAll('input[type=text],input[type=number],select,textarea')).filter(e=>e.offsetParent&&parseFloat(getComputedStyle(e).fontSize)<15.5).length")
+        if _fs: fail("mobile 360 : %s champs sous 16 px sur /%s" % (_fs, _path))
+    pg.goto(LOCAL + "simulateur-comparer-demission-rupture-licenciement/"); pg.wait_for_timeout(700)
+    if pg.evaluate("getComputedStyle(document.querySelector('.sd-anchors')).display") == "none": fail("mobile : sommaire comparateur masqué")
+    pg.set_viewport_size({"width": 1280, "height": 900})
     # mobile : pages courtes (sections repliables, index compact) et filtres du guide toujours fonctionnels
     _mc = b.new_context(viewport={"width": 390, "height": 844}); _mp = _mc.new_page()
     for _u, _max, _folds in (("guides/smic-2026-montant-brut-net-horaire/", 9, 5), ("guides/sortir-du-surendettement-plan-d-action-positif/", 7, 5), ("simulateur-smic/", 10, 2), ("guides/", 8, 0), ("", 10, 0), ("simulateurs/", 8, 0), ("aides/", 13, 5), ("reconversion/", 7, 0)):

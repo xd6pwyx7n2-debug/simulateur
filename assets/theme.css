@@ -349,3 +349,28 @@ html body .ux-search-form input{background:transparent!important;border:0!import
  html body footer .foot-top{grid-template-columns:1fr 1fr;gap:2px 18px}
  html body footer .foot-top a{min-height:38px;font-size:13.5px}
 }
+
+/* ---------- Mobile parcours clés (02/01/2027) ----------
+   Mesuré à 360/375/390 px : débordement horizontal de l'en-tête,
+   liens de pied de page à 38 px, tableaux sans repère de défilement,
+   barre basse collée au bord, recherche trop basse clavier ouvert. */
+@media(max-width:640px){
+  html body footer .foot-top a{min-height:44px}
+  .skip-link{min-height:44px;display:inline-flex;align-items:center}
+  nav[aria-label="Fil d'Ariane"] a, .breadcrumb a{min-height:44px;display:inline-flex;align-items:center}
+  .ux-search-overlay{padding-top:4vh}
+  #ux-q-list{max-height:calc(100dvh - 210px)}
+  #sd-suite{bottom:calc(12px + env(safe-area-inset-bottom))}
+  body.sd-has-bar{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  .table-wrap{position:relative;box-shadow:inset -18px 0 14px -14px rgba(27,31,42,.35)}
+  .table-wrap table th:first-child,.table-wrap table td:first-child{position:sticky;left:0;background:#fffdf8;z-index:1}
+  input[type="text"],input[type="number"],input[type="search"],input[type="email"],input[type="tel"],input[type="date"],select,textarea{font-size:16px}
+}
+@media(max-width:430px){
+  .sd-menu-on .sd-burger{padding:0 12px;gap:8px;min-height:46px}
+  header .brand,header .logo{min-width:0;flex-shrink:1}
+  .ux-trust{flex-wrap:wrap;row-gap:2px}
+}
+body.sd-kbd #sd-suite{display:none!important}
+.sd-anchors{display:none}
+@media(max-width:640px){.sd-anchors{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}.sd-anchors a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid #e3d9c2;border-radius:99px;background:#fffdf8;color:#1b1f2a;font-weight:700;font-size:.92rem;text-decoration:none}}
