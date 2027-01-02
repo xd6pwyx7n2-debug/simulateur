@@ -723,3 +723,16 @@ main>article.lt-main{background:transparent;border:0!important;box-shadow:none!i
 .lt-env{margin-top:14px;padding:12px 16px;border-radius:14px;background:#fff;border:1.5px solid #ddd2b9;font-size:.92rem;color:#2a2f3c}.lt-env strong{display:block;margin-bottom:2px;color:#1b1f2a}
 .lt-suite{margin-top:14px}.lt-suite strong{display:block;margin-bottom:8px;font-size:.95rem}.lt-suite button{margin:0 8px 8px 0;min-height:40px;padding:0 14px;border:1.5px solid #c8321e;border-radius:99px;background:#fff;color:#a32616;font:700 .88rem Inter,sans-serif;cursor:pointer}.lt-suite button:hover{background:#c8321e;color:#fff}
 .lt-ics{margin-top:10px;padding:10px 16px;border-radius:12px;border:1.5px solid #c9bfa6;background:#fff;color:#a32616;font-weight:800;font:inherit;font-weight:800;cursor:pointer}.lt-more{margin:0 0 22px}.lt-more>summary{cursor:pointer;padding:14px 18px;border:1.5px solid #ddd2b9;border-radius:16px;background:#fff;font-weight:800;color:#a32616;list-style:none}.lt-more[open]>summary{margin-bottom:14px}
+
+/* Partage sans données : dialogue d'aperçu exact avant envoi */
+#sd-share-dialog{position:fixed;inset:0;z-index:1200;background:rgba(20,16,12,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+.sd-share-card{background:var(--surface,#fffdf9);color:var(--text,#241d16);border-radius:18px;max-width:520px;width:100%;max-height:88vh;overflow:auto;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.sd-share-card h2{margin:0 0 8px;font-size:1.15rem}
+.sd-share-preview{white-space:pre-wrap;word-break:break-word;background:rgba(127,90,60,.10);border:1px solid rgba(127,90,60,.30);border-radius:12px;padding:12px;font:500 .92rem/1.5 Inter,sans-serif;margin:12px 0}
+.sd-share-check{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:8px 0;cursor:pointer}
+.sd-share-check input{width:22px;height:22px;flex:none;margin-top:1px}
+.sd-share-warn{background:#fdf0e6;border-left:4px solid #c8641e;border-radius:8px;padding:10px 12px}
+.sd-share-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;padding-bottom:env(safe-area-inset-bottom)}
+.sd-share-btns button{min-height:44px;padding:11px 18px;border-radius:12px;border:1.5px solid rgba(127,90,60,.45);background:transparent;color:inherit;font:700 .92rem Inter,sans-serif;cursor:pointer}
+.sd-share-btns .sd-share-send{background:#c8321e;border-color:#c8321e;color:#fff}
+@media(min-width:640px){#sd-share-dialog{align-items:center}}

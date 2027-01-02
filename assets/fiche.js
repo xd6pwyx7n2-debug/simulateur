@@ -24,7 +24,7 @@
     setTimeout(function(){window.print()},60);
   }
   function share(){
-    var d={title:document.title,text:(art.querySelector("h1")||{}).textContent+" : fiche de révision SimuDroit",url:location.href.split("#")[0]};
+    var d={title:document.title,text:(art.querySelector("h1")||{}).textContent+" : fiche de révision SimuDroit",url:location.origin+location.pathname};
     if(navigator.share){navigator.share(d).catch(function(){});return}
     var copy=function(){say("Lien copié : collez-le où vous voulez.")};
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(d.url).then(copy,function(){say(d.url)})}else{say(d.url)}
