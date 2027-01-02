@@ -270,7 +270,7 @@
       '<div class="meta"><span class="pr-chip">' + esc(when) + '</span> <span class="pr-chip">Réf. ' + esc(ref) + '</span> Simulation réalisée sur SimuDroit</div>' +
       '<h2>Données saisies</h2><table>' + rows + '</table>' +
       '<h2>Résultat de l\'estimation</h2><div class="print-result">' + res.innerHTML + '</div>' +
-      '<div class="disclaimer"><strong>Important.</strong> Ce récapitulatif est une estimation indicative calculée à partir des règles générales du droit du travail (paramètres vérifiés en octobre 2026) et des seules données saisies. ' +
+      '<div class="disclaimer"><strong>Important.</strong> Ce récapitulatif est une estimation indicative calculée à partir des règles générales du droit du travail (paramètres vérifiés en janvier 2027) et des seules données saisies. ' +
       "Il n'a pas de valeur juridique : ce n'est ni une attestation, ni un calcul officiel, ni un avis juridique. Votre convention collective, votre contrat, vos bulletins de paie et les textes applicables prévalent. " +
       "En cas de désaccord, rapprochez-vous de votre employeur, de l'inspection du travail, d'un syndicat ou d'un avocat.</div>" +
       '<div class="foot"><span>Formules et sources : https://simudroit.fr/methode-et-sources/</span><span>Simulation : ' + esc(location.href.split("#")[0]) + '</span></div>';
@@ -289,6 +289,9 @@
       buildPrint();
       window.print();
     });
+    /* Ctrl+P / menu Imprimer : sans ceci, la feuille d'impression ne montrait
+       que #sd-print, jamais construit, donc une page blanche. */
+    window.addEventListener("beforeprint", function () { buildPrint(); });
     actions.appendChild(pb);
 
     function resultText() {

@@ -598,3 +598,14 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 
 /* Shell UX global : recherche partout, navigation épurée, confiance (ux.js) */
 (function(){try{var s=document.createElement("script");s.src="/assets/ux.js";s.defer=true;document.head.appendChild(s);}catch(e){}})();
+
+/* Impression/PDF : ouvrir les sections repliées pour que le contenu imprimé
+   soit complet, puis les refermer. */
+(function(){
+  window.addEventListener("beforeprint",function(){
+    document.querySelectorAll("details:not([open])").forEach(function(d){d.setAttribute("data-sd-print-open","1");d.open=true;});
+  });
+  window.addEventListener("afterprint",function(){
+    document.querySelectorAll("details[data-sd-print-open]").forEach(function(d){d.open=false;d.removeAttribute("data-sd-print-open");});
+  });
+})();

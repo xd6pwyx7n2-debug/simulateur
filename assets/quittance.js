@@ -3,6 +3,7 @@
 var $=function(s,r){return(r||document).querySelector(s);},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
 var KEY="sd-quittance-v1";
 function E(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function safeImg(u){return /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(u||"")?u:"";}
 function dfr(s){if(!s)return"";var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);return m?m[3]+"/"+m[2]+"/"+m[1]:s;}
 function readImg(file,max,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,max/Math.max(im.width,im.height)),w=Math.max(1,Math.round(im.width*k)),h=Math.max(1,Math.round(im.height*k)),c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d");var png=/png|webp|gif|svg/.test(file.type);if(!png){x.fillStyle="#fff";x.fillRect(0,0,w,h);}x.drawImage(im,0,0,w,h);cb(c.toDataURL(png?"image/png":"image/jpeg",.88));};im.onerror=function(){say("Image illisible");};im.src=r.result;};r.readAsDataURL(file);}
 function dataBytes(u){var b=atob(u.split(",")[1]),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
@@ -34,14 +35,14 @@ function sheet(d){
   h+='<table class="dv-s"><tr><td>Total du loyer et des charges</td><td>'+E(eur(c.t))+'</td></tr>';
   if(c.partiel)h+='<tr><td>Somme reçue</td><td>'+E(eur(c.r))+'</td></tr><tr class="dv-g"><td>Reste dû</td><td>'+E(eur(c.reste))+'</td></tr>';else h+='<tr class="dv-g"><td>Somme reçue</td><td>'+E(eur(c.r))+'</td></tr>';
   h+='</table><div class="dv-m"><p>'+E(phrase(d,c))+'</p><p>Quittance remise gratuitement au locataire (article 21 de la loi du 6 juillet 1989).</p></div>';
-  h+='<div class="dv-sig"><div><p>Le bailleur'+(d.lieu?" - fait à "+E(d.lieu):"")+(d.date?", le "+E(dfr(d.date)):"")+'</p>'+(d.sign?'<img class="dv-sign" src="'+d.sign+'" alt="Signature du bailleur">':"")+'<p class="dv-sg">Signature</p></div></div>';
+  h+='<div class="dv-sig"><div><p>Le bailleur'+(d.lieu?" - fait à "+E(d.lieu):"")+(d.date?", le "+E(dfr(d.date)):"")+'</p>'+(safeImg(d.sign)?'<img class="dv-sign" src="'+E(safeImg(d.sign))+'" alt="Signature du bailleur">':"")+'<p class="dv-sg">Signature</p></div></div>';
   return h;
 }
 function plain(d){var c=calc(d),L=[titre(c)];var p=periodeTxt(d);if(p)L.push("Période : "+p);L.push("");L.push("Bailleur : "+lines(d).join(", "));L.push("Locataire : "+[d.lnom].filter(Boolean).join(""));if(d.ladr)L.push("Logement loué : "+d.ladr);L.push("");L.push("Loyer (hors charges) : "+eur(c.l));L.push("Charges : "+eur(c.c));L.push("Total : "+eur(c.t));if(c.partiel)L.push("Reste dû : "+eur(c.reste));L.push("");L.push(phrase(d,c));L.push("");L.push("Fait"+(d.lieu?" à "+d.lieu:"")+(d.date?", le "+dfr(d.date):"")+".");return L.join("\n");}
 function draw(){var d=collect(),s=$("#dv-sheet"),t=THEMES[VAR%3];s.className="qt dvh-"+["band","bar","center"][VAR%3];s.style.cssText="--dp:"+t[0]+";--da:"+t[1]+";--ds:"+t[2]+";--df:Inter,Arial,sans-serif;--dr:6px";s.innerHTML=sheet(d);var lb=$("#qt-style-lab");if(lb)lb.textContent="Style "+(VAR%3+1)+" sur 3";save(d);}
 function save(d){var on=$("#qt-mem");if(on&&on.checked){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}}
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){return null;}}
-function setImgs(){var s=$("#qt-sign-prev");s.innerHTML=IMG.sign?'<img src="'+IMG.sign+'" alt="Signature chargée">':"";$("#qt-sign-del").hidden=!IMG.sign;}
+function setImgs(){var s=$("#qt-sign-prev");s.innerHTML=safeImg(IMG.sign)?'<img src="'+E(safeImg(IMG.sign))+'" alt="Signature chargée">':"";$("#qt-sign-del").hidden=!IMG.sign;}
 function fill(d){IMG.sign=d.sign||"";setImgs();$$("#qt-form [data-f]").forEach(function(e){if(d[e.dataset.f]!=null)e.value=d[e.dataset.f];});}
 function ymd(dt){return dt.getFullYear()+"-"+("0"+(dt.getMonth()+1)).slice(-2)+"-"+("0"+dt.getDate()).slice(-2);}
 function monthRange(y,m){return[ymd(new Date(y,m,1)),ymd(new Date(y,m+1,0))];}
