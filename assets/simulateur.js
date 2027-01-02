@@ -663,6 +663,31 @@
   var st = document.createElement("style");
   st.textContent = "header,footer,.skip-link,.sd-theme,.crumbs,.breadcrumb{display:none!important}body{padding-top:0!important}";
   document.head.appendChild(st);
+  /* Hauteur automatique : prévient la page hôte pour qu'elle ajuste l'iframe,
+     sans barre de défilement interne. Aucune donnée de calcul n'est transmise,
+     uniquement la hauteur en pixels. */
+  var derniere = 0, minuteur = null;
+  function envoyerHauteur() {
+    var h = Math.ceil(Math.max(
+      document.documentElement.scrollHeight,
+      document.body ? document.body.scrollHeight : 0));
+    if (!h || h === derniere) return;
+    derniere = h;
+    try { parent.postMessage({ type: "simudroit:hauteur", hauteur: h }, "*"); } catch (e) {}
+  }
+  function programmer() {
+    if (minuteur) return;
+    minuteur = setTimeout(function () { minuteur = null; envoyerHauteur(); }, 120);
+  }
+  window.addEventListener("load", envoyerHauteur);
+  window.addEventListener("resize", programmer);
+  document.addEventListener("click", programmer);
+  document.addEventListener("input", programmer);
+  if (window.MutationObserver && document.body) {
+    new MutationObserver(programmer).observe(document.body,
+      { childList: true, subtree: true, attributes: true });
+  }
+  [300, 900, 2000].forEach(function (d) { setTimeout(envoyerHauteur, d); });
 })();
 
 /* Lien « Un chiffre vous semble faux ? » en bas de chaque simulateur */
