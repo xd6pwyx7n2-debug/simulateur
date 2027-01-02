@@ -500,6 +500,16 @@ for _bad in ("fiche avec coquilles", "non relue en détail", "mairie, de la CCI"
     if _bad in _ldeclar: fail("guide déclaration 2027 : note interne visible (%s)" % _bad)
 _fk = _page("frais-kilometriques")
 if "n'a pas encore été publié" not in _fk or "frais payés en 2025" not in _fk: fail("frais kilométriques : statut du barème 2026 non déclaré honnêtement")
+# Été 2027 congés : règles, dates et exemple officiel
+_cp = _page("conges-payes")
+for _v in ("2,5 jours ouvrables", "30 jours ouvrables", "12 jours ouvrables continus", "24 jours ouvrables", "fractionnement", "mercredi 14 juillet", "dimanche 15 août", "15 mois", "Checklist avant de poser"):
+    if _v not in _cp: fail("congés été 2027 : mention absente (%s)" % _v)
+_gi = _g("calcul-indemnite-conges-payes")
+for _v in ("960,00", "952,38", "24 000"):
+    if _v not in _gi: fail("guide indemnité congés : exemple officiel absent (%s)" % _v)
+_vs = _g("vacances-scolaires-2026-2027-dates-zones-a-b-c")
+for _v in ("samedi 3 juillet 2027", "jeudi 2 septembre 2027"):
+    if _v not in _vs: fail("vacances scolaires été 2027 : date absente (%s)" % _v)
 # Guide litiges solde-de-con
 _lsolde = _g("solde-de-conges-payes-a-la-sortie-indemnite-compensatrice-quand-elle-est-due-calcul")
 for _v in ('F24661', 'dixième', 'maintien de salaire', '873,60', 'Limites'):
