@@ -1033,7 +1033,7 @@ main table{max-width:100%}
 .filter,.gd-chip,.lt-chip,.chip{min-height:44px}
 .gd-toc a,.toc a,.sommaire a{display:inline-flex;align-items:center;min-height:44px;padding-top:6px;padding-bottom:6px}
 .sd-explore a{min-height:44px}
-.foot-top a,.foot-links a{display:inline-flex;align-items:center;min-height:44px;padding:4px 6px}
+.foot-top a,.foot-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:4px 6px}
 .card-top .tag.tag-year{background:#1f5f4a!important;color:#f6f1e6!important;margin-left:auto}
 .card-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 input[type=range]{min-height:44px}
