@@ -610,9 +610,9 @@ for _v in ("1er septembre 2025", "100 %", "Pajemploi", "R72489", "F39152", "A183
 _ce = _g("cheque-energie-2026-montants-conditions-demander-avant-le-31-decembre")
 for _v in ("48 € et 277 €", "31 décembre 2026", "1er avril", "11 000 €", "A17885", "F33667", "chequeenergie.gouv.fr", "n'a pas pu être confirmé", "Limites"):
     if _v not in _ce: fail("guide chèque énergie : mention absente (%s)" % _v)
-# Guide Parcoursup 2027 : dates du calendrier officiel (PDF octobre 2026), source officielle, mise en garde sur les évolutions
+# Guide Parcoursup 2027 : dates du calendrier officiel, sources officielles uniquement (presse retirée le 02/01/2027), décidé contre annoncé
 _pc = _g("parcoursup-2027-calendrier-dates-cles-et-ce-qui-peut-changer")
-for _v in ("17 décembre 2026", "18 janvier", "11 mars 2027", "1er avril 2027", "1er juin 2027", "10 juin", "9 septembre 2027", "10 juillet 2027", "parcoursup.gouv.fr/sites/default/files", "source non officielle", "fait foi"):
+for _v in ("17 décembre 2026", "18 janvier", "11 mars 2027", "1er avril 2027", "1er juin 2027", "10 juin", "9 septembre 2027", "10 juillet 2027", "parcoursup.gouv.fr/sites/default/files", "enseignementsup-recherche.gouv.fr", "service-public.gouv.fr/particuliers/vosdroits/F23476", "fait foi"):
     if _v not in _pc: fail("guide Parcoursup : mention absente (%s)" % _v)
 # Sous-pages reconversion : même DA (FAQ repliable, bandeau d'action, cartes d'outils), sans liste de liens nus
 for _rp in ("bilan-de-competences", "vae", "chomage-pendant-formation", "metiers-du-soin"):
@@ -688,6 +688,35 @@ _a = open(os.path.join(ROOT, "assistant", "index.html"), encoding="utf-8").read(
 if "concernent les salariés. Pour un indépendant" in _a: fail("assistant : réponse obsolète sur les indépendants")
 for _s in ("micro-entrepreneur", "tjm-freelance", "ati-independant"):
     if "simulateur-" + _s not in _a: fail("assistant : lien vers simulateur-%s absent de la réponse sur les indépendants" % _s)
+# Jeunes / Parcoursup 2027 (02/01/2027) : hub, outil lettre au format officiel,
+# dates et réformes sourcées, décidé vs annoncé, aucun nom personnel ni capture
+# e-mail, exemples CV jeunes fictifs, maillage et bloc accueil.
+_jn = open(os.path.join(ROOT, "jeunes", "index.html"), encoding="utf-8").read()
+_pf = open(os.path.join(ROOT, "generateur-projet-formation-motive-parcoursup", "index.html"), encoding="utf-8").read()
+_pg = open(os.path.join(ROOT, "guides", "parcoursup-2027-calendrier-dates-cles-et-ce-qui-peut-changer", "index.html"), encoding="utf-8").read()
+_home = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+_cv = open(os.path.join(ROOT, "generateur-cv", "index.html"), encoding="utf-8").read()
+_cvj = open(os.path.join(ROOT, "assets", "cv.js"), encoding="utf-8").read()
+_pfj = open(os.path.join(ROOT, "assets", "parcoursup-lettre.js"), encoding="utf-8").read()
+for _v in ("18 janvier", "11 mars", "1er avril", "sous réserve de l'adoption définitive du budget", "projet de loi annoncé en janvier 2027", "justifient expressément", "refus seront expliqués", "/generateur-projet-formation-motive-parcoursup/", "/jeunes/"):
+    if _v not in _pg: fail("guide Parcoursup 2027 : mention absente (%s)" % _v)
+for _bad in ("votre mairie", "la CCI", "presse spécialisée"):
+    if _bad in _pg: fail("guide Parcoursup 2027 : mention hors sujet ou non officielle (%s)" % _bad)
+for _v in ("/guides/parcoursup-2027-calendrier-dates-cles-et-ce-qui-peut-changer/", "/generateur-projet-formation-motive-parcoursup/", "/generateur-cv/", "/modele-lettre-demande-apprentissage/", "/modele-lettre-demande-de-stage/", "/modele-lettre-candidature-ecole-formation/", "sans capture d'adresse e-mail"):
+    if _v not in _jn: fail("hub jeunes : lien ou mention absent (%s)" % _v)
+for _v in ("pf-formation", "pf-projet", "pf-parcours", "pf-pourquoi", "pf-methode", "pf-plafond", "pf-count", "sans date, sans en-tête", "1 500 caractères", "pas reconfirmé pour 2027", "1er avril 2027"):
+    if _v not in _pf: fail("outil projet de formation motivé : élément absent (%s)" % _v)
+if re.search(r"fetch\(|XMLHttpRequest|sendBeacon|localStorage", _pfj): fail("outil Parcoursup : le script ne doit ni envoyer ni mémoriser de données")
+for _v in ("cv-example-alternance", "cv-example-stage", "cv-example-ecole", "Premier CV, sans expérience", "elle reste sur votre appareil"):
+    if _v not in _cv: fail("générateur CV jeunes : élément absent (%s)" % _v)
+if "Ce générateur n'en intègre pas" in _cv or "Ce générateur n&#x27;en intègre pas" in _cv: fail("générateur CV : contradiction photo à corriger")
+for _v in ("EX_ALTERNANCE", "EX_STAGE", "EX_ECOLE", "exemple fictif"):
+    if _v not in _cvj: fail("exemples CV jeunes : élément absent (%s)" % _v)
+for _v in ('id="jeunes"', "Alternance, stage, Parcoursup : préparez votre rentrée", "/jeunes/", "/generateur-projet-formation-motive-parcoursup/"):
+    if _v not in _home: fail("accueil : bloc jeunes absent (%s)" % _v)
+for _src in ("modele-lettre-demande-apprentissage", "modele-lettre-demande-de-stage", "modele-lettre-candidature-ecole-formation", "documents-a-generer", "modeles-de-lettres"):
+    _h = open(os.path.join(ROOT, _src, "index.html"), encoding="utf-8").read()
+    if "/jeunes/" not in _h: fail("maillage jeunes : lien vers /jeunes/ absent depuis %s" % _src)
 print("Contrôles statiques :", len(pages), "pages,", len(locs), "URL de sitemap")
 
 # Affiliation encadrée : emplacements uniquement sur les pages employeur/indépendant

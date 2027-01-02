@@ -196,6 +196,25 @@ var EX={prenom:"Camille",nom:"Durand",titre:"Chargée de communication digitale"
  exp:[{poste:"Chargée de communication",org:"Agence Lumière (exemple)",lieu:"Lyon",deb:"09/2021",fin:"Aujourd'hui",miss:"Pilotage de 3 campagnes par trimestre pour 12 clients\nHausse de 25 % du trafic organique grâce à une refonte éditoriale\nAnimation d'une équipe de 4 freelances"},
   {poste:"Assistante communication",org:"Groupe Horizon (exemple)",lieu:"Grenoble",deb:"10/2019",fin:"08/2021",miss:"Création des newsletters mensuelles (28 000 abonnés)\nGestion des réseaux sociaux et du calendrier éditorial"}],
  edu:[{dipl:"Master Communication et médias",ecole:"Université (exemple)",per:"2017 – 2019",det:"Mention bien, mémoire sur les stratégies de contenu"},{dipl:"Licence Information-communication",ecole:"Université (exemple)",per:"2014 – 2017",det:""}]};
+
+var EX_ALTERNANCE={prenom:"Léa",nom:"Exemple",titre:"Apprentie assistante commerciale, BTS Négociation et digitalisation de la relation client",email:"lea.exemple@exemple.fr",tel:"06 00 00 00 00",ville:"Nantes (44)",web:"",
+ profil:"Admise en BTS Négociation et digitalisation de la relation client à la rentrée de septembre 2027, je cherche une entreprise pour mon alternance. À l'aise au contact des clients, organisée et ponctuelle, je veux apprendre la vente et le suivi client en situation réelle, au rythme de l'alternance.",
+ comp:"Relation client et accueil\nBureautique : traitement de texte, tableur, messagerie\nRéseaux sociaux\nOrganisation et suivi de dossiers",langues:"Anglais : B1",interets:"Handball en club, bénévolat associatif",permis:"Permis B en cours",
+ exp:[{poste:"Stage de découverte en magasin",org:"Magasin de sport (exemple fictif)",lieu:"Nantes",deb:"06/2026",fin:"06/2026",miss:"Accueil et orientation des clients\nRangement et mise en rayon\nObservation de la caisse et des inventaires"},
+  {poste:"Emploi saisonnier, aide aux ventes",org:"Boutique saisonnière (exemple fictif)",lieu:"La Baule",deb:"07/2026",fin:"08/2026",miss:"Conseil aux clients pendant la saison estivale\nTenue de la cabine d'essayage et réassort"}],
+ edu:[{dipl:"Baccalauréat professionnel Métiers du commerce et de la vente",ecole:"Lycée professionnel (exemple fictif)",per:"2024 – 2027",det:"Mention assez bien visée, projet de chef-d'œuvre sur l'accueil client"}]};
+var EX_STAGE={prenom:"Noah",nom:"Exemple",titre:"Stagiaire en communication, licence Information et communication",email:"noah.exemple@exemple.fr",tel:"06 00 00 00 00",ville:"Lille (59)",web:"",
+ profil:"Étudiant en deuxième année de licence Information et communication, je cherche un stage de huit semaines au printemps 2027 pour découvrir la communication d'une organisation au quotidien. Je rédige vite et proprement, et je sais adapter un message à son public.",
+ comp:"Rédaction et relecture\nRéseaux sociaux et calendrier de publication\nMontage photo et vidéo simple\nTravail en groupe et respect des délais",langues:"Anglais : B2",interets:"Photographie, radio étudiante",permis:"",
+ exp:[{poste:"Projet tutoré : campagne de communication",org:"Université (exemple fictif)",lieu:"Lille",deb:"09/2026",fin:"12/2026",miss:"Conception d'une campagne pour une association étudiante\nRédaction de 12 publications et suivi des retours"},
+  {poste:"Bénévole communication",org:"Association sportive (exemple fictif)",lieu:"Lille",deb:"01/2025",fin:"Aujourd'hui",miss:"Publication des résultats et des photos de matchs\nAide à l'organisation de deux tournois"}],
+ edu:[{dipl:"Licence Information et communication, deuxième année",ecole:"Université (exemple fictif)",per:"2025 – 2028",det:"Options médias numériques et écriture journalistique"}]};
+var EX_ECOLE={prenom:"Inès",nom:"Exemple",titre:"Candidate en licence de droit, rentrée 2027",email:"ines.exemple@exemple.fr",tel:"06 00 00 00 00",ville:"Bordeaux (33)",web:"",
+ profil:"Élève de terminale générale, je candidate en licence de droit à la rentrée 2027. Mes spécialités et mes engagements au lycée m'ont donné le goût de l'argumentation, de la recherche documentaire et de l'écriture précise.",
+ comp:"Argumentation écrite et orale\nRecherche documentaire\nSynthèse de textes longs\nTravail régulier et organisation",langues:"Espagnol : B1\nAnglais : B1",interets:"Journal du lycée, débat, lecture",permis:"",
+ exp:[{poste:"Stage d'observation",org:"Cabinet d'avocats (exemple fictif)",lieu:"Bordeaux",deb:"02/2026",fin:"02/2026",miss:"Observation d'audiences et de rendez-vous clients\nClassement de dossiers et découverte des métiers du droit"},
+  {poste:"Rédactrice au journal du lycée",org:"Lycée (exemple fictif)",lieu:"Bordeaux",deb:"09/2025",fin:"Aujourd'hui",miss:"Rédaction d'articles sur la vie du lycée\nRelecture des articles des autres élèves"}],
+ edu:[{dipl:"Baccalauréat général, spécialités histoire-géographie, géopolitique et sciences politiques et humanités, littérature et philosophie",ecole:"Lycée (exemple fictif)",per:"2024 – 2027",det:"Option droit et grands enjeux du monde contemporain"}]};
 /* ---------- exports ---------- */
 function plainText(d){
   var o=[],nm=(d.prenom+" "+d.nom).trim();if(nm)o.push(nm.toUpperCase());if(d.titre)o.push(d.titre);
@@ -273,6 +292,10 @@ function init(){
   $("#add-exp").addEventListener("click",function(){var f=addRep("exp");f.querySelector("input").focus();draw();});
   $("#add-edu").addEventListener("click",function(){var f=addRep("edu");f.querySelector("input").focus();draw();});
   $("#cv-example").addEventListener("click",function(){fill(EX);draw();status("Exemple chargé : remplacez-le par vos informations");});
+  var exBtn=function(id,data,label){var b=$(id);if(b)b.addEventListener("click",function(){fill(data);draw();status(label+" chargé : exemple fictif, remplacez chaque ligne par votre parcours réel");});};
+  exBtn("#cv-example-alternance",EX_ALTERNANCE,"Exemple alternance");
+  exBtn("#cv-example-stage",EX_STAGE,"Exemple stage");
+  exBtn("#cv-example-ecole",EX_ECOLE,"Exemple école et Parcoursup");
   $("#f-photo").addEventListener("change",function(e){readPhoto(e.target.files&&e.target.files[0]);});
   $("#cv-photo-del").addEventListener("click",function(){setPhoto("");draw();status("Photo retirée");});
   $("#cv-clear").addEventListener("click",function(){fill({});setPhoto("");draw();status("Formulaire vidé");});

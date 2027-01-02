@@ -5,6 +5,14 @@ import glob, html, json, os, re, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 # mots que les visiteurs tapent et qui ne figurent pas forcément dans le titre
 SYN = {
+    "jeunes": "jeunes lyceen etudiant parcoursup alternance apprentissage stage premier emploi premier cv bourse logement rentree",
+    "generateur-projet-formation-motive-parcoursup": "parcoursup projet de formation motive lettre de motivation parcoursup 1500 caracteres voeu formation exemple generateur",
+    "guides/parcoursup-2027-calendrier-dates-cles-et-ce-qui-peut-changer": "parcoursup 2027 calendrier dates voeux 18 janvier 11 mars 1er avril reformes lettre motivation apprentissage phase complementaire",
+    "generateur-cv": "cv curriculum vitae generateur cv gratuit alternance stage ecole parcoursup premier emploi sans experience pdf word",
+    "modele-lettre-demande-apprentissage": "lettre candidature apprentissage alternance apprenti entreprise cfa diplome lettre motivation alternance",
+    "modele-lettre-demande-de-stage": "lettre demande stage stagiaire convention gratification periode duree candidature stage",
+    "modele-lettre-candidature-ecole-formation": "lettre motivation ecole formation candidature ecole hors parcoursup admission",
+
     "faire-le-point-reconversion": "reconversion professionnelle bilan de competences orientation changer de metier projet professionnel cep pistes plan d action",
     "ouvrir-un-salon-de-coiffure-demarches-etape-par-etape": "coiffeur coiffure salon ouvrir un salon de coiffure cap bp qualification affichage prix",
     "ouvrir-un-food-truck-demarches-etape-par-etape": "food truck camion restauration ambulante commerçant ambulant ouvrir un food truck hygiene",
