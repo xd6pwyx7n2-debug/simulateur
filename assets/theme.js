@@ -609,3 +609,9 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     document.querySelectorAll("details[data-sd-print-open]").forEach(function(d){d.open=false;d.removeAttribute("data-sd-print-open");});
   });
 })();
+
+/* Clavier mobile ouvert : la barre basse ne doit pas masquer le champ ni le bouton. */
+(function(){function on(){document.body.classList.add("sd-kbd")}function off(){document.body.classList.remove("sd-kbd")}
+document.addEventListener("focusin",function(e){var t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.tagName==="SELECT"))on()});
+document.addEventListener("focusout",function(){setTimeout(off,120)});
+if(window.visualViewport){var base=window.visualViewport.height;window.visualViewport.addEventListener("resize",function(){var h=window.visualViewport.height;if(h<base-120)on();else{off();base=Math.max(base,h)}})}})();
