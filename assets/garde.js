@@ -3,6 +3,7 @@
 var $=function(s,r){return(r||document).querySelector(s);},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
 var KEY="sd-garde-v1";
 function E(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function safeImg(u){return /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(u||"")?u:"";}
 function dfr(s){if(!s)return"";var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);return m?m[3]+"/"+m[2]+"/"+m[1]:s;}
 var LAY=["classic","band","side","frame"],LAYN=["Classique centré","Bandeau","Barre latérale","Cadre"];
 var PAL=[["#1f2a6b","#e8590c","#eef0fb"],["#0f6b63","#2fb8a8","#eaf7f5"],["#3b3b45","#b8860b","#f4f2ee"]];
@@ -22,7 +23,7 @@ function blocks(d){
 }
 function sheet(d){
   var B=blocks(d),per=periode(d);
-  var lg=function(u,c,a){return u?'<img class="gp-logo '+c+'" src="'+u+'" alt="'+a+'">':'<span></span>';};
+  var lg=function(u,c,a){return safeImg(u)?'<img class="gp-logo '+c+'" src="'+E(safeImg(u))+'" alt="'+a+'">':'<span></span>';};
   var h='<div class="gp-in"><div class="gp-top">'+lg(d.logoEtab,"gp-l1","Logo de l'établissement")+lg(d.logoEnt,"gp-l2","Logo de l'entreprise")+'</div>';
   h+='<div class="gp-mid"><p class="gp-doc">'+E(d.doc||"Rapport de stage")+'</p>'+(d.titre?'<h2 class="gp-title">'+E(d.titre)+'</h2>':"")+(per?'<p class="gp-per">'+E(per)+(d.ent?" - "+E(d.ent):"")+'</p>':"")+'</div>';
   h+='<div class="gp-who">'+B.map(function(b){return'<div><strong>'+E(b[0])+'</strong>'+b[1].map(function(x,i){return'<span'+(i===0?' class="gp-n"':"")+'>'+E(x)+'</span>';}).join("")+'</div>';}).join("")+'</div>';
@@ -34,7 +35,7 @@ function plain(d){var L=[(d.doc||"Rapport de stage").toUpperCase()];if(d.titre)L
 function draw(){var d=collect(),s=$("#gp-sheet"),l=VAR%4,p=PAL[Math.floor(VAR/4)%3];s.className="gph-"+LAY[l];s.style.cssText="--gp:"+p[0]+";--ga:"+p[1]+";--gs:"+p[2]+";";s.innerHTML=sheet(d);var lb=$("#gp-style-lab");if(lb)lb.textContent="Style "+(VAR%12+1)+" sur 12 : "+LAYN[l];save(d);}
 function save(d){var on=$("#gp-mem");if(on&&on.checked){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}}
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){return null;}}
-function setImgs(){[["ent","#gp-ent-prev","#gp-ent-del","Logo de l'entreprise chargé"],["etab","#gp-etab-prev","#gp-etab-del","Logo de l'établissement chargé"]].forEach(function(a){var p=$(a[1]);p.innerHTML=IMG[a[0]]?'<img src="'+IMG[a[0]]+'" alt="'+a[3]+'">':"";$(a[2]).hidden=!IMG[a[0]];});}
+function setImgs(){[["ent","#gp-ent-prev","#gp-ent-del","Logo de l'entreprise chargé"],["etab","#gp-etab-prev","#gp-etab-del","Logo de l'établissement chargé"]].forEach(function(a){var p=$(a[1]);p.innerHTML=safeImg(IMG[a[0]])?'<img src="'+E(safeImg(IMG[a[0]]))+'" alt="'+a[3]+'">':"";$(a[2]).hidden=!IMG[a[0]];});}
 function fill(d){IMG.ent=d.logoEnt||"";IMG.etab=d.logoEtab||"";setImgs();$$("#gp-form [data-f]").forEach(function(e){if(d[e.dataset.f]==null)return;if(e.type==="checkbox")e.checked=!!d[e.dataset.f];else e.value=d[e.dataset.f];});}
 function example(){fill({doc:"Rapport de stage",titre:"Découverte du service logistique et optimisation du suivi des commandes",nom:"Camille Martin",formation:"BUT Gestion des entreprises et des administrations, 2e année",etab:"IUT exemple",annee:"2026-2027",debut:"2027-04-12",fin:"2027-06-18",ent:"Entreprise Exemple",service:"Service logistique",entadr:"12 rue des Lilas, 69000 Lyon",tuteur:"M. Jean Dupont",ref:"Mme Claire Bernard",date:"",conf:false,logoEnt:"",logoEtab:""});draw();}
 function saveBlob(b,n){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);}

@@ -135,6 +135,20 @@ while _i < len(_og) - 9:
     _i += 2 + int.from_bytes(_og[_i + 2:_i + 4], "big")
 else:
     fail("og-image.jpg : dimensions introuvables")
+# Sécurité XSS + impression (02/01/2027) : les images restaurées du stockage
+# local (logo, signature, photo) ne doivent jamais repartir en HTML sans
+# validation data:image et échappement, et Ctrl+P doit construire le
+# récapitulatif (sinon page blanche, la feuille print ne montre que #sd-print).
+for _js in sorted(glob.glob(os.path.join(ROOT, "assets", "*.js"))):
+    _c = open(_js, encoding="utf-8").read()
+    for _bad in re.findall(r'src="\'\+(?:d\.|IMG|u\b)[^)]*\+\'"', _c):
+        fail("%s : src image non validé/échappé (XSS) : %s" % (os.path.relpath(_js, ROOT), _bad[:80]))
+    if "document.write" in _c or "insertAdjacentHTML" in _c:
+        fail("%s : document.write/insertAdjacentHTML interdit" % os.path.relpath(_js, ROOT))
+_sim = open(os.path.join(ROOT, "assets", "simulateur.js"), encoding="utf-8").read()
+if "beforeprint" not in _sim: fail("simulateur.js : beforeprint absent, Ctrl+P imprimerait une page blanche")
+_th = open(os.path.join(ROOT, "assets", "theme.js"), encoding="utf-8").read()
+if "data-sd-print-open" not in _th: fail("theme.js : ouverture des details à l'impression absente")
 # Anti-troncature (retour du 01/01/2027 : hero « Méthode et sources » coupé sur mobile) :
 # aucun clamp/ellipsis CSS sur du contenu, meta complètes et courtes, intros et
 # paragraphes jamais terminés par des points de suspension.

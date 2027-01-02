@@ -1043,3 +1043,15 @@ label:has(>input[type=checkbox]),label:has(>input[type=radio]){min-height:44px}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+@media print{
+  header,footer,.sd-explore,.sd-news,.ux-trust,.ux-search-btn,.sd-theme,.sd-burger,.sd-unikt{display:none!important}
+  body{background:#fff!important;color:#111!important}
+  main{max-width:none!important;padding:0!important}
+  a{color:#111!important;text-decoration:none!important}
+  h2,h3{break-after:avoid}
+  tr,li{break-inside:avoid}
+  table{break-inside:auto}
+  img{max-width:100%!important}
+  @page{size:A4;margin:14mm}
+}

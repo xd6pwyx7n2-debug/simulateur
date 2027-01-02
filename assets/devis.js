@@ -3,6 +3,7 @@
 var $=function(s,r){return(r||document).querySelector(s);},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
 var KEY="sd-devis-v1";
 function E(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function safeImg(u){return /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(u||"")?u:"";}
 function num(v){v=parseFloat(String(v).replace(",","."));return isFinite(v)?v:0;}
 function eur(n){return n.toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2}).replace(/[  ]/g," ")+" €";}
 function dfr(s){if(!s)return"";var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);return m?m[3]+"/"+m[2]+"/"+m[1]:s;}
@@ -57,7 +58,7 @@ function sheet(d){
   var c=calc(d),a=ACT[d.activite]||ACT.aut,acc=acompte(d,c);
   var prest=[d.nom,d.forme,d.adresse,d.siren?"SIREN : "+d.siren:"",(!c.fr&&d.tvanum)?"TVA intracommunautaire : "+d.tvanum:"",d.assur?"Assurance professionnelle : "+d.assur:"",d.tel,d.email].filter(Boolean);
   var cli=[d.cnom,d.cadr,d.lieu?"Lieu d'exécution : "+d.lieu:""].filter(Boolean);
-  var h='<div class="dv-top"><div class="dv-p">'+(d.logo?'<img class="dv-logo" src="'+d.logo+'" alt="Logo de l\'entreprise">':"")+prest.map(function(x,i){return i===0?"<strong>"+E(x)+"</strong>":"<span>"+E(x)+"</span>";}).join("")+'</div><div class="dv-c"><p class="dv-h">DEVIS'+(d.num?" n° "+E(d.num):"")+'</p><p>Date : '+E(dfr(d.date))+'</p>'+(d.valid?'<p>Valable '+E(d.valid)+' jours à compter de sa date</p>':"")+'<p>'+(d.payant?'Devis payant : '+E(eur(num(d.cout))):"Devis gratuit")+'</p></div></div>';
+  var h='<div class="dv-top"><div class="dv-p">'+(safeImg(d.logo)?'<img class="dv-logo" src="'+E(safeImg(d.logo))+'" alt="Logo de l\'entreprise">':"")+prest.map(function(x,i){return i===0?"<strong>"+E(x)+"</strong>":"<span>"+E(x)+"</span>";}).join("")+'</div><div class="dv-c"><p class="dv-h">DEVIS'+(d.num?" n° "+E(d.num):"")+'</p><p>Date : '+E(dfr(d.date))+'</p>'+(d.valid?'<p>Valable '+E(d.valid)+' jours à compter de sa date</p>':"")+'<p>'+(d.payant?'Devis payant : '+E(eur(num(d.cout))):"Devis gratuit")+'</p></div></div>';
   h+='<div class="dv-cl"><strong>Client</strong>'+cli.map(function(x){return"<span>"+E(x)+"</span>";}).join("")+'</div>';
   if(d.objet)h+='<p class="dv-obj"><strong>Objet :</strong> '+E(d.objet)+'</p>';
   var meta=[];if(d.debut)meta.push("Début prévu : "+dfr(d.debut));if(d.duree)meta.push("Durée estimée : "+d.duree);if(d.horaire)meta.push("Taux horaire de main-d'œuvre : "+d.horaire+" TTC");if(d.depl)meta.push("Frais de déplacement : "+d.depl);
@@ -76,7 +77,7 @@ function sheet(d){
   a.extra.forEach(function(x){m.push(x);});
   if(d.mentions)m.push(d.mentions);
   if(m.length)h+='<div class="dv-m">'+m.map(function(x){return"<p>"+E(x)+"</p>";}).join("")+'</div>';
-  h+='<div class="dv-sig"><div><p>Le professionnel</p>'+(d.sign?'<img class="dv-sign" src="'+d.sign+'" alt="Signature du professionnel">':"")+'<p class="dv-sg">Date et signature</p></div><div><p>Le client : « Bon pour accord »</p><p class="dv-sg">Date et signature</p></div></div>';
+  h+='<div class="dv-sig"><div><p>Le professionnel</p>'+(safeImg(d.sign)?'<img class="dv-sign" src="'+E(safeImg(d.sign))+'" alt="Signature du professionnel">':"")+'<p class="dv-sg">Date et signature</p></div><div><p>Le client : « Bon pour accord »</p><p class="dv-sg">Date et signature</p></div></div>';
   return h;
 }
 function plain(d){
@@ -91,7 +92,7 @@ function plain(d){
 function draw(){var d=collect(),th=theme(d),s=$("#dv-sheet");s.className="dvh-"+th.t.h;s.style.cssText="--dp:"+th.c[0]+";--da:"+th.c[1]+";--ds:"+th.c[2]+";--df:"+th.t.f+";--dr:"+th.t.r;s.innerHTML=sheet(d);var lb=$("#dv-style-lab");if(lb)lb.textContent="Style "+(VAR%3+1)+" sur 3, adapté à : "+(ACT[d.activite]||ACT.aut).n;var a=ACT[d.activite]||ACT.aut;$("#dv-notes").innerHTML=a.notes.map(function(x){return"<li>"+E(x)+"</li>";}).join("");save(d);}
 function save(d){var on=$("#dv-mem");if(on&&on.checked){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}}
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){return null;}}
-function setImgs(){var l=$("#dv-logo-prev"),s=$("#dv-sign-prev");if(l){l.innerHTML=IMG.logo?'<img src="'+IMG.logo+'" alt="Logo chargé">':"";$("#dv-logo-del").hidden=!IMG.logo;}if(s){s.innerHTML=IMG.sign?'<img src="'+IMG.sign+'" alt="Signature chargée">':"";$("#dv-sign-del").hidden=!IMG.sign;}}
+function setImgs(){var l=$("#dv-logo-prev"),s=$("#dv-sign-prev");if(l){l.innerHTML=safeImg(IMG.logo)?'<img src="'+E(safeImg(IMG.logo))+'" alt="Logo chargé">':"";$("#dv-logo-del").hidden=!IMG.logo;}if(s){s.innerHTML=safeImg(IMG.sign)?'<img src="'+E(safeImg(IMG.sign))+'" alt="Signature chargée">':"";$("#dv-sign-del").hidden=!IMG.sign;}}
 function fill(d){IMG.logo=d.logo||"";IMG.sign=d.sign||"";setImgs();$$("#dv-form [data-f]").forEach(function(e){if(d[e.dataset.f]==null)return;if(e.type==="checkbox")e.checked=!!d[e.dataset.f];else e.value=d[e.dataset.f];});$("#dv-lignes").innerHTML="";LIGNES=0;(d.lignes&&d.lignes.length?d.lignes:[{}]).forEach(ligne);toggle();}
 function toggle(){$("#dv-cout-w").hidden=!$('[data-f="payant"]').checked;$("#dv-tvanum-w").hidden=$('[data-f="franchise"]').checked;}
 function today(){var t=new Date();return t.getFullYear()+"-"+("0"+(t.getMonth()+1)).slice(-2)+"-"+("0"+t.getDate()).slice(-2);}
