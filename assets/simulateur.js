@@ -335,38 +335,105 @@
     });
     actions.appendChild(cb);
 
-    if (navigator.share) {
-      var sb = document.createElement("button");
-      sb.type = "button";
-      sb.className = "sd-secondary";
-      sb.textContent = "Partager";
-      sb.addEventListener("click", function () {
-        navigator.share({ title: document.title, text: resultText(), url: location.href.split("#")[0] }).catch(function () {});
-      });
-      actions.appendChild(sb);
+    /* Partage sans données (02/01/2027) : le lien partagé est toujours
+       l'adresse propre de l'outil, sans paramètre ni fragment. Aucune saisie
+       ne part jamais. Le résultat principal ne part que si la case prévue,
+       décochée par défaut, est cochée après lecture de l'aperçu exact. */
+    function cleanUrl() { return location.origin + location.pathname; }
+    function mainResult() {
+      var m = result.querySelector(".result-main");
+      var t = result.querySelector(".result-title");
+      var v = m ? (m.textContent || "").replace(/\s+/g, " ").trim() : "";
+      if (!v || v === "–" || v === "-") return "";
+      return ((t ? (t.textContent || "").replace(/\s+/g, " ").trim() + " : " : "") + v);
     }
-
-    /* Lien partageable : les valeurs saisies sont placées dans l'adresse, uniquement quand vous copiez le lien */
-    var lb = document.createElement("button");
-    lb.type = "button";
-    lb.className = "sd-secondary";
-    lb.textContent = "Copier le lien du calcul";
-    lb.addEventListener("click", function () {
-      var url = shareUrl();
+    function shareText(includeResult) {
+      var h = document.querySelector("h1");
+      var name = h ? h.textContent.replace(/\s+/g, " ").trim() : "SimuDroit";
+      var txt = name + " : outil gratuit SimuDroit, sans inscription, vos données restent dans votre navigateur.";
+      if (includeResult) {
+        var r = mainResult();
+        if (r) txt += "\nMon résultat : " + r + " (estimation indicative, sans valeur juridique).";
+      }
+      return txt + "\n" + cleanUrl();
+    }
+    function copyText(txt, btn, okLabel, backLabel) {
       function done(ok) {
-        lb.textContent = ok ? "Lien copié" : "Copie impossible";
-        setTimeout(function () { lb.textContent = "Copier le lien du calcul"; }, 2200);
+        btn.textContent = ok ? okLabel : "Copie impossible";
+        setTimeout(function () { btn.textContent = backLabel; }, 2200);
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(false); });
+        navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { done(false); });
       } else {
         try {
           var ta = document.createElement("textarea");
-          ta.value = url; ta.style.position = "fixed"; ta.style.opacity = "0";
+          ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
           document.body.appendChild(ta); ta.select();
           var ok = document.execCommand("copy"); ta.remove(); done(ok);
         } catch (e) { done(false); }
       }
+    }
+    var isLetter = /^modele-lettre/.test(slug);
+    var sensitive = /maternite|paternite|invalidite|maladie|handicap|licenciement|saisie|surendettement|aide|rsa|chomage|deces|divorce/.test(slug);
+    function openShare() {
+      var old = document.getElementById("sd-share-dialog");
+      if (old) old.remove();
+      var box = document.createElement("div");
+      box.id = "sd-share-dialog";
+      box.setAttribute("role", "dialog");
+      box.setAttribute("aria-modal", "true");
+      box.setAttribute("aria-label", "Partager cet outil");
+      var canInclude = !isLetter && !!mainResult();
+      box.innerHTML =
+        '<div class="sd-share-card">' +
+        "<h2>Partager cet outil</h2>" +
+        "<p>Voici exactement le texte qui sera envoyé. Le lien est celui de l'outil, sans vos saisies.</p>" +
+        '<pre class="sd-share-preview"></pre>' +
+        (canInclude
+          ? '<label class="sd-share-check"><input type="checkbox" id="sd-share-include"> Inclure mon résultat principal (jamais mes saisies)</label>'
+          : (isLetter ? "<p>Seul le lien du modèle vierge est partagé : votre lettre remplie ne part jamais.</p>" : "")) +
+        (sensitive ? '<p class="sd-share-warn"><strong>Page sensible :</strong> même le seul résultat peut révéler une situation personnelle. Ne le partagez que si vous êtes certain du destinataire.</p>' : "") +
+        '<div class="sd-share-btns">' +
+        (navigator.share ? '<button type="button" class="sd-share-send">Partager</button>' : "") +
+        '<button type="button" class="sd-share-copy">Copier le texte</button>' +
+        '<button type="button" class="sd-share-close">Fermer</button>' +
+        "</div></div>";
+      document.body.appendChild(box);
+      var prev = box.querySelector(".sd-share-preview");
+      var check = box.querySelector("#sd-share-include");
+      function refresh() { prev.textContent = shareText(!!(check && check.checked)); }
+      if (check) check.addEventListener("change", refresh);
+      refresh();
+      function close() { box.remove(); }
+      box.querySelector(".sd-share-close").addEventListener("click", close);
+      box.addEventListener("click", function (e) { if (e.target === box) close(); });
+      var copyBtn = box.querySelector(".sd-share-copy");
+      copyBtn.addEventListener("click", function () {
+        copyText(shareText(!!(check && check.checked)), copyBtn, "Texte copié", "Copier le texte");
+      });
+      var sendBtn = box.querySelector(".sd-share-send");
+      if (sendBtn) sendBtn.addEventListener("click", function () {
+        var include = !!(check && check.checked);
+        navigator.share({ title: document.title, text: shareText(include).replace("\n" + cleanUrl(), ""), url: cleanUrl() })
+          .then(close).catch(function () { /* annulation : rien à signaler */ });
+      });
+      var first = check || copyBtn;
+      if (first && first.focus) first.focus();
+    }
+    window.__sdShare = { cleanUrl: cleanUrl, shareText: shareText, openShare: openShare };
+    var sb = document.createElement("button");
+    sb.type = "button";
+    sb.className = "sd-secondary";
+    sb.textContent = "Partager cet outil";
+    sb.addEventListener("click", openShare);
+    actions.appendChild(sb);
+
+    var lb = document.createElement("button");
+    lb.type = "button";
+    lb.className = "sd-secondary";
+    lb.textContent = "Copier le lien";
+    lb.addEventListener("click", function () {
+      copyText(cleanUrl(), lb, "Lien copié", "Copier le lien");
     });
     actions.appendChild(lb);
 
@@ -396,16 +463,63 @@
     result.appendChild(actions);
   }
 
-  /* ---------- Calcul partageable par lien ---------- */
-  function shareUrl() {
-    var q = [];
-    Array.prototype.forEach.call(calc.querySelectorAll("input[id], select[id], textarea[id]"), function (el) {
-      if (el.type === "button" || el.type === "submit") return;
-      var v = (el.type === "checkbox" || el.type === "radio") ? (el.checked ? "1" : "") : el.value;
-      if (v !== "" && v !== el.defaultValue) q.push(encodeURIComponent(el.id) + "=" + encodeURIComponent(v));
-    });
-    return location.origin + location.pathname + (q.length ? "?" + q.join("&") : "");
+  /* Lettres types : partager le modèle vierge seulement, jamais la lettre remplie. */
+  if (!result && /^modele-lettre/.test(slug)) {
+    var lClean = function () { return location.origin + location.pathname; };
+    var lText = function () {
+      var h = document.querySelector("h1");
+      var name = h ? h.textContent.replace(/\s+/g, " ").trim() : "Modèle de lettre";
+      return name + " : modèle gratuit SimuDroit, à compléter dans votre navigateur.\n" + lClean();
+    };
+    var lOpen = function () {
+      var old = document.getElementById("sd-share-dialog");
+      if (old) old.remove();
+      var box = document.createElement("div");
+      box.id = "sd-share-dialog";
+      box.setAttribute("role", "dialog");
+      box.setAttribute("aria-modal", "true");
+      box.setAttribute("aria-label", "Partager ce modèle");
+      box.innerHTML = '<div class="sd-share-card"><h2>Partager ce modèle</h2>' +
+        "<p>Voici exactement le texte qui sera envoyé. Seul le lien du modèle vierge est partagé : votre lettre remplie ne part jamais.</p>" +
+        '<pre class="sd-share-preview"></pre><div class="sd-share-btns">' +
+        (navigator.share ? '<button type="button" class="sd-share-send">Partager</button>' : "") +
+        '<button type="button" class="sd-share-copy">Copier le texte</button>' +
+        '<button type="button" class="sd-share-close">Fermer</button></div></div>';
+      document.body.appendChild(box);
+      box.querySelector(".sd-share-preview").textContent = lText();
+      var close = function () { box.remove(); };
+      box.querySelector(".sd-share-close").addEventListener("click", close);
+      box.addEventListener("click", function (e) { if (e.target === box) close(); });
+      var cp = box.querySelector(".sd-share-copy");
+      cp.addEventListener("click", function () {
+        var done = function (ok) { cp.textContent = ok ? "Texte copié" : "Copie impossible"; setTimeout(function () { cp.textContent = "Copier le texte"; }, 2200); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(lText()).then(function () { done(true); }, function () { done(false); });
+        else done(false);
+      });
+      var sd = box.querySelector(".sd-share-send");
+      if (sd) sd.addEventListener("click", function () {
+        navigator.share({ title: document.title, text: lText().replace("\n" + lClean(), ""), url: lClean() }).then(close).catch(function () {});
+      });
+      cp.focus();
+    };
+    window.__sdShare = { cleanUrl: lClean, shareText: function () { return lText(); }, openShare: lOpen };
+    var lActions = document.createElement("div");
+    lActions.className = "sd-actions";
+    var lBtn = document.createElement("button");
+    lBtn.type = "button";
+    lBtn.className = "sd-secondary";
+    lBtn.textContent = "Partager ce modèle";
+    lBtn.addEventListener("click", lOpen);
+    lActions.appendChild(lBtn);
+    calc.appendChild(lActions);
   }
+
+  /* ---------- Anciens liens avec paramètres ----------
+     Les liens partagés avant le 02/01/2027 contenaient les saisies dans
+     l'adresse. Ils restent lus pour ne rien casser, puis les paramètres
+     sont retirés de la barre d'adresse : ils ne doivent ni rester visibles
+     ni repartir dans un nouveau partage. Aucun nouveau lien de ce type
+     n'est produit. */
   (function applyShared() {
     if (!location.search || location.search.length < 2) return;
     var params = {}, any = false;
@@ -428,6 +542,10 @@
       var go = submitButton();
       if (go) setTimeout(function () { go.click(); }, 60);
     }
+    try {
+      var keep = /[?&]embed=1(&|$)/.test(location.search) ? "?embed=1" : "";
+      history.replaceState(null, "", location.pathname + keep);
+    } catch (e) {}
   })();
 
   /* ---------- Messages d'erreur en ligne (remplacent les boîtes alert()) ---------- */
