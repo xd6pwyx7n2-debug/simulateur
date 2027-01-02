@@ -488,6 +488,18 @@ for _v in ('F20314', '15 jours', 'après un an', 'Limites'):
 _ldeclar = _g("declaration-de-revenus-qui-doit-declarer-en-ligne-obligatoire-majoration-corriger")
 for _v in ('F358', '0,2 %', '60 €', '3 ans', 'Limites'):
     if _v not in _ldeclar: fail("guide litiges declaration- : mention absente (%s)" % _v)
+# Impôt mai/juin 2027 : années cohérentes, aucune date 2027 inventée, notes internes retirées
+_imp = _page("impot-revenu")
+for _v in ("Simulateur d'impôt sur le revenu 2027 (revenus 2026)", "11 855", "30 230", "86 438", "185 919", "1 847", "31 décembre 2029", "ne sont pas encore annoncées"):
+    if _v not in _imp: fail("impot-revenu 2027 : mention absente (%s)" % _v)
+for _bad in ("revenu 2026</h1>", "revenus 2025) avec le quotient", "Règles 2026 vérifiées"):
+    if _bad in _imp: fail("impot-revenu 2027 : mention périmée (%s)" % _bad)
+for _v in ("1AJ", "1AK", "6NS", "7DB", "7GA", "2OP", "déclaration automatique", "Dix erreurs fréquentes", "31 décembre 2029", "repère officiel de la campagne 2026"):
+    if _v not in _ldeclar: fail("guide déclaration 2027 : mention absente (%s)" % _v)
+for _bad in ("fiche avec coquilles", "non relue en détail", "mairie, de la CCI"):
+    if _bad in _ldeclar: fail("guide déclaration 2027 : note interne visible (%s)" % _bad)
+_fk = _page("frais-kilometriques")
+if "n'a pas encore été publié" not in _fk or "frais payés en 2025" not in _fk: fail("frais kilométriques : statut du barème 2026 non déclaré honnêtement")
 # Guide litiges solde-de-con
 _lsolde = _g("solde-de-conges-payes-a-la-sortie-indemnite-compensatrice-quand-elle-est-due-calcul")
 for _v in ('F24661', 'dixième', 'maintien de salaire', '873,60', 'Limites'):
