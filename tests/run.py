@@ -1279,10 +1279,29 @@ with sync_playwright() as pw:
     _mc.close()
     # accessibilité : pas d'image sans alt, de champ sans libellé, de bouton ou lien sans nom, d'identifiant en double, de contraste insuffisant
     _a11y = open(os.path.join(ROOT, "tests", "a11y_check.js"), encoding="utf-8").read()
-    for _u in ("", "simulateurs/", "simulateur-smic/", "simulateur-aide-carburant-grands-rouleurs/", "guides/smic-2026-montant-brut-net-horaire/", "guides/sortir-du-surendettement-plan-d-action-positif/", "metiers/infirmier-liberal/", "generateur-cv/", "mon-plan-de-sortie-surendettement/", "aides/", "reconversion/"):
+    for _u in ("", "simulateurs/", "simulateur-smic/", "simulateur-aide-carburant-grands-rouleurs/", "simulateur-accident-du-travail/", "simulateur-conge-maternite/", "simulateur-temps-partiel-therapeutique/", "employeurs-rh/", "methode-et-sources/", "actualites/", "guides/smic-2026-montant-brut-net-horaire/", "guides/sortir-du-surendettement-plan-d-action-positif/", "metiers/infirmier-liberal/", "generateur-cv/", "mon-plan-de-sortie-surendettement/", "aides/", "reconversion/"):
         pg.goto(LOCAL + _u); pg.wait_for_timeout(500)
-        _bad = [x for x in pg.evaluate(_a11y) if x[0] in ("img-sans-alt", "champ-sans-libelle", "bouton-sans-nom", "lien-sans-nom", "id-doublon", "h1-nombre", "contraste", "lang-absent")]
+        _bad = [x for x in pg.evaluate(_a11y) if x[0] in ("img-sans-alt", "champ-sans-libelle", "bouton-sans-nom", "lien-sans-nom", "id-doublon", "h1-nombre", "contraste", "lang-absent", "cible-petite")]
         if _bad: fail("accessibilité %s : %s" % (_u or "accueil", "; ".join("%s %s %s" % (x[0], x[1], x[2]) for x in _bad[:4])))
+    # accessibilité mode sombre : mêmes contrôles sur l'accueil et un simulateur
+    _dc = b.new_context(locale="fr-FR", color_scheme="dark"); _dp = _dc.new_page()
+    _dp.route("**/*", lambda r: r.continue_() if "127.0.0.1" in r.request.url else r.abort())
+    _dp.add_init_script("try{localStorage.setItem('sd-theme','dark')}catch(e){}")
+    for _u in ("", "simulateur-brut-net/", "simulateur-accident-du-travail/"):
+        _dp.goto(LOCAL + _u); _dp.wait_for_timeout(500)
+        _bad = [x for x in _dp.evaluate(_a11y) if x[0] in ("contraste", "cible-petite", "champ-sans-libelle", "bouton-sans-nom", "lien-sans-nom")]
+        if _bad: fail("accessibilité sombre %s : %s" % (_u or "accueil", "; ".join("%s %s %s" % (x[0], x[1], x[2]) for x in _bad[:4])))
+    _dc.close()
+    # clavier et erreurs : Entrée calcule, champ vide = erreur en ligne role=alert + aria-invalid, focus visible
+    pg.goto(LOCAL + "simulateur-conges-payes/"); pg.wait_for_timeout(400)
+    pg.evaluate("(document.getElementById('calculate')||document.querySelector('.calculator button:not(.sd-chip):not(.sd-secondary)')).click()"); pg.wait_for_timeout(300)
+    if pg.locator(".sd-error[role=alert]").count() != 1: fail("erreurs : message en ligne role=alert absent sur champ vide")
+    if pg.evaluate("document.querySelectorAll('[aria-invalid=true]').length") < 1: fail("erreurs : aria-invalid absent sur le champ fautif")
+    pg.goto(LOCAL + "simulateur-brut-net/"); pg.wait_for_timeout(400)
+    pg.fill("#brut", "2500"); pg.press("#brut", "Enter"); pg.wait_for_timeout(1300)
+    if "1 978,99" not in pg.inner_text("#net").replace("\u202f", " ").replace("\u00a0", " "): fail("clavier : Entrée dans un champ ne calcule pas (%s)" % pg.inner_text("#net")[:60])
+    pg.focus("#brut"); pg.wait_for_timeout(100)
+    if pg.evaluate("getComputedStyle(document.getElementById('brut')).outlineStyle") == "none": fail("clavier : focus du champ sans contour visible")
     # chômage : rupture conventionnelle (fin de contrat à partir du 1er sept. 2026) -> plafond 15 mois avant 55 ans
     pg.goto(LOCAL + "simulateur-chomage/"); pg.wait_for_timeout(200)
     pg.evaluate("()=>{const v={salaire:'30000',age:'40',duree:'24',conges:'0',supralegal:'0'};for(const k in v)document.getElementById(k).value=v[k];document.getElementById('rc').checked=true;calculer()}"); pg.wait_for_timeout(900)

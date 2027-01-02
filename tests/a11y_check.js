@@ -11,7 +11,7 @@
  const ids={};document.querySelectorAll('[id]').forEach(e=>{ids[e.id]=(ids[e.id]||0)+1});Object.keys(ids).filter(k=>ids[k]>1).forEach(k=>add('id-doublon',document.body,k));
  if(!document.documentElement.lang)add('lang-absent',document.documentElement);
  // cibles tactiles (liens/boutons visibles < 40px de haut ou < 24 de large, hors liens dans un paragraphe)
- document.querySelectorAll('a[href],button,summary,input[type=checkbox],select').forEach(e=>{if(!vis(e))return;const r=e.getBoundingClientRect();if(e.closest('p,li,small,td,.sd-see-grid')&&e.tagName==='A')return;if(r.height<32||r.width<32)add('cible-petite',e,Math.round(r.width)+'x'+Math.round(r.height))});
+ document.querySelectorAll('a[href],button,summary,input[type=checkbox],select').forEach(e=>{if(!vis(e))return;const r=e.getBoundingClientRect();if(e.closest('p,li,small,td,.sd-see-grid')&&e.tagName==='A')return;const lab=(e.type==='checkbox'||e.type==='radio')&&e.labels&&e.labels[0];if(lab&&r.width>=24&&(lab.getBoundingClientRect().height>=40||r.height>=40))return;if(r.height<32||r.width<32)add('cible-petite',e,Math.round(r.width)+'x'+Math.round(r.height))});
  // contraste approximatif
  const parse=c=>{const m=c.match(/rgba?\(([^)]+)\)/);if(!m)return null;const p=m[1].split(',').map(Number);return {r:p[0],g:p[1],b:p[2],a:p[3]===undefined?1:p[3]}};
  const lum=c=>{const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(c.r)+.7152*f(c.g)+.0722*f(c.b)};
