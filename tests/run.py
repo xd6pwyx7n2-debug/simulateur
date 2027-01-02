@@ -610,6 +610,16 @@ for _v in ("1er septembre 2025", "100 %", "Pajemploi", "R72489", "F39152", "A183
 _ce = _g("cheque-energie-2026-montants-conditions-demander-avant-le-31-decembre")
 for _v in ("48 € et 277 €", "31 décembre 2026", "1er avril", "11 000 €", "A17885", "F33667", "chequeenergie.gouv.fr", "n'a pas pu être confirmé", "Limites"):
     if _v not in _ce: fail("guide chèque énergie : mention absente (%s)" % _v)
+# Chèque énergie janvier 2027 (02/01/2027) : le décret 2026-1313 ne publie pas
+# le barème 2027, protections datées, FAQ 4 janvier, maillage accueil daté.
+_ce2 = open(os.path.join(ROOT, "aides", "cheque-energie", "index.html"), encoding="utf-8").read()
+_home2 = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+for _v in ("2026-1313", "30 avril 2028", "Quand saurai-je si j'ai droit au chèque énergie 2027 ?", "barème 2027 non publié au 2 janvier 2027", '"dateModified": "2027-01-02"'):
+    if _v not in _ce2: fail("aide chèque énergie : mention absente (%s)" % _v)
+for _bad in ("barème inchangé", "barème est inchangé", "non publié au 1er janvier 2027"):
+    if _bad in _ce2 or _bad in _ce: fail("chèque énergie : sur-affirmation ou fraîcheur périmée (%s)" % _bad)
+for _v in ('href="/aides/cheque-energie/"', "Éligibilité dès le 4 janvier, envois dès le 14 janvier", 'href="/guides/soldes-hiver-2027-dates-droits-retours-garantie/"', "Du 6 janvier au 9 février"):
+    if _v not in _home2: fail("accueil : carte datée de janvier absente (%s)" % _v)
 # Guide Parcoursup 2027 : dates du calendrier officiel, sources officielles uniquement (presse retirée le 02/01/2027), décidé contre annoncé
 _pc = _g("parcoursup-2027-calendrier-dates-cles-et-ce-qui-peut-changer")
 for _v in ("17 décembre 2026", "18 janvier", "11 mars 2027", "1er avril 2027", "1er juin 2027", "10 juin", "9 septembre 2027", "10 juillet 2027", "parcoursup.gouv.fr/sites/default/files", "enseignementsup-recherche.gouv.fr", "service-public.gouv.fr/particuliers/vosdroits/F23476", "fait foi"):
