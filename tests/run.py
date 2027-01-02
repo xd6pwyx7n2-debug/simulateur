@@ -1350,7 +1350,12 @@ with sync_playwright() as pw:
     # erreurs JavaScript sur toutes les pages
     for f in pages:
         rel = os.path.relpath(f, ROOT)
-        pg.goto(LOCAL + ("" if rel == "index.html" else rel.replace("index.html", ""))); pg.wait_for_timeout(150)
+        _url = LOCAL + ("" if rel == "index.html" else rel.replace("index.html", ""))
+        try:
+            pg.goto(_url)
+        except Exception:
+            pg.wait_for_timeout(500); pg.goto(_url)  # navigation précédente encore en cours : un nouvel essai
+        pg.wait_for_timeout(150)
     b.close()
 for e in errs: fail("navigateur : " + e)
 
