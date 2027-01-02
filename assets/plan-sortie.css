@@ -22,4 +22,4 @@
 .ps-priv{margin:10px 0;padding:12px 14px;border-radius:14px;background:#ebfbee;border:2px solid #b2f2bb;color:#14532d;font-weight:600}
 @media(max-width:560px){.ps-bars li{grid-template-columns:1fr auto}.ps-bar{grid-column:1/-1;order:3}}
 .ps-hero .badges{display:flex;flex-wrap:wrap;gap:8px}.ps-hero .badge{padding:4px 12px;border-radius:99px;font-weight:700;font-size:.85rem}
-.ps-mem label,.ps-card p label{display:flex;gap:10px;align-items:center;font-weight:700}.ps-mem input,.ps-card p label input{width:22px;height:22px;flex:none;accent-color:#2f9e44}
+.ps-mem label,.ps-card p label{display:flex;gap:10px;align-items:center;font-weight:700}.ps-mem input,.ps-card p label input{width:24px;height:24px;flex:none;accent-color:#2f9e44}
