@@ -762,6 +762,22 @@ _cf = open(os.path.join(ROOT, "confidentialite", "index.html"), encoding="utf-8"
 if 'id="publicite-affiliation"' not in _cf or "data-sd-consent" not in _cf:
     fail("affiliation : section cookies/consentement absente de la confidentialité")
 
+# ---------- 1ter. Garde-fou footer réseaux sociaux (régression PR69 écrasée) ----------
+_SOCIAL = ["https://www.linkedin.com/company/simudroit/", "https://x.com/Simudroit",
+           "https://www.facebook.com/p/SimuDroit-61598364511562/"]
+for _rel in ["index.html", os.path.join("a-propos", "index.html"),
+             os.path.join("simulateur-brut-net", "index.html")]:
+    _txt = open(os.path.join(ROOT, _rel), encoding="utf-8").read()
+    for _u in _SOCIAL:
+        if _u not in _txt:
+            fail("Lien réseau social manquant (%s) dans %s" % (_u, _rel))
+_home = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+if '"sameAs"' not in _home:
+    fail("sameAs Organization absent de l'accueil")
+_ap = open(os.path.join(ROOT, "a-propos", "index.html"), encoding="utf-8").read()
+if "Nous suivre" not in _ap:
+    fail("Section Nous suivre absente de À propos")
+
 # ---------- 1bis. Date « Barèmes vérifiés le … » sur chaque simulateur ----------
 import datetime
 MOIS = {"janvier":1,"février":2,"mars":3,"avril":4,"mai":5,"juin":6,"juillet":7,"août":8,"septembre":9,"octobre":10,"novembre":11,"décembre":12}
