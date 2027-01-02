@@ -2680,5 +2680,391 @@
     "attendus": {
       "#cmp": "Droits estimés : 274 jours"
     }
+  },
+  {
+    "page": "simulateur-prime-de-noel",
+    "entrees": {
+      "alloc": "rsa",
+      "sit": "seul",
+      "enf": 0
+    },
+    "attendus": {
+      "#main": "152,45 €"
+    }
+  },
+  {
+    "page": "simulateur-prime-de-noel",
+    "entrees": {
+      "alloc": "rsa",
+      "sit": "couple",
+      "enf": 2
+    },
+    "attendus": {
+      "#main": "320,15 €"
+    }
+  },
+  {
+    "page": "simulateur-prime-de-noel",
+    "entrees": {
+      "alloc": "rsa",
+      "sit": "seul",
+      "enf": 6
+    },
+    "attendus": {
+      "#main": "518,33 €"
+    }
+  },
+  {
+    "page": "simulateur-prime-de-noel",
+    "entrees": {
+      "alloc": "ass"
+    },
+    "attendus": {
+      "#main": "152,45 €"
+    }
+  },
+  {
+    "page": "simulateur-conges-payes",
+    "entrees": {
+      "reference": 36000,
+      "jours": 30,
+      "mensuel": 2800
+    },
+    "attendus": {
+      "#montant": "3 600,00 €"
+    }
+  },
+  {
+    "page": "simulateur-conges-payes",
+    "entrees": {
+      "reference": 24000,
+      "jours": 12,
+      "mensuel": 2500
+    },
+    "attendus": {
+      "#montant": "1 153,85 €"
+    }
+  },
+  {
+    "page": "simulateur-frais-kilometriques",
+    "entrees": {
+      "veh": "car",
+      "cv": 2,
+      "mode": "tot",
+      "km": 10000
+    },
+    "attendus": {
+      "#main": "4 965,00 €"
+    }
+  },
+  {
+    "page": "simulateur-frais-kilometriques",
+    "entrees": {
+      "veh": "car",
+      "cv": 2,
+      "mode": "tot",
+      "km": 4000
+    },
+    "attendus": {
+      "#main": "2 544,00 €"
+    }
+  },
+  {
+    "page": "simulateur-temps-partiel",
+    "entrees": {
+      "salaireTempsComplet": 2600,
+      "heuresComplet": 35,
+      "heuresContrat": 28,
+      "heuresComplementaires": 0
+    },
+    "attendus": {
+      "#montant": "2 080,00 €"
+    }
+  },
+  {
+    "page": "simulateur-temps-partiel",
+    "entrees": {
+      "salaireTempsComplet": 2600,
+      "heuresComplet": 35,
+      "heuresContrat": 28,
+      "heuresComplementaires": 4
+    },
+    "attendus": {
+      "#montant": "2 158,51 €"
+    }
+  },
+  {
+    "page": "simulateur-temps-partiel-therapeutique",
+    "entrees": {
+      "plein": 2400,
+      "percu": 1200,
+      "jours": 30
+    },
+    "attendus": {
+      "#total": "2 383,50 €",
+      "#r-ij": "39,45 €"
+    }
+  },
+  {
+    "page": "simulateur-temps-partiel-therapeutique",
+    "entrees": {
+      "plein": 2000,
+      "percu": 1600,
+      "jours": 30
+    },
+    "attendus": {
+      "#total": "1 999,90 €"
+    }
+  },
+  {
+    "page": "simulateur-saisie-sur-salaire",
+    "entrees": {
+      "net": 2000,
+      "chg": 0,
+      "typ": "bar"
+    },
+    "attendus": {
+      "#sai": "449,58 €"
+    }
+  },
+  {
+    "page": "simulateur-saisie-sur-salaire",
+    "entrees": {
+      "net": 600,
+      "chg": 0,
+      "typ": "bar"
+    },
+    "attendus": {
+      "#main": "Rien n'est saisissable"
+    }
+  },
+  {
+    "page": "simulateur-capacite-emprunt",
+    "entrees": {
+      "rev": 4000,
+      "cre": 0,
+      "tau": 3.5,
+      "dur": 25,
+      "ass": 0.3
+    },
+    "attendus": {
+      "#main": "266 000",
+      "#mmax": "1 400"
+    }
+  },
+  {
+    "page": "simulateur-interets-composes",
+    "entrees": {
+      "cap": 1000,
+      "mens": 100,
+      "taux": 5,
+      "ans": 20,
+      "la": 1.7
+    },
+    "attendus": {
+      "#main": "43 234 €"
+    }
+  },
+  {
+    "page": "simulateur-aide-juridictionnelle",
+    "entrees": {
+      "n": 1,
+      "rfr": 12000
+    },
+    "attendus": {
+      "#main": "Aide totale"
+    }
+  },
+  {
+    "page": "simulateur-aide-juridictionnelle",
+    "entrees": {
+      "n": 1,
+      "rfr": 14000
+    },
+    "attendus": {
+      "#main": "55 %"
+    }
+  },
+  {
+    "page": "simulateur-aide-juridictionnelle",
+    "entrees": {
+      "n": 4,
+      "rfr": 30000
+    },
+    "attendus": {
+      "#main": "Au-dessus des plafonds"
+    }
+  },
+  {
+    "page": "simulateur-cout-rupture-conventionnelle-employeur",
+    "entrees": {
+      "sal": 3000,
+      "an": 10,
+      "mo": 0
+    },
+    "attendus": {
+      "#main": "10 500,00 €"
+    }
+  },
+  {
+    "page": "simulateur-cout-rupture-conventionnelle-employeur",
+    "entrees": {
+      "sal": 3000,
+      "an": 15,
+      "mo": 0,
+      "ind": 20000
+    },
+    "attendus": {
+      "#main": "28 000,00 €"
+    }
+  },
+  {
+    "page": "simulateur-fin-contrat-fonction-publique",
+    "entrees": {
+      "total": 36000,
+      "mois": 12,
+      "quotite": 100
+    },
+    "attendus": {
+      "#indem": "3 600,00 €"
+    }
+  },
+  {
+    "page": "simulateur-fin-contrat-fonction-publique",
+    "entrees": {
+      "total": 60000,
+      "mois": 12,
+      "quotite": 100
+    },
+    "attendus": {
+      "#indem": "0,00 €"
+    }
+  },
+  {
+    "page": "simulateur-tjm-freelance",
+    "entrees": {
+      "act": "prestations",
+      "net": 3000,
+      "jours": 15,
+      "charges": 0
+    },
+    "attendus": {
+      "#tjm": "253,81 €",
+      "#caMois": "3 807,11 €"
+    }
+  },
+  {
+    "page": "simulateur-rentabilite-locative",
+    "entrees": {
+      "prix": 180000,
+      "travaux": 10000,
+      "notaire": 14000,
+      "apport": 20000,
+      "loyer": 850,
+      "vac": 1,
+      "charges": 2200,
+      "taux": 3.8,
+      "duree": 20,
+      "ass": 0.3
+    },
+    "attendus": {
+      "#main": "546 €"
+    }
+  },
+  {
+    "page": "simulateur-seuils-effectifs-entreprise",
+    "entrees": {
+      "eff": 60,
+      "mois12": 1,
+      "ans5": 1
+    },
+    "attendus": {
+      "#result": "50"
+    }
+  },
+  {
+    "page": "simulateur-calcul-delais-echeances",
+    "entrees": {
+      "dep": "2027-03-01",
+      "n": 14,
+      "unite": "cal",
+      "report": 1,
+      "alsace": 0
+    },
+    "attendus": {
+      "#result": "15 mars 2027"
+    }
+  },
+  {
+    "page": "simulateur-budget-mensuel",
+    "entrees": {
+      "rev": 3000,
+      "log": 900,
+      "ene": 0,
+      "ali": 500,
+      "tra": 150,
+      "san": 0,
+      "ass": 0,
+      "cre": 0,
+      "abo": 50,
+      "loi": 200,
+      "aut": 0,
+      "epa": 300,
+      "pret": 0
+    },
+    "attendus": {
+      "#main": "900 €"
+    }
+  },
+  {
+    "page": "simulateur-ati-independant",
+    "entrees": {
+      "atiCause": "liq",
+      "atiMois": 30,
+      "atiDepuis": 2,
+      "atiR1": 15000,
+      "atiR2": 12000,
+      "atiRes": 1
+    },
+    "attendus": {
+      "#atiOut": "4 786,60 €"
+    }
+  },
+  {
+    "page": "simulateur-aide-carburant-grands-rouleurs",
+    "entrees": {
+      "rfr": 40000,
+      "parts": 2,
+      "act": "oui",
+      "age": "oui",
+      "al": 20,
+      "kmp": 0,
+      "mot": "th",
+      "usg": "pro",
+      "fon": "perso",
+      "ifi": "non"
+    },
+    "attendus": {
+      "#main": "Éligible",
+      "#rpp": "20 000 €"
+    }
+  },
+  {
+    "page": "simulateur-aide-carburant-grands-rouleurs",
+    "entrees": {
+      "rfr": 60000,
+      "parts": 2,
+      "act": "oui",
+      "age": "oui",
+      "al": 20,
+      "kmp": 0,
+      "mot": "th",
+      "usg": "pro",
+      "fon": "perso",
+      "ifi": "non"
+    },
+    "attendus": {
+      "#main": "Non éligible"
+    }
   }
 ]
