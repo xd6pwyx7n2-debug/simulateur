@@ -25,67 +25,138 @@
   var idx = null, idxLoading = false, overlay = null, input = null,
       list = null, live = null, results = [], active = -1, lastFocus = null;
 
-  function norm(t) {
-    return String(t || "").toLowerCase().normalize("NFD")
-      .replace(/[̀-ͯ]/g, "").replace(/[’']/g, " ")
-      .replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+  function norm(t){return String(t||"").toLowerCase().replace(/œ/g,"oe").replace(/æ/g,"ae").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’']/g," ").replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim();}
+  function stem(w){
+    if(w.length>4&&/aux$/.test(w))return w.slice(0,-3)+"al";
+    if(w.length>3&&/[sx]$/.test(w)&&!/ss$/.test(w))return w.slice(0,-1);
+    return w;
   }
-  function esc(t) {
-    return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  }
-  function loadIndex(cb) {
-    if (idx) return cb();
-    if (idxLoading) return;
-    idxLoading = true;
-    fetch("/assets/search-index.json").then(function (r) { return r.json(); })
-      .then(function (j) {
-        idx = j.map(function (x) {
-          return { t: x[0], d: x[1], u: x[2], k: x[3],
-                   nt: norm(x[0]), nd: norm(x[1]),
-                   nk: norm(x[4] + " " + x[3] + " " + x[2].replace(/[\/-]/g, " ")) };
-        });
-        cb();
-      }).catch(function () { idxLoading = false; });
-  }
-  var STOP = " le la les un une des de du d l a au aux en et ou pour par sur avec sans mon ma mes je me moi combien comment quand quel quelle est ce que qui quoi apres avant si il elle on nous vous ils pas ne se sont etre avoir faire ";
-  var SYN = { demissionner: ["demission", "preavis"], licencier: ["licenciement"],
-    licencie: ["licenciement"], toucher: ["indemnite", "allocation"],
-    quitter: ["demission", "rupture"], virer: ["licenciement"],
-    chomeur: ["chomage"], bebe: ["maternite", "naissance"],
-    enceinte: ["maternite"], malade: ["maladie", "arret"], lettre: ["modele"] };
-  function search(q) {
-    var all = norm(q).split(" ").filter(Boolean);
-    var toks = all.filter(function (w) { return STOP.indexOf(" " + w + " ") < 0; });
-    if (!toks.length) toks = all;
-    if (!toks.length || !idx) return [];
-    var need = toks.length < 3 ? toks.length : Math.ceil(toks.length * 0.5);
-    function sc1(p, w) {
-      var sc = 0;
-      if (p.nt.indexOf(w) === 0 || p.nt.indexOf(" " + w) >= 0) sc = Math.max(sc, 10);
-      else if (p.nt.indexOf(w) >= 0) sc = Math.max(sc, 7);
-      if (p.nk.indexOf(" " + w) >= 0 || p.nk.indexOf(w) === 0) sc = Math.max(sc, 8);
-      else if (p.nk.indexOf(w) >= 0) sc = Math.max(sc, 5);
-      if (p.nd.indexOf(w) >= 0) sc = Math.max(sc, 3);
-      return sc;
-    }
-    var out = [];
-    idx.forEach(function (p) {
-      var s = 0, hit = 0;
-      toks.forEach(function (w) {
-        var sc = sc1(p, w);
-        (SYN[w] || []).forEach(function (sy) { sc = Math.max(sc, sc1(p, sy) * 0.8); });
-        if (sc) { s += sc; hit++; }
+  function words(t){return norm(t).split(" ").filter(Boolean).map(stem);}
+  function loadIndex(cb){
+    if(idx)return cb(); if(idxLoading){var iv=setInterval(function(){if(idx){clearInterval(iv);cb();}},50);return;} idxLoading=true;
+    fetch("/assets/search-index.json").then(function(r){return r.json();}).then(function(j){
+      idx=j.map(function(x){
+        var tw=words(x[0]), kw=words((x[4]||"")+" "+x[3]+" "+x[2].replace(/[\/-]/g," ")), dw=words(x[1]);
+        return {t:x[0],d:x[1],u:x[2],k:x[3],nt:norm(x[0]),tw:tw,kw:kw,dw:dw,
+                tset:tw.join(" "),kset:kw.join(" "),dset:dw.join(" ")};
       });
-      if (hit < need || !s) return;
-      if (hit === toks.length) s += 4;
-      if (p.nt.indexOf(norm(q)) >= 0) s += 6;
-      if (/employeur/.test(p.u) && !/employeur|cout|patronal/.test(norm(q))) s -= 14;
-      if (p.k === "Simulateur" || p.k === "Outil") s += 4;
-      out.push([s, p]);
-    });
-    out.sort(function (a, b) { return b[0] - a[0] || a[1].t.length - b[1].t.length; });
-    return out.slice(0, 8).map(function (x) { return x[1]; });
+      cb();
+    }).catch(function(){idxLoading=false;});
   }
+  var STOP=" le la les un une des de du d l a au aux en et ou pour par sur sous avec sans mon ma mes ton ta tes son sa ses notre nos votre vos je j me m moi vais veux voudrais souhaite souhaiterais vas peux puis dois combien comment quand quel quelle quels quelles est ce c ca que qu quoi apres avant si y il elle on nous vous ils pas ne n se s t sont etre avoir faire fait cas suite pendant lors ai as ont suis quel est ";
+  var ABBR={are:["allocation","chomage"],ij:["indemnite","journaliere","maladie"],rtt:["conge","reduction","temps","travail"],rsa:["rsa","revenu","solidarite","active"],apl:["aide","logement"],aah:["aah","allocation","adulte","handicape"],cpf:["cpf","formation"],csp:["csp","securisation","professionnelle"],ati:["ati","allocation","travailleur","independant"],tjm:["tjm","taux","journalier","freelance"],ht:["hors","taxe"],ttc:["toute","taxe","comprise"],pass:["plafond","securite","sociale"],sjr:["salaire","journalier","reference"],pas:["prelevement","source"],cp:["conge","paye"],cdi:["cdi","contrat"],cdd:["cdd","contrat"],smic:["smic","salaire","minimum"],per:["per","epargne","retraite"],pea:["pea","epargne","action"],cesu:["cesu","emploi","domicile"],caf:["caf","aide"],urssaf:["urssaf","cotisation"],tva:["tva","taxe"],cfe:["cfe","cotisation","fonciere"],acre:["acre","exoneration"],ijss:["indemnite","journaliere"]};
+  var TYPO={chommage:"chomage",chomaje:"chomage",licensiment:"licenciement",licensement:"licenciement",demision:"demission",demisison:"demission",conges:"conge",payer:"paye",retrete:"retraite",salair:"salaire",impo:"impot",impots:"impot",alocation:"allocation",indemniter:"indemnite",preavis:"preavis",materniter:"maternite",paterniter:"paternite",ancieneter:"anciennete",rupture:"rupture",conventionel:"conventionnelle",conventionelle:"conventionnelle",aout:"aout",ete:"ete",vacanse:"vacance",vacanses:"vacance"};
+  var SYN={
+    salaire:["salaire","paie","remuneration","net","brut"],paie:["paie","salaire","bulletin"],gagner:["salaire","net"],gagne:["salaire","net"],paye:["salaire","paie","conge"],
+    rupture:["rupture","conventionnelle","demission","licenciement"],quitter:["demission","rupture"],quitte:["demission","rupture","quitter"],entreprise:["entreprise","employeur","travail"],partir:["demission","rupture","retraite"],virer:["licenciement"],vire:["licenciement"],licencier:["licenciement"],licencie:["licenciement"],demissionner:["demission","preavis"],demissionne:["demission","preavis"],
+    chomage:["chomage","allocation","are","france","travail"],chomeur:["chomage","allocation"],toucher:["indemnite","allocation","montant"],percevoir:["indemnite","allocation","montant"],recevoir:["indemnite","allocation"],
+    conge:["conge","vacance"],vacance:["vacance","conge","scolaire"],ete:["ete","conge","vacance","aout","juillet"],aout:["aout","conge","vacance","ete"],juillet:["juillet","conge","vacance","ete"],
+    impot:["impot","declaration","fiscal"],declaration:["declaration","impot","revenu"],impots:["impot","declaration"],fiscal:["impot","declaration"],taxe:["taxe","impot"],
+    retraite:["retraite","pension","depart"],pension:["pension","retraite","reversion","invalidite"],
+    aide:["aide","allocation","prime"],prime:["prime","activite","noel"],allocation:["allocation","aide"],montant:["montant","calcul"],
+    maladie:["maladie","arret","indemnite"],malade:["maladie","arret"],arret:["arret","maladie"],maternite:["maternite","naissance","conge"],enceinte:["maternite","naissance"],bebe:["naissance","maternite","paternite"],enfant:["enfant","naissance","maternite","paternite","garde"],
+    micro:["micro","entrepreneur","auto","independant"],entrepreneur:["entrepreneur","micro","independant"],auto:["auto","micro","entrepreneur"],independant:["independant","micro","freelance"],freelance:["freelance","tjm","independant"],charge:["charge","cotisation"],cotisation:["cotisation","charge","urssaf"],
+    logement:["logement","loyer","apl","location"],loyer:["loyer","logement","location","quittance"],louer:["loyer","logement"],maison:["immobilier","logement","pret"],appartement:["immobilier","logement","pret"],pret:["pret","credit","immobilier","emprunt"],credit:["credit","pret","emprunt"],acheter:["immobilier","pret","achat"],
+    lettre:["lettre","modele"],modele:["modele","lettre"],courrier:["lettre","modele"],document:["document","modele","generateur"],cv:["cv","curriculum"],
+    argent:["epargne","budget","salaire"],placer:["epargne","placement"],epargne:["epargne","livret","placement"],
+    comparer:["comparer","comparateur","difference"],difference:["difference","comparer"],
+    mai:["mai","declaration","impot","printemps"],printemps:["declaration","impot"],
+    travail:["travail","emploi","salarie"],emploi:["emploi","travail"],salarie:["salarie","travail"]
+  };
+  function edit1(a,b){
+    if(Math.abs(a.length-b.length)>1)return false;
+    var i=0,j=0,d=0;
+    while(i<a.length&&j<b.length){
+      if(a[i]===b[j]){i++;j++;}
+      else{d++;if(d>1)return false;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++;}}
+    }
+    return d+(a.length-i)+(b.length-j)<=1;
+  }
+  function matchWord(w,set,arr){
+    if(set.indexOf(" "+w+" ")>=0||set.indexOf(w+" ")===0||set.slice(-w.length-1)===" "+w||set===w)return 1;
+    if(w.length>=3){
+      for(var i=0;i<arr.length;i++)if(arr[i].length>w.length&&arr[i].indexOf(w)===0)return 0.75;
+    }
+    if(w.length>=5){
+      for(var j=0;j<arr.length;j++)if(arr[j].length>=5&&edit1(w,arr[j]))return 0.55;
+    }
+    return 0;
+  }
+  function sc1(p,w){
+    var sc=0,m;
+    m=matchWord(w," "+p.tset+" ",p.tw); if(m)sc=Math.max(sc,10*m);
+    m=matchWord(w," "+p.kset+" ",p.kw); if(m)sc=Math.max(sc,8*m);
+    m=matchWord(w," "+p.dset+" ",p.dw); if(m)sc=Math.max(sc,3.5*m);
+    return sc;
+  }
+  function expand(w){
+    var out=[w],seen={};seen[w]=1;
+    (ABBR[w]||[]).concat(SYN[w]||[]).forEach(function(x){x=stem(x);if(!seen[x]){seen[x]=1;out.push(x);}});
+    return out;
+  }
+  function search(q){
+    if(!idx)return[];
+    var raw=norm(q), all=raw.split(" ").filter(Boolean);
+    var toks=all.filter(function(w){return STOP.indexOf(" "+w+" ")<0;});
+    if(!toks.length)toks=all; if(!toks.length)return[];
+    toks=toks.map(function(w){return stem(TYPO[w]||w);});
+    var need=toks.length<=3?toks.length:Math.ceil(toks.length*0.6);
+    var lettre=/\blettre\b|\bmodele\b|\bcourrier\b/.test(raw);
+    var guide=/\bguide\b/.test(raw);
+    var calcul=/\bcalcul|\bsimulateur\b|\bcombien\b|\bmontant\b|\bestimer\b/.test(raw);
+    var comparer=/\bcompar/.test(raw);
+    var netBrut=/net\s+en\s+brut|net\s*->\s*brut/.test(raw), brutNet=/brut\s+en\s+net|brut\s*->\s*net/.test(raw);
+    var out=[];
+    idx.forEach(function(p){
+      var s=0,hit=0;
+      for(var i=0;i<toks.length;i++){
+        var ex=expand(toks[i]),best=0;
+        for(var j=0;j<ex.length;j++){
+          var v=sc1(p,ex[j])*(j===0?1:0.82);
+          if(v>best)best=v;
+        }
+        if(best>=2.5){s+=best;hit++;}
+      }
+      if(hit<need)return;
+      if(hit===toks.length)s+=5;
+      s+=hit*2;
+      var nq=toks.join(" ");
+      if(p.tset.indexOf(nq)>=0)s+=8; else if(toks.length>1&&p.kset.indexOf(nq)>=0)s+=5;
+      if(p.k==="Simulateur"||p.k==="Outil")s+=3.5;
+      if(lettre){if(p.k==="Lettre")s+=16;else s-=10;}
+      if(guide){if(p.k==="Guide")s+=10;}
+      if(calcul){if(p.k==="Simulateur")s+=6;else if(p.k==="Guide")s-=2;}
+      if(comparer&&/compar/.test(p.u))s+=12;
+      if(netBrut){if(p.u==="/simulateur-net-brut/")s+=24;if(p.u==="/simulateur-brut-net/")s-=16;}
+      if(brutNet){if(p.u==="/simulateur-brut-net/")s+=24;if(p.u==="/simulateur-net-brut/")s-=16;}
+      if(/employeur/.test(p.u)&&!/employeur|cout|patronal|embauch|mes salaries/.test(raw))s-=14;
+      /* désambiguïsations ciblées */
+      if(/prime/.test(raw)&&/activite/.test(raw)&&/prime-d-activite/.test(p.u))s+=22;
+      if(/prime/.test(raw)&&/noel/.test(raw)&&/prime-de-noel/.test(p.u))s+=22;
+      if(/\brsa\b/.test(raw)&&/\/aides\/rsa-/.test(p.u))s+=22;
+      if(/declaration/.test(raw)&&/declaration-de-revenus/.test(p.u))s+=18;
+      if(/impot/.test(raw)&&p.u==="/simulateur-impot-revenu/")s+=10;
+      if(/(conge|vacance)/.test(raw)&&/(ete|aout|juillet)/.test(raw)){
+        if(p.u==="/simulateur-conges-payes/")s+=18;
+        if(/vacances-scolaires/.test(p.u))s+=12;
+        if(p.u==="/simulateur-anciennete/")s-=24;
+      }
+      if(/micro/.test(raw)&&p.u==="/simulateur-micro-entrepreneur/")s+=16;
+    if(/conge/.test(raw)&&/paye/.test(raw)&&p.u==="/simulateur-conges-payes/")s+=16;
+    if(/suivi/.test(p.u)&&!/suivi|equipe|employeur/.test(raw))s-=14;
+      if(/demission/.test(raw)&&lettre&&/modele-lettre-demission\//.test(p.u))s+=20;
+    if(/arret/.test(raw)&&/maladie/.test(raw)&&p.u==="/simulateur-indemnites-journalieres-maladie/")s+=20;
+    if(/infirmier/.test(p.u)&&!/infirmier|idel|liberal/.test(raw))s-=12;
+    if(/rupture conventionnelle/.test(raw)&&p.u==="/simulateur-rupture-conventionnelle/"&&!/compar|cout|employeur/.test(raw))s+=26;
+    if(/comparer/.test(p.u)&&!/compar/.test(raw))s-=12;
+    if(/demission/.test(raw)&&p.u==="/guides/demission-et-chomage-droits/")s+=9;
+    if(/demission/.test(raw)&&p.u==="/simulateur-preavis-demission/")s+=10;
+      if(s>=6)out.push([s,p]);
+    });
+    out.sort(function(a,b){return b[0]-a[0]||a[1].t.length-b[1].t.length;});
+    return out.slice(0,8).map(function(x){return x[1];});
+  }
+  window.SDSearch = { load: loadIndex, search: function (q) { return search(q).map(function (p) { return p.u; }); }, searchFull: search };
   function render(items, titre) {
     active = -1; results = items; list.innerHTML = "";
     if (titre) {
@@ -96,7 +167,12 @@
     if (!items.length) {
       var n = document.createElement("li");
       n.className = "ux-sq-none"; n.setAttribute("role", "presentation");
-      n.textContent = "Aucun résultat. Essayez un mot plus simple : licenciement, congés, CV, retraite.";
+      n.innerHTML = "Aucun résultat pour cette recherche. Essayez un mot plus simple, ou partez de : " +
+        [["Congés payés", "/simulateur-conges-payes/"], ["Impôt sur le revenu", "/simulateur-impot-revenu/"],
+         ["Licenciement", "/simulateur-indemnite-licenciement/"], ["Retraite", "/simulateur-age-depart-retraite/"],
+         ["Salaire brut en net", "/simulateur-brut-net/"]].map(function (x) {
+          return '<a href="' + x[1] + '">' + x[0] + "</a>";
+        }).join(" · ");
       list.appendChild(n);
       live.textContent = "Aucun résultat";
       return;
