@@ -1286,6 +1286,16 @@ with sync_playwright() as pw:
     pg.check("[data-st=s1]"); pg.check("[data-st=s2]"); pg.wait_for_timeout(100)
     if "2 étapes sur 7" not in pg.inner_text("#ps-prog-l"): fail("plan de sortie : progression non mise à jour")
     if pg.evaluate("()=>localStorage.getItem('sd-plan-sortie-v1')") is not None: fail("plan de sortie : mémorisation active sans consentement")
+    # Recherche interne : pertinence, synonymes, fautes, intentions (moteur partagé ux.js)
+    pg.goto(LOCAL); pg.wait_for_timeout(900)
+    pg.evaluate("() => new Promise(r => window.SDSearch.load(r))")
+    for _q, _exp in (("congés été", "/simulateur-conges-payes/"), ("déclaration impôts mai", "/guides/declaration-de-revenus-qui-doit-declarer-en-ligne-obligatoire-majoration-corriger/"), ("impôt à payer", "/simulateur-impot-revenu/"), ("RSA montant", "/aides/rsa-revenu-de-solidarite-active/"), ("prime activité", "/aides/prime-d-activite/"), ("micro entrepreneur charges", "/simulateur-micro-entrepreneur/"), ("lettre démission", "/modele-lettre-demission/"), ("net en brut", "/simulateur-net-brut/"), ("brut en net", "/simulateur-brut-net/"), ("chommage", "/simulateur-chomage/"), ("licensiment", "/simulateur-indemnite-licenciement/"), ("conges payer", "/simulateur-conges-payes/"), ("ARE", "/simulateur-chomage/"), ("comparer démission rupture", "/simulateur-comparer-demission-rupture-licenciement/"), ("préavis démission", "/simulateur-preavis-demission/"), ("congé maternité", "/simulateur-conge-maternite/"), ("prime de noël", "/simulateur-prime-de-noel/")):
+        _r = pg.evaluate("(q) => window.SDSearch.search(q)", _q)
+        if not _r or _r[0] != _exp: fail("recherche « %s » : premier résultat %s, attendu %s" % (_q, _r[:2], _exp))
+    if pg.evaluate("() => window.SDSearch.search('vacances août')") == []: fail("recherche « vacances août » : aucun résultat")
+    if pg.evaluate("() => window.SDSearch.search('xyzqq introuvable')") != []: fail("recherche sans résultat : des résultats sont inventés")
+    _ux = open(os.path.join(ROOT, "assets", "ux.js"), encoding="utf-8").read()
+    if "indexOf(w) >= 0" in _ux: fail("recherche : correspondance en sous-chaîne réintroduite dans ux.js")
     # mobile : pages courtes (sections repliables, index compact) et filtres du guide toujours fonctionnels
     _mc = b.new_context(viewport={"width": 390, "height": 844}); _mp = _mc.new_page()
     for _u, _max, _folds in (("guides/smic-2026-montant-brut-net-horaire/", 9, 5), ("guides/sortir-du-surendettement-plan-d-action-positif/", 7, 5), ("simulateur-smic/", 10, 2), ("guides/", 8, 0), ("", 10, 0), ("simulateurs/", 8, 0), ("aides/", 13, 5), ("reconversion/", 7, 0)):
