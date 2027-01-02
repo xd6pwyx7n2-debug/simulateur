@@ -1,0 +1,15 @@
+.jn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0 24px}
+.jn-card{display:block;padding:18px;border-radius:16px;background:var(--card,#fff);border:1px solid rgba(200,50,30,.16);color:inherit;text-decoration:none}
+.jn-card:hover{border-color:#c8321e}
+.jn-card strong{display:block;font-size:1.05rem;margin-bottom:6px}
+.jn-card span{display:block;line-height:1.5}
+.jn-dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0 24px}
+.jn-date{padding:14px;border-radius:14px;background:rgba(200,50,30,.07);border:1px solid rgba(200,50,30,.16)}
+.jn-date b{display:block;font-size:1.15rem}
+.pf-count{font-weight:700;margin:10px 0}
+.pf-count.over{color:#b91c1c}
+#pf-texte{background:#fff;color:#1b2430;border:1px solid #d5dce6;border-radius:10px;padding:22px 24px;white-space:pre-wrap;line-height:1.6;font-size:16px;min-height:260px;margin-top:14px}
+#pf-texte:focus{outline:2px solid #c8321e}
+.pf-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.pf-actions button{min-height:44px}
+@media print{body *{visibility:hidden}#pf-texte,#pf-texte *{visibility:visible}#pf-texte{position:absolute;left:0;top:0;width:100%;border:0;padding:0;margin:0}}
