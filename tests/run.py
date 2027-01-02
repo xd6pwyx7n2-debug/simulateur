@@ -64,7 +64,7 @@ titles = {}
 for f in pages:
     rel = os.path.relpath(f, ROOT)
     s = open(f, encoding="utf-8").read()
-    if rel in ("simulateur/index.html", "dossiers/index.html"): continue  # redirection noindex (ancien chemin)
+    if rel in ("simulateur/index.html", "dossiers/index.html", "guides/rupture-conventionnelle-demission-licenciement/index.html"): continue  # redirections noindex (ancien chemin, guide fusionné)
     p = P(); p.feed(s)
     if p.h1 != 1 and rel != "404.html": fail("%s : %d balises h1" % (rel, p.h1))
     _h = [int(x) for x in re.findall(r"<h([1-4])[ >]", s)]
@@ -175,7 +175,7 @@ for l in locs:
     if not r or not os.path.exists(r): fail("sitemap : URL sans page %s" % l)
 for f in pages:
     rel = os.path.relpath(f, ROOT)
-    if rel in ("404.html", "simulateur/index.html", "dossiers/index.html"): continue
+    if rel in ("404.html", "simulateur/index.html", "dossiers/index.html", "guides/rupture-conventionnelle-demission-licenciement/index.html"): continue
     url = BASE + (rel[:-len("index.html")] if rel.endswith("index.html") else rel)
     if url not in locs: fail("sitemap : page absente %s" % url)
 # SEO technique 2027-01-01 : hreflang pages fortes, Article complet, sitemap doublon aligné, ancres/meta/titres
@@ -945,7 +945,7 @@ with sync_playwright() as pw:
     pg.set_viewport_size({"width": 390, "height": 844})
     for f in pages:
         rel = os.path.relpath(f, ROOT)
-        if rel in ("404.html", "simulateur/index.html", "dossiers/index.html"): continue
+        if rel in ("404.html", "simulateur/index.html", "dossiers/index.html", "guides/rupture-conventionnelle-demission-licenciement/index.html"): continue
         pg.goto(LOCAL + ("" if rel == "index.html" else rel.replace("index.html", ""))); pg.wait_for_timeout(120)
         r = pg.evaluate("""()=>{const bad=[];
           document.querySelectorAll('input:not([type=hidden]),select,textarea').forEach(e=>{
